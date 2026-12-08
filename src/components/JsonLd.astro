@@ -1,0 +1,7 @@
+---
+/** Structured data. A data block, never executed, so the CSP does not apply. */
+interface Props { data: object[] }
+const { data } = Astro.props;
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c');
+---
+<script is:inline type="application/ld+json" set:html={json} />

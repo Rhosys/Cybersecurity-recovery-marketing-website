@@ -1,0 +1,14 @@
+---
+/** Localised strings for the intake script. A JSON data block: CSP-safe. */
+import { site, type Lang } from '../config/site';
+import { path } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const data = JSON.stringify({ ...ui[lang].intake.msg, desk: site.contact.desk, more: path('emergency', lang), sent: path('emergencySent', lang) }).replace(/</g, '\\u003c');
+---
+<script is:inline type="application/json" id={`intake-msg-${lang}`} set:html={data} />
+<script>
+  import { initIntake } from '../scripts/intake';
+  initIntake();
+</script>

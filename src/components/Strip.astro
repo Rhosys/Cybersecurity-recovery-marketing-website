@@ -1,0 +1,17 @@
+---
+import { site, type Lang } from '../config/site';
+import { path } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { minutes } from '../i18n/format';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<div class="strip on-petrol">
+  <div class="wrap">
+    <span class="strip-lead">{t.strip.lead}</span>
+    <span class="strip-text">{t.strip.text} {minutes(site.promises.responseMinutes, lang)}.</span>
+    <a href={path('emergency', lang)}>{t.strip.link}</a>
+    <span class="strip-desk"><span class="desk-dot" aria-hidden="true"></span><a href={`mailto:${site.contact.desk}`}>{site.contact.desk}</a>{site.contact.phone && <> · <a href={`tel:${site.contact.phone.e164}`}>{site.contact.phone.display}</a></>}</span>
+  </div>
+</div>

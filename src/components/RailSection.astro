@@ -1,0 +1,16 @@
+---
+/** A numbered section: label rail on the left, content on the right. */
+interface Props { num?: string; label: string; id?: string; band?: boolean; class?: string }
+const { num, label, id, band = false, class: cls = '' } = Astro.props;
+---
+<section class:list={['section', { 'section--band': band }, cls]} id={id} aria-labelledby={id ? `${id}-h` : undefined}>
+  <div class="wrap grid">
+    <div class="rail" aria-hidden="true">
+      {num && <span class="rail-num">{num}</span>}
+      <span class="label">{label}</span>
+    </div>
+    <div class="rail-body">
+      <slot />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+import Arrow from './Arrow.astro';
+import { site, type Lang } from '../config/site';
+import { path } from '../i18n/routes';
+import { minutes } from '../i18n/format';
+import { ui } from '../i18n/ui';
+interface Props { lang: Lang; heading?: string }
+const { lang, heading } = Astro.props;
+const rm = minutes(site.promises.responseMinutes, lang);
+const c = {
+  de: { h2: 'Betroffen? Schreiben Sie uns jetzt.', p: `Eine E-Mail-Adresse genügt. Bestätigung mit Fallnummer sofort, Rückruf innert ${rm}.` },
+  en: { h2: 'Affected? Write to us now.', p: `An email address is enough. Acknowledgement with case number immediately, call-back within ${rm}.` },
+}[lang];
+---
+<section class="cta-band on-petrol" aria-labelledby="cta-h">
+  <div class="wrap grid">
+    <div class="cta-copy">
+      <h2 id="cta-h">{heading ?? c.h2}</h2>
+      <p>{c.p}</p>
+    </div>
+    <div class="cta-act">
+      <a class="btn btn--sand btn--lg" href={path('emergency', lang)}>{ui[lang].nav.emergency}<Arrow /></a>
+      <p><a href={`mailto:${site.contact.desk}`}>{site.contact.desk}</a>{site.contact.phone && <> · <a href={`tel:${site.contact.phone.e164}`}>{site.contact.phone.display}</a></>}</p>
+    </div>
+  </div>
+</section>

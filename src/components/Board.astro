@@ -1,0 +1,27 @@
+---
+/** The departure board: what happens after you report, and when. */
+import { site, type Lang } from '../config/site';
+import { timeline } from '../data/timeline';
+interface Props { lang: Lang; id?: string }
+const { lang, id = 'board' } = Astro.props;
+const rows = timeline[lang].filter((s) => s.board);
+const copy = {
+  de: { title: 'Fahrplan ab Ihrer Meldung', desk: site.promises.always ? 'Desk besetzt · 24/7' : 'Desk besetzt', foot: 'Richtwerte. Jeder Fall ist anders, der Ablauf nicht.', time: 'Zeit', what: 'Was passiert' },
+  en: { title: 'Timetable from your report', desk: site.promises.always ? 'Desk staffed · 24/7' : 'Desk staffed', foot: 'Targets. Every case is different; the sequence is not.', time: 'Time', what: 'What happens' },
+}[lang];
+---
+<section class="board on-petrol" aria-labelledby={`${id}-title`}>
+  <div class="board-head">
+    <h2 class="board-title" id={`${id}-title`}>{copy.title}</h2>
+    <span class="desk"><span class="desk-dot" aria-hidden="true"></span>{copy.desk}</span>
+  </div>
+  <ol class="board-rows">
+    {rows.map((r) => (
+      <li class="board-row">
+        <span class="time"><span class="visually-hidden">{copy.time}: </span>{r.time}</span>
+        <span class="what">{r.board}<span class="who">{r.who}</span></span>
+      </li>
+    ))}
+  </ol>
+  <p class="board-foot">{copy.foot}</p>
+</section>

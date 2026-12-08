@@ -1,0 +1,18 @@
+---
+import type { Lang } from '../config/site';
+import { ui } from '../i18n/ui';
+import type { Source } from '../data/stats';
+interface Props { lang: Lang; items: Source[]; idPrefix?: string }
+const { lang, items, idPrefix = 'src' } = Astro.props;
+const fmt = (d: string) => (d.length === 4 ? d : new Intl.DateTimeFormat(lang === 'de' ? 'de-CH' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(d)));
+---
+<div>
+  <h3 class="label">{ui[lang].sourcesTitle}</h3>
+  <ol class="sources">
+    {items.map((s, i) => (
+      <li id={`${idPrefix}-${i + 1}`}>
+        <span>{s.publisher}: <a href={s.url} rel="noopener" lang={s.publisher === 'VulnCheck' ? 'en' : 'de'}>{s.title}</a>, {fmt(s.date)}.</span>
+      </li>
+    ))}
+  </ol>
+</div>

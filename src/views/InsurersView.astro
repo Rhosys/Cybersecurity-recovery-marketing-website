@@ -1,0 +1,186 @@
+---
+import Base from '../layouts/Base.astro';
+import RailSection from '../components/RailSection.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Arrow from '../components/Arrow.astro';
+import { site, type Lang } from '../config/site';
+import { pages, path } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { webPage, faqPage, breadcrumbs } from '../lib/schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const de = {
+  title: 'Für Versicherer und Broker: Wiederherstellung nach Cyberangriffen',
+  crumb: 'Für Versicherer',
+  description: 'Wir übernehmen für Ihre Versicherten Incident Response und Wiederherstellung: Annahme rund um die Uhr ohne Retainer, Erstbericht innert 24 Stunden, schadenstaugliche Dokumentation, feste Sätze.',
+  h1: 'Wir übernehmen die Wiederherstellung. Sie behalten den Schaden im Griff.',
+  lead: 'Ihre Versicherten brauchen im Schadenfall jemanden, der sofort annimmt und den Betrieb zurückbringt. Sie brauchen jemanden, der den Schaden klein hält und sauber dokumentiert. Das ist dieselbe Arbeit.',
+  s1: {
+    label: 'Schadenhöhe',
+    h2: 'Der Schaden wächst mit jedem Tag Stillstand.',
+    paras: [
+      'Bei Cybervorfällen sind Betriebsunterbruch und Wiederherstellung oft die grössten Posten, grösser als Forensik, Rechtsberatung oder Lösegeld. Wer schnell und auf sauberer Basis wiederherstellt, senkt den Schaden direkt.',
+      'Klassische Incident Response ist auf Aufklärung ausgerichtet. Die ist nötig: für Regress, Meldepflichten und Ihre Deckungsprüfung. Sie darf die Wiederherstellung aber nicht blockieren. Wir trennen die beiden Stränge. Beweise sichern wir in den ersten Stunden, wiederhergestellt wird parallel.',
+      'Und am ersten Tag ist der Engpass Kapazität. Versicherte ohne Retainer warten oft, bis irgendwo ein Team frei wird. Wir nehmen an.',
+    ],
+  },
+  s2: {
+    label: 'Leistungen',
+    h2: 'Was Sie von uns erhalten.',
+    rows: [
+      { k: 'Annahme rund um die Uhr', v: 'Ihre Versicherten erreichen uns ohne Retainer. Ihre Schadenhotline kann Cyberfälle direkt an unseren Desk weiterleiten, mit eigener Referenz pro Gesellschaft.' },
+      { k: 'Erstbericht innert 24 Stunden', v: 'Art des Vorfalls, betroffene Systeme, erste Einschätzung zu Ausmass, Dauer und Kosten. Mit Einwilligung der Versicherten direkt an Ihre Schadenabteilung.' },
+      { k: 'Tägliche Lageberichte', v: 'Ein Stand pro Tag während der Wiederherstellung, immer im gleichen Format. Kein Nachfragen nötig.' },
+      { k: 'Schadenstaugliche Dokumentation', v: 'Zeitachse, Beweissicherung mit lückenloser Beweiskette, Massnahmen, Ausfallzeiten pro Geschäftsprozess. Kosten getrennt nach Forensik, Eindämmung, Wiederherstellung und Härtung.' },
+      { k: 'Feste Sätze', v: 'Stunden- und Tagessätze schriftlich vor Beginn, Kostenschätzung nach der Triage. Abrechnung nach Positionen, prüfbar.' },
+      { k: 'Abschlussbericht', v: 'Ursache, Einfallstor, Massnahmen. Grundlage für einen allfälligen Regress und für die Risikobeurteilung bei der Erneuerung.' },
+    ],
+  },
+  s3: {
+    label: 'Zusammenarbeit',
+    h2: 'So arbeiten wir mit Ihnen zusammen.',
+    steps: [
+      { h: 'Gespräch', p: 'Mit Schaden und Underwriting: Ihre Abläufe, Ihre Formulare, Ihre Freigabegrenzen.' },
+      { h: 'Panel-Vereinbarung', p: 'Sätze, Berichtsformate, Datenaustausch und Kapazitätszusage schriftlich, nach Schweizer Recht.' },
+      { h: 'Weiterleitung', p: 'Ihre Hotline oder Schadenmeldung verweist im Cyberfall auf uns. Wir bestätigen jeden Fall an Sie und an die Versicherten.' },
+      { h: 'Prävention', p: 'Auf Wunsch Bereitschaftschecks für Versicherte: Wiederherstellungstest der Sicherungen, Härtung der Identitäten, Notfallplan. Messbar für Ihre Risikoprüfung.' },
+    ],
+  },
+  s4: {
+    label: 'Fragen',
+    h2: 'Häufige Fragen von Versicherern.',
+    faq: [
+      { q: 'Arbeiten Sie nur für Versicherte unserer Gesellschaft?', a: 'Nein. Wir nehmen jeden Fall an. Mit einer Panel-Vereinbarung reservieren wir Kapazität für Ihre Versicherten und berichten in Ihrem Format.' },
+      { q: 'Wie wird abgerechnet?', a: 'Nach schriftlich vereinbarten Sätzen und Positionen, direkt mit Ihnen oder mit den Versicherten, wie es Ihre Police vorsieht.' },
+      { q: 'Was, wenn bereits ein anderer Dienstleister involviert ist?', a: 'Wir übernehmen geordnet oder arbeiten zu. Die Forensik kann beim bisherigen Team bleiben, wir konzentrieren uns auf die Wiederherstellung.' },
+      { q: 'Übernehmen Sie Fälle in Deutschland und Österreich?', a: 'Ja. Wir arbeiten remote im ganzen DACH-Raum, auf Deutsch und Englisch. Einsätze vor Ort planen wir je nach Fall.' },
+      { q: 'Wer erhält welche Informationen?', a: 'Wir arbeiten im Auftrag der Versicherten. Informationen an Sie fliessen mit deren Einwilligung und im Rahmen der Police. Daten verarbeiten wir nach Schweizer Datenschutzgesetz und, wo anwendbar, nach DSGVO.' },
+    ],
+  },
+  cta: {
+    h2: 'Sprechen wir über Ihre Versicherten.',
+    p: 'Ein Gespräch mit Schaden oder Underwriting genügt für den Anfang. Wir kommen auch zu Ihnen.',
+    btn: 'Gespräch vereinbaren',
+    subject: 'Zusammenarbeit Cyber-Schadenfälle',
+  },
+};
+
+const en: typeof de = {
+  title: 'For insurers and brokers: recovery after cyberattacks',
+  crumb: 'For insurers',
+  description: 'We take over incident response and recovery for your insureds: 24/7 acceptance without a retainer, first report within 24 hours, claims-grade documentation, fixed rates.',
+  h1: 'We take over the recovery. You keep the loss under control.',
+  lead: 'Your insureds need someone who picks up immediately and brings the business back. You need someone who keeps the loss small and documents it properly. It is the same work.',
+  s1: {
+    label: 'Loss size',
+    h2: 'The loss grows with every day of downtime.',
+    paras: [
+      'In cyber incidents, business interruption and recovery are often the largest items, larger than forensics, legal advice or ransom. Recovering fast and on a clean base reduces the loss directly.',
+      'Classic incident response is built around investigation. It is necessary: for recourse, reporting duties and your coverage assessment. But it must not block recovery. We run the two tracks separately. Evidence is preserved in the first hours; recovery runs in parallel.',
+      'And on day one, the bottleneck is capacity. Insureds without a retainer often wait until a team somewhere frees up. We pick up.',
+    ],
+  },
+  s2: {
+    label: 'Deliverables',
+    h2: 'What you get from us.',
+    rows: [
+      { k: 'Acceptance around the clock', v: 'Your insureds reach us without a retainer. Your claims hotline can route cyber cases straight to our desk, with a reference per insurer.' },
+      { k: 'First report within 24 hours', v: 'Type of incident, affected systems, a first estimate of scope, duration and cost. With the insured’s consent, straight to your claims department.' },
+      { k: 'Daily status reports', v: 'One update per day during recovery, always in the same format. No chasing needed.' },
+      { k: 'Claims-grade documentation', v: 'Timeline, evidence with an unbroken chain of custody, measures, downtime per business process. Costs split into forensics, containment, recovery and hardening.' },
+      { k: 'Fixed rates', v: 'Hourly and daily rates in writing before we start, a cost estimate after triage. Invoiced by line item, auditable.' },
+      { k: 'Final report', v: 'Root cause, point of entry, measures. A basis for any recourse and for the risk assessment at renewal.' },
+    ],
+  },
+  s3: {
+    label: 'Working together',
+    h2: 'How we work with you.',
+    steps: [
+      { h: 'Conversation', p: 'With claims and underwriting: your processes, your forms, your approval limits.' },
+      { h: 'Panel agreement', p: 'Rates, report formats, data exchange and a capacity commitment in writing, under Swiss law.' },
+      { h: 'Routing', p: 'Your hotline or claims notice points cyber cases to us. We confirm every case to you and to the insured.' },
+      { h: 'Prevention', p: 'On request, readiness checks for insureds: backup restore tests, identity hardening, an incident plan. Measurable for your risk assessment.' },
+    ],
+  },
+  s4: {
+    label: 'Questions',
+    h2: 'Questions insurers ask.',
+    faq: [
+      { q: 'Do you only work for our insureds?', a: 'No. We take every case. With a panel agreement we reserve capacity for your insureds and report in your format.' },
+      { q: 'How is billing handled?', a: 'By rates and line items agreed in writing, directly with you or with the insured, as your policy provides.' },
+      { q: 'What if another provider is already involved?', a: 'We take over in an orderly way or work alongside. Forensics can stay with the existing team while we focus on recovery.' },
+      { q: 'Do you take cases in Germany and Austria?', a: 'Yes. We work remotely across the DACH region, in German and English. On-site work is planned case by case.' },
+      { q: 'Who receives which information?', a: 'We work on behalf of the insured. Information reaches you with their consent and within the policy. We process data under the Swiss FADP and, where applicable, the GDPR.' },
+    ],
+  },
+  cta: {
+    h2: 'Let’s talk about your insureds.',
+    p: 'A conversation with claims or underwriting is enough to start. We are happy to come to you.',
+    btn: 'Arrange a conversation',
+    subject: 'Cyber claims partnership',
+  },
+};
+
+const c = { de, en }[lang];
+const p = path('insurers', lang);
+const schema = [
+  webPage({ lang, path: p, name: c.title, description: c.description }),
+  faqPage(lang, p, c.s4.faq),
+  breadcrumbs([{ name: ui[lang].home, path: path('home', lang) }, { name: c.crumb, path: p }]),
+];
+---
+<Base lang={lang} title={c.title} description={c.description} path={p} alternates={pages.insurers} current="insurers" schema={schema}>
+  <section class="page-hero">
+    <div class="wrap grid">
+      <div class="page-hero-copy">
+        <Breadcrumbs lang={lang} items={[{ name: ui[lang].home, path: path('home', lang) }, { name: c.crumb, path: p }]} />
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+        <p><a class="btn btn--line" href={`mailto:${site.contact.partners}?subject=${encodeURIComponent(c.cta.subject)}`}>{c.cta.btn}<Arrow /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <RailSection num="01" label={c.s1.label} id="loss">
+    <h2 id="loss-h">{c.s1.h2}</h2>
+    <div class="stack measure">
+      {c.s1.paras.map((t, i) => <p class={i === 0 ? 'lead' : undefined}>{t}</p>)}
+    </div>
+  </RailSection>
+
+  <RailSection num="02" label={c.s2.label} id="deliverables">
+    <h2 id="deliverables-h">{c.s2.h2}</h2>
+    <dl class="ledger">
+      {c.s2.rows.map((r) => <div><dt>{r.k}</dt><dd>{r.v}</dd></div>)}
+    </dl>
+  </RailSection>
+
+  <RailSection num="03" label={c.s3.label} id="together" band>
+    <h2 id="together-h">{c.s3.h2}</h2>
+    <ol class="steps">
+      {c.s3.steps.map((s) => <li><h3>{s.h}</h3><p>{s.p}</p></li>)}
+    </ol>
+  </RailSection>
+
+  <RailSection num="04" label={c.s4.label} id="faq">
+    <h2 id="faq-h">{c.s4.h2}</h2>
+    <div class="faq">
+      {c.s4.faq.map((f) => <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}
+    </div>
+  </RailSection>
+
+  <section class="cta-band on-petrol" aria-labelledby="partner-h">
+    <div class="wrap grid">
+      <div class="cta-copy">
+        <h2 id="partner-h">{c.cta.h2}</h2>
+        <p>{c.cta.p}</p>
+      </div>
+      <div class="cta-act">
+        <a class="btn btn--sand btn--lg" href={`mailto:${site.contact.partners}?subject=${encodeURIComponent(c.cta.subject)}`}>{c.cta.btn}<Arrow /></a>
+        <p><a href={`mailto:${site.contact.partners}`}>{site.contact.partners}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

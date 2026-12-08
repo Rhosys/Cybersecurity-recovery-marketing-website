@@ -1,0 +1,59 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Infrastructure, API and website
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      SITE_URL: https://recovery.rhosys.ch
+      AWS_REGION: eu-central-2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm run build:api
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: eu-central-2
+
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.10.7
+          tofu_wrapper: false
+
+      - name: Apply infrastructure (bucket, CDN, API)
+        run: |
+          tofu -chdir=deploy init -input=false
+          tofu -chdir=deploy apply -auto-approve -input=false
+
+      - name: Publish website
+        run: |
+          export SITE_BUCKET_NAME="$(tofu -chdir=deploy output -raw site_bucket_name)"
+          npx tsx scripts/deploy-website.ts publish "$(tofu -chdir=deploy output -raw site_prefix)"
+
+      - name: Invalidate CDN
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "$(tofu -chdir=deploy output -raw cloudfront_distribution_id)" \
+            --paths '/*'

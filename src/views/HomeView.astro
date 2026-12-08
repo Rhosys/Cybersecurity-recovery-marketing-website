@@ -1,0 +1,285 @@
+---
+import Base from '../layouts/Base.astro';
+import Board from '../components/Board.astro';
+import IntakeShort from '../components/IntakeShort.astro';
+import RailSection from '../components/RailSection.astro';
+import Timetable from '../components/Timetable.astro';
+import ReportsChart from '../components/ReportsChart.astro';
+import Sources from '../components/Sources.astro';
+import Arrow from '../components/Arrow.astro';
+import { site, type Lang } from '../config/site';
+import { pages, path, incidentPath } from '../i18n/routes';
+import { num, pct, minutes } from '../i18n/format';
+import { incidents } from '../data/incidents';
+import { reportsPerYear, mandatoryReports2025, exploitedBeforeDisclosure, growthFactor, sources } from '../data/stats';
+import { webPage } from '../lib/schema';
+import { ui } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const first = reportsPerYear[0];
+const latest = reportsPerYear[reportsPerYear.length - 1];
+const rm = minutes(site.promises.responseMinutes, lang);
+const p = site.promises;
+
+const de = {
+  title: 'Cyberangriff? Sofort Hilfe und Wiederherstellung',
+  description: `Angegriffen? Schreiben Sie uns. Bestätigung sofort, Rückruf innert ${rm}, rund um die Uhr. Wir bringen Ihren Betrieb nach Ransomware, BEC und Co. zurück – ohne Retainer.`,
+  h1: 'Wenn alles stillsteht, zählt, wer antwortet.',
+  lead: `Die Meldungen von Cybervorfällen an den Bund haben sich seit ${first.year} versechsfacht. Die Zahl der Teams, die nachts um zwei einen Ransomware-Fall übernehmen, nicht. Wir übernehmen ihn – und bringen Ihren Betrieb zurück.`,
+  assure: [
+    { k: 'Bestätigung', v: 'sofort, per E-Mail' },
+    { k: 'Rückruf', v: `innert ${rm}${p.always ? ', 24/7' : ''}` },
+    ...(p.noRetainer ? [{ k: 'Retainer', v: 'nicht nötig' }] : []),
+  ],
+  s1: {
+    label: 'Der eigentliche Fehler',
+    h2: 'Unternehmen scheitern selten am Angriff. Sie scheitern an den Stunden danach.',
+    intro: 'Die Abwehr hat versagt. Das ist passiert und lässt sich nicht ändern. Über den Schaden entscheidet jetzt, wie schnell Sie wieder arbeiten. Und genau dort gehen Tage verloren:',
+    items: [
+      { h: 'Niemand nimmt ab.', p: 'Spezialisierte Teams sind knapp und bedienen zuerst Kunden mit Retainer-Vertrag. Wer keinen hat, telefoniert sich durch, während die Verschlüsselung weiterläuft. Wir nehmen jeden Fall an, mit oder ohne Vertrag.' },
+      { h: 'Das Backup ist auch betroffen.', p: 'Angreifer suchen zuerst die Sicherungen. Eine Wiederherstellung ohne geprüft saubere Basis holt den Angreifer gleich mit zurück.' },
+      { h: 'Forensik ja, Betrieb nein.', p: 'Die Untersuchung dauert Wochen, Ihr Betrieb kann nicht so lange warten. Wir sichern die Beweise für Versicherung und Behörden und stellen parallel wieder her.' },
+      { h: 'Die Frist läuft ab.', p: 'Betreiber kritischer Infrastrukturen müssen Cyberangriffe innert 24 Stunden dem BACS melden. Dazu kommen Datenschutz, FINMA und die Obliegenheiten Ihrer Versicherung.' },
+    ],
+  },
+  s2: { label: 'Ablauf', h2: 'Der Ablauf steht, bevor Sie uns schreiben.', intro: 'Jeder Fall ist anders. Was wann passiert, ist es nicht. Sie wissen ab der ersten Minute, was als Nächstes kommt.' },
+  s3: {
+    label: 'Vorfälle',
+    h2: 'Fünf Arten von Vorfällen. Eine Frage: Was tun Sie in der ersten Stunde?',
+    cols: ['Vorfall', 'Erstes Anzeichen', 'Erster Schritt'],
+    all: 'Alle Vorfälle im Überblick',
+  },
+  s4: {
+    label: 'Lage',
+    h2: 'Die Nachfrage wächst schneller als die Hilfe.',
+    chartTitle: 'Meldungen zu Cybervorfällen an das Bundesamt für Cybersicherheit',
+    chartSub: `Freiwillige Meldungen pro Jahr, ${first.year}–${latest.year}. 2023 stammten rund 10 % von Unternehmen.`,
+    table: 'Als Tabelle anzeigen',
+    year: 'Jahr',
+    value: 'Meldungen',
+    facts: [
+      { fig: `${growthFactor}×`, text: `so viele Meldungen wie ${first.year}: ${num(latest.value, lang)} im Jahr ${latest.year}.`, src: 1 },
+      { fig: pct(exploitedBeforeDisclosure.share, lang), text: `der ${exploitedBeforeDisclosure.year} ausgenutzten Schwachstellen wurden am Tag ihrer Veröffentlichung oder früher angegriffen. Patchen allein hält niemanden mehr draussen.`, src: 2 },
+      { fig: num(mandatoryReports2025.value, lang), text: 'Pflichtmeldungen kritischer Infrastrukturen 2025, im ersten Jahr der 24-Stunden-Meldepflicht.', src: 3 },
+    ],
+  },
+  s5: {
+    label: 'Versicherer',
+    h2: 'Für Versicherer: Wir übernehmen die Wiederherstellung.',
+    body: 'Betriebsunterbruch ist bei Cyberschäden oft der grösste Kostentreiber. Jeder Tag, den Ihre Versicherten früher wieder arbeiten, ist ein Tag weniger Schaden. Wir nehmen den Fall sofort an, dokumentieren schadenstauglich und arbeiten zu schriftlich vereinbarten Sätzen.',
+    points: [
+      { k: 'Annahme', v: 'rund um die Uhr, auch ohne Retainer der Versicherten' },
+      { k: 'Erstbericht', v: 'innert 24 Stunden, mit Einwilligung der Versicherten' },
+      { k: 'Dokumentation', v: 'Zeitachse, Beweiskette, Kosten nach Positionen' },
+    ],
+    cta: 'Für Versicherer und Broker',
+  },
+  s6: {
+    label: 'Vertrauen',
+    h2: 'Vertrauen muss man nachprüfen können.',
+    rows: [
+      { k: 'Schweizer Unternehmen', v: `${site.company.legalName}, ${site.company.city}. Handelsregister ${site.company.uid}. Verträge nach Schweizer Recht.` },
+      { k: 'Wir betreiben Sicherheit selbst', v: 'Rhosys entwickelt und betreibt Authress, eine Plattform für Login und Zugriffskontrolle, die Software-Unternehmen in ihre Produkte einbauen. Wir wissen, wie Identitätssysteme brechen und wie man sie wieder aufbaut.', link: { href: site.proof.authress, text: 'authress.io' } },
+      { k: 'Wir teilen, was wir wissen', v: 'soc2.fyi, unser offener Leitfaden zu SOC 2. Vorträge zu Sicherheitsarchitektur an FOSDEM, QCon und dem AWS Summit Zürich.', link: { href: site.proof.talks, text: 'Vorträge' } },
+      { k: 'Diese Website', v: 'Keine Cookies, kein Tracking, keine Skripte oder Schriften von Drittanbietern, strikte Content Security Policy. Prüfen Sie es in den Entwicklerwerkzeugen Ihres Browsers. Wer Sicherheit verkauft, sollte bei sich anfangen.' },
+      ...(p.fixedRates ? [{ k: 'Klare Preise', v: 'Stunden- und Tagessätze schriftlich vor Beginn. Keine Retainer-Pflicht, keine Überraschungen in der Schlussrechnung.' }] : []),
+    ],
+  },
+  s7: {
+    h2: 'Schreiben Sie uns jetzt. Die Antwort kommt sofort.',
+    body: `Eine E-Mail-Adresse genügt. Sie erhalten sofort eine Bestätigung mit Fallnummer, ein Responder meldet sich innert ${rm}.`,
+    partners: 'Versicherer, Broker, Partner:',
+  },
+};
+
+const en: typeof de = {
+  title: 'Cyberattack? Immediate response and recovery',
+  description: `Under attack? Write to us. Acknowledged immediately, call-back within ${rm}, around the clock. We bring your business back after ransomware, BEC and more – no retainer needed.`,
+  h1: 'When everything stops, what matters is who answers.',
+  lead: `Reports of cyber incidents to the Swiss federal government have grown six-fold since ${first.year}. The number of teams who take a ransomware case at two in the morning has not. We take it – and bring your business back.`,
+  assure: [
+    { k: 'Acknowledgement', v: 'immediate, by email' },
+    { k: 'Call-back', v: `within ${rm}${p.always ? ', 24/7' : ''}` },
+    ...(p.noRetainer ? [{ k: 'Retainer', v: 'not required' }] : []),
+  ],
+  s1: {
+    label: 'The real failure',
+    h2: 'Companies rarely fail at the attack. They fail in the hours after it.',
+    intro: 'The defences failed. That has happened and cannot be undone. What decides the damage now is how fast you are working again. And that is exactly where days are lost:',
+    items: [
+      { h: 'Nobody picks up.', p: 'Specialist teams are scarce and serve retainer customers first. Without a contract, you phone around while the encryption keeps running. We take every case, with or without a contract.' },
+      { h: 'The backup is hit too.', p: 'Attackers go for the backups first. Restoring without a verified-clean base brings the attacker straight back with it.' },
+      { h: 'Forensics yes, operations no.', p: 'The investigation takes weeks; your business cannot wait that long. We preserve evidence for insurers and authorities and recover in parallel.' },
+      { h: 'The deadline runs out.', p: 'Swiss critical-infrastructure operators must report cyberattacks to the BACS within 24 hours. Add data protection, FINMA and your insurer’s notification duties.' },
+    ],
+  },
+  s2: { label: 'Sequence', h2: 'The sequence is fixed before you write to us.', intro: 'Every case is different. What happens when is not. From the first minute you know what comes next.' },
+  s3: {
+    label: 'Incidents',
+    h2: 'Five kinds of incident. One question: what do you do in the first hour?',
+    cols: ['Incident', 'First sign', 'First move'],
+    all: 'All incidents at a glance',
+  },
+  s4: {
+    label: 'Situation',
+    h2: 'Demand is growing faster than help.',
+    chartTitle: 'Cyber incident reports to the Swiss Federal Office for Cybersecurity',
+    chartSub: `Voluntary reports per year, ${first.year}–${latest.year}. In 2023 about 10% came from companies.`,
+    table: 'Show as table',
+    year: 'Year',
+    value: 'Reports',
+    facts: [
+      { fig: `${growthFactor}×`, text: `as many reports as in ${first.year}: ${num(latest.value, lang)} in ${latest.year}.`, src: 1 },
+      { fig: pct(exploitedBeforeDisclosure.share, lang), text: `of vulnerabilities exploited in ${exploitedBeforeDisclosure.year} were attacked on or before the day they were published. Patching alone no longer keeps anyone out.`, src: 2 },
+      { fig: num(mandatoryReports2025.value, lang), text: 'mandatory reports from critical infrastructure in 2025, the first year of the 24-hour reporting duty.', src: 3 },
+    ],
+  },
+  s5: {
+    label: 'Insurers',
+    h2: 'For insurers: we take over the recovery.',
+    body: 'Business interruption is often the largest cost driver in cyber claims. Every day your insureds are back at work sooner is a day less of loss. We accept the case immediately, document it to claims standard and work at rates agreed in writing.',
+    points: [
+      { k: 'Acceptance', v: 'around the clock, even without a retainer' },
+      { k: 'First report', v: 'within 24 hours, with the insured’s consent' },
+      { k: 'Documentation', v: 'timeline, chain of custody, costs by line item' },
+    ],
+    cta: 'For insurers and brokers',
+  },
+  s6: {
+    label: 'Trust',
+    h2: 'Trust you can verify.',
+    rows: [
+      { k: 'A Swiss company', v: `${site.company.legalName}, ${site.company.city}. Commercial register ${site.company.uid}. Contracts under Swiss law.` },
+      { k: 'We run security ourselves', v: 'Rhosys builds and operates Authress, a login and access-control platform that software companies build into their products. We know how identity systems break and how to rebuild them.', link: { href: site.proof.authress, text: 'authress.io' } },
+      { k: 'We share what we know', v: 'soc2.fyi, our open guide to SOC 2. Talks on security architecture at FOSDEM, QCon and AWS Summit Zurich.', link: { href: site.proof.talks, text: 'Talks' } },
+      { k: 'This website', v: 'No cookies, no tracking, no third-party scripts or fonts, a strict Content Security Policy. Check it in your browser’s developer tools. Anyone selling security should start at home.' },
+      ...(p.fixedRates ? [{ k: 'Clear pricing', v: 'Hourly and daily rates in writing before we start. No retainer required, no surprises on the final invoice.' }] : []),
+    ],
+  },
+  s7: {
+    h2: 'Write to us now. The answer comes immediately.',
+    body: `An email address is enough. You get an acknowledgement with a case number immediately; a responder contacts you within ${rm}.`,
+    partners: 'Insurers, brokers, partners:',
+  },
+};
+
+const c = { de, en }[lang];
+// 1–3 are cited in the copy; 4–7 are the semi-annual reports behind the earlier chart years.
+const srcList = [sources.bacs2025, sources.vulncheck2026, sources.bacsDuty, sources.ncsc2021, sources.ncsc2022, sources.bacs2023, sources.bacs2024];
+---
+<Base lang={lang} title={c.title} description={c.description} path={path('home', lang)} alternates={pages.home} schema={[webPage({ lang, path: path('home', lang), name: c.title, description: c.description })]}>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap grid">
+      <div class="hero-copy">
+        <h1 class="display" id="hero-h">{c.h1}</h1>
+        <p class="lead">{c.lead}<sup><a href="#src-1" aria-label={lang === 'de' ? 'Quelle 1' : 'Source 1'}>1</a></sup></p>
+        <IntakeShort lang={lang} id="hero" source="hero" />
+        <dl class="assure">
+          {c.assure.map((a) => <div><dt>{a.k}</dt><dd>{a.v}</dd></div>)}
+        </dl>
+      </div>
+      <div class="hero-board">
+        <Board lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <RailSection num="01" label={c.s1.label} id="failure">
+    <h2 id="failure-h">{c.s1.h2}</h2>
+    <p class="lead measure">{c.s1.intro}</p>
+    <ol class="failures">
+      {c.s1.items.map((it, i) => (
+        <li>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3>{i === 0 ? <span class="hl">{it.h}</span> : it.h}</h3>
+            <p>{it.p}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </RailSection>
+
+  <RailSection num="02" label={c.s2.label} id="sequence">
+    <h2 id="sequence-h">{c.s2.h2}</h2>
+    <p class="lead measure">{c.s2.intro}</p>
+    <Timetable lang={lang} />
+  </RailSection>
+
+  <RailSection num="03" label={c.s3.label} id="incidents">
+    <h2 id="incidents-h">{c.s3.h2}</h2>
+    <table class="triage">
+      <thead>
+        <tr>{c.s3.cols.map((h) => <th scope="col">{h}</th>)}</tr>
+      </thead>
+      <tbody>
+        {incidents.map((i) => (
+          <tr>
+            <td>
+              <a class="t-name" href={incidentPath(i[lang].slug, lang)}>{i[lang].name}</a>
+              <span class="t-code">{i.code}</span>
+              <p class="t-short">{i[lang].short}</p>
+            </td>
+            <td data-label={c.s3.cols[1]}>{i[lang].firstSign}</td>
+            <td data-label={c.s3.cols[2]}>{i[lang].firstMove}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p><a class="link-arrow" href={path('incidents', lang)}>{c.s3.all}<Arrow /></a></p>
+  </RailSection>
+
+  <RailSection num="04" label={c.s4.label} id="situation">
+    <h2 id="situation-h">{c.s4.h2}</h2>
+    <div class="situation">
+      <ReportsChart lang={lang} title={c.s4.chartTitle} sub={c.s4.chartSub} tableLabel={c.s4.table} yearLabel={c.s4.year} valueLabel={c.s4.value} sourceRef="src-1" sourceLabel="1, 4–7" />
+      <ul class="facts">
+        {c.s4.facts.map((f) => (
+          <li>
+            <span class="fact-figure">{f.fig}</span>
+            <p class="fact-text">{f.text}<sup><a href={`#src-${f.src}`}>{f.src}</a></sup></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <Sources lang={lang} items={srcList} />
+  </RailSection>
+
+  <RailSection num="05" label={c.s5.label} id="insurers" band>
+    <h2 id="insurers-h">{c.s5.h2}</h2>
+    <p class="lead measure">{c.s5.body}</p>
+    <dl class="ledger">
+      {c.s5.points.map((pt) => <div><dt>{pt.k}</dt><dd>{pt.v}</dd></div>)}
+    </dl>
+    <p><a class="link-arrow" href={path('insurers', lang)}>{c.s5.cta}<Arrow /></a></p>
+  </RailSection>
+
+  <RailSection num="06" label={c.s6.label} id="trust">
+    <h2 id="trust-h">{c.s6.h2}</h2>
+    <dl class="ledger">
+      {c.s6.rows.map((row) => (
+        <div>
+          <dt>{row.k}</dt>
+          <dd>{row.v}{'link' in row && row.link && <> <a href={row.link.href} rel="noopener">{row.link.text}</a></>}</dd>
+        </div>
+      ))}
+    </dl>
+  </RailSection>
+
+  <section class="cta-band on-petrol" aria-labelledby="contact-h" id="contact">
+    <div class="wrap grid">
+      <div class="cta-copy">
+        <span class="label">07</span>
+        <h2 id="contact-h">{c.s7.h2}</h2>
+        <p>{c.s7.body}</p>
+      </div>
+      <div class="cta-act">
+        <a class="btn btn--sand btn--lg" href={path('emergency', lang)}>{ui[lang].nav.emergency}<Arrow /></a>
+        <p><a href={`mailto:${site.contact.desk}`}>{site.contact.desk}</a>{site.contact.phone && <> · <a href={`tel:${site.contact.phone.e164}`}>{site.contact.phone.display}</a></>}</p>
+        <p>{c.s7.partners} <a href={`mailto:${site.contact.partners}`}>{site.contact.partners}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

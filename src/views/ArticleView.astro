@@ -1,0 +1,60 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaEmergency from '../components/CtaEmergency.astro';
+import Arrow from '../components/Arrow.astro';
+import type { Lang } from '../config/site';
+import { path, articlePath } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { date } from '../i18n/format';
+import { articleAlternates, readingMinutes } from '../lib/articles';
+import { article as articleSchema, breadcrumbs } from '../lib/schema';
+
+interface Props { lang: Lang; entryId: string }
+const { lang, entryId } = Astro.props;
+const entry = (await getEntry('articles', entryId))!;
+const { Content } = await render(entry);
+const d = entry.data;
+const p = articlePath(d.slug, lang);
+const alternates = await articleAlternates(entry);
+const t = ui[lang];
+const crumbs = [
+  { name: t.home, path: path('home', lang) },
+  { name: t.nav.articles, path: path('articles', lang) },
+  { name: d.title, path: p },
+];
+const disclaimer = lang === 'de'
+  ? 'Dieser Artikel ist eine allgemeine Information und keine Rechtsberatung. Fristen und Pflichten hängen von Branche, Sitz und Vertrag ab.'
+  : 'This article is general information, not legal advice. Deadlines and duties depend on sector, location and contract.';
+const schema = [
+  articleSchema({ lang, path: p, title: d.title, description: d.description, published: d.published, updated: d.updated }),
+  breadcrumbs(crumbs),
+];
+---
+<Base lang={lang} title={d.title} description={d.description} path={p} alternates={alternates} current="articles" ogType="article" schema={schema}>
+  <section class="page-hero">
+    <div class="wrap grid">
+      <div class="page-hero-copy">
+        <Breadcrumbs lang={lang} items={crumbs} />
+        <h1>{d.title}</h1>
+        <p class="lead">{d.description}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap article-layout">
+      <aside class="article-meta">
+        <div><span class="label">{t.published}</span><br /><time datetime={d.published.toISOString().slice(0, 10)}>{date(d.published, lang)}</time></div>
+        {d.updated && <div><span class="label">{t.updated}</span><br /><time datetime={d.updated.toISOString().slice(0, 10)}>{date(d.updated, lang)}</time></div>}
+        <div><span class="label">{t.minutesRead}</span><br />{readingMinutes(entry.body)}</div>
+        <div class="no-print"><a class="link-arrow" href={path('emergency', lang)}>{t.nav.emergency}<Arrow /></a></div>
+      </aside>
+      <article class="prose">
+        <Content />
+        <p class="disclaimer">{disclaimer}</p>
+      </article>
+    </div>
+  </section>
+  <CtaEmergency lang={lang} />
+</Base>

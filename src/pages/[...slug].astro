@@ -1,0 +1,56 @@
+---
+/**
+ * Every localized page is generated from the route registry, so hreflang
+ * pairs can never drift: each entry knows its own translation.
+ */
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import type { Lang } from '../config/site';
+import { pages, incidentPath, articlePath, type PageKey } from '../i18n/routes';
+import { incidents } from '../data/incidents';
+import HomeView from '../views/HomeView.astro';
+import EmergencyView from '../views/EmergencyView.astro';
+import SentView from '../views/SentView.astro';
+import InsurersView from '../views/InsurersView.astro';
+import IncidentsIndexView from '../views/IncidentsIndexView.astro';
+import IncidentView from '../views/IncidentView.astro';
+import ArticlesIndexView from '../views/ArticlesIndexView.astro';
+import ArticleView from '../views/ArticleView.astro';
+import ImprintView from '../views/ImprintView.astro';
+import PrivacyView from '../views/PrivacyView.astro';
+
+export const getStaticPaths = (async () => {
+  // getStaticPaths is hoisted out of the component: keep its helpers inside.
+  const LANGS: Lang[] = ['de', 'en'];
+  const strip = (p: string) => p.replace(/^\/|\/$/g, '');
+  const out: { params: { slug: string }; props: Record<string, unknown> }[] = [];
+  for (const key of Object.keys(pages) as PageKey[]) {
+    for (const lang of LANGS) {
+      out.push({ params: { slug: strip(pages[key][lang]) }, props: { view: key, lang } });
+    }
+  }
+  for (const inc of incidents) {
+    for (const lang of LANGS) {
+      out.push({ params: { slug: strip(incidentPath(inc[lang].slug, lang)) }, props: { view: 'incident', lang, id: inc.id } });
+    }
+  }
+  const articles = await getCollection('articles', (a) => !a.data.draft);
+  for (const a of articles) {
+    const lang = a.data.lang as Lang;
+    out.push({ params: { slug: strip(articlePath(a.data.slug, lang)) }, props: { view: 'article', lang, entryId: a.id } });
+  }
+  return out;
+}) satisfies GetStaticPaths;
+
+const { view, lang, id, entryId } = Astro.props as { view: string; lang: Lang; id?: string; entryId?: string };
+---
+{view === 'home' && <HomeView lang={lang} />}
+{view === 'emergency' && <EmergencyView lang={lang} />}
+{view === 'emergencySent' && <SentView lang={lang} />}
+{view === 'insurers' && <InsurersView lang={lang} />}
+{view === 'incidents' && <IncidentsIndexView lang={lang} />}
+{view === 'incident' && <IncidentView lang={lang} id={id as never} />}
+{view === 'articles' && <ArticlesIndexView lang={lang} />}
+{view === 'article' && <ArticleView lang={lang} entryId={entryId!} />}
+{view === 'imprint' && <ImprintView lang={lang} />}
+{view === 'privacy' && <PrivacyView lang={lang} />}

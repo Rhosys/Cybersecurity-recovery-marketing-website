@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+api/dist/
+deploy/.terraform/
+deploy/*.tfstate*
+deploy/lambda.zip
+.env
+.env.local
+.DS_Store
+*.swp

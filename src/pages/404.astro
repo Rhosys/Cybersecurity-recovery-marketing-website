@@ -1,0 +1,38 @@
+---
+/** Served by CloudFront for any missing path. Bilingual, because the path may be either. */
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { site } from '../config/site';
+---
+<!doctype html>
+<html lang="de-CH" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 | {site.brand}</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#203946" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="root-choose on-petrol">
+      <div class="inner">
+        <a href="/" aria-label={site.brand}><Logo /></a>
+        <div>
+          <p class="label">404</p>
+          <h1 class="display">Diese Seite gibt es nicht.</h1>
+          <p class="lead" lang="en">This page does not exist.</p>
+        </div>
+        <p>
+          Bei einem Vorfall zählt nicht diese Seite, sondern die nächste Minute.<br />
+          <span lang="en">In an incident, the next minute matters more than this page.</span>
+        </p>
+        <ul>
+          <li><a class="btn btn--sand btn--lg" href="/de/notfall/">Notfall melden</a></li>
+          <li><a class="btn btn--line btn--lg" href="/en/emergency/" lang="en">Report an incident</a></li>
+        </ul>
+        <p class="muted"><a href="/de/">Startseite</a> · <a href="/en/" lang="en">Home</a> · <a href={`mailto:${site.contact.desk}`}>{site.contact.desk}</a></p>
+      </div>
+    </main>
+  </body>
+</html>

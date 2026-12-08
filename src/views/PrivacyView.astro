@@ -1,0 +1,124 @@
+---
+/**
+ * Must match what the stack actually does (deploy/*.tf, api/src). Change both
+ * together. Review by counsel before launch.
+ */
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site, type Lang } from '../config/site';
+import { pages, path } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { date } from '../i18n/format';
+import { webPage, breadcrumbs } from '../lib/schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = site.company;
+const de = lang === 'de';
+const asOf = new Date('2026-12-08');
+const title = de ? 'Datenschutzerklärung' : 'Privacy notice';
+const description = de
+  ? 'Keine Cookies, kein Tracking, keine Drittanbieter. Welche Daten eine Notfallmeldung auslöst, wohin sie gehen und wie lange wir sie behalten. Nach nDSG und DSGVO.'
+  : 'No cookies, no tracking, no third parties. What data an incident report involves, where it goes and how long we keep it. Under the Swiss FADP and the GDPR.';
+const p = path('privacy', lang);
+const crumbs = [{ name: ui[lang].home, path: path('home', lang) }, { name: de ? 'Datenschutz' : 'Privacy', path: p }];
+const mail = site.contact.privacy;
+---
+<Base lang={lang} title={title} description={description} path={p} alternates={pages.privacy} schema={[webPage({ lang, path: p, name: title, description }), breadcrumbs(crumbs)]}>
+  <section class="page-hero">
+    <div class="wrap grid">
+      <div class="page-hero-copy">
+        <Breadcrumbs lang={lang} items={crumbs} />
+        <h1>{title}.</h1>
+        <p class="lead">{description}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap article-layout">
+      <aside class="article-meta">
+        <div><span class="label">{de ? 'Stand' : 'As of'}</span><br /><time datetime={asOf.toISOString().slice(0, 10)}>{date(asOf, lang)}</time></div>
+        <div><span class="label">{de ? 'Kontakt' : 'Contact'}</span><br /><a href={`mailto:${mail}`}>{mail}</a></div>
+      </aside>
+      {de ? (
+        <div class="prose">
+          <h2>1. Verantwortliche</h2>
+          <p>{c.legalName}, {c.street}, {c.postalCode} {c.city}, Schweiz. Anfragen zum Datenschutz: <a href={`mailto:${mail}`}>{mail}</a>.</p>
+
+          <h2>2. Was diese Website nicht tut</h2>
+          <p>Sie setzt keine Cookies, verwendet keine Analyse- oder Werbedienste und lädt weder Schriften noch Skripte von Dritten. Im Browser speichern wir höchstens zwei Werte, die Ihr Gerät nie verlassen: Ihre Sprachwahl (<code>rx-lang</code>, localStorage) und, nach einer Meldung, die Fallnummer für das Ergänzungsformular (<code>rx-case</code>, sessionStorage, gelöscht beim Schliessen des Tabs).</p>
+
+          <h2>3. Aufruf der Website</h2>
+          <p>Die Seiten liegen bei Amazon Web Services (AWS) in Zürich und werden über das Content Delivery Network Amazon CloudFront ausgeliefert. Dabei verarbeitet AWS technisch notwendige Daten wie IP-Adresse, Zeitpunkt und angefragte Adresse. Zugriffsprotokolle haben wir deaktiviert; wir werten keine Besucherdaten aus.</p>
+
+          <h2>4. Notfallmeldung</h2>
+          <p><strong>Welche Daten.</strong> Pflicht ist nur Ihre E-Mail-Adresse. Freiwillig: Name, Firma, Telefonnummer, Art des Vorfalls, ob der Angriff andauert, Versicherung und Ihre Beschreibung. Dazu technisch: Sprache, Seite der Meldung, Zeitpunkt.</p>
+          <p><strong>Wozu.</strong> Ausschliesslich, um Ihren Vorfall zu bearbeiten, Sie zu kontaktieren und ein Angebot zu erstellen. Keine Werbung, keine Weitergabe zu Marketingzwecken.</p>
+          <p><strong>Was technisch geschieht.</strong></p>
+          <ol>
+            <li>Zur Prüfung der Adresse fragen wir per DNS ab, ob die Domain Ihrer E-Mail-Adresse E-Mails empfangen kann (MX-Eintrag). Dabei wird nur die Domain verwendet, nicht die Adresse.</li>
+            <li>Die Meldung verarbeitet eine Funktion bei AWS in Zürich. Gespeichert wird sie dort nicht.</li>
+            <li>Die Meldung geht an unseren Einsatzkanal bei <strong>Discord Inc., USA</strong>, damit unsere Responder sie sofort sehen, und als Kopie an unser Notfall-Postfach.</li>
+            <li>Die Bestätigung an Sie und die Kopie versenden wir über Amazon Simple Email Service (AWS, Frankfurt).</li>
+          </ol>
+          <p>Möchten Sie keine Übermittlung in die USA, schreiben Sie direkt an <a href={`mailto:${site.contact.desk}`}>{site.contact.desk}</a> statt das Formular zu nutzen.</p>
+
+          <h2>5. Bekanntgabe ins Ausland</h2>
+          <p>Discord Inc. sitzt in den USA; CloudFront liefert weltweit aus. Wir stützen die Bekanntgabe auf Standardvertragsklauseln der Anbieter und, soweit für Ihre Anfrage nötig, auf Art. 17 Abs. 1 lit. b DSG bzw. Art. 49 Abs. 1 lit. b DSGVO (Abwicklung eines von Ihnen gewünschten Vertrags).</p>
+
+          <h2>6. Rechtsgrundlage nach DSGVO</h2>
+          <p>Für Personen in der EU: Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Massnahmen auf Ihre Anfrage) und lit. f (berechtigtes Interesse am sicheren Betrieb und an der Abwehr von Missbrauch).</p>
+
+          <h2>7. Aufbewahrung</h2>
+          <ul>
+            <li>Meldungen ohne Auftrag: Löschung nach 12 Monaten.</li>
+            <li>Meldungen mit Auftrag: Teil der Geschäftsakten, 10 Jahre (Art. 958f OR).</li>
+            <li>Technische Protokolle der Funktion: 30 Tage, ohne E-Mail-Adresse und Freitext.</li>
+          </ul>
+
+          <h2>8. Ihre Rechte</h2>
+          <p>Sie können Auskunft, Berichtigung, Löschung und Herausgabe Ihrer Daten verlangen und der Bearbeitung widersprechen. Schreiben Sie an <a href={`mailto:${mail}`}>{mail}</a>. Sie können sich zudem beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) oder einer Aufsichtsbehörde in der EU beschweren.</p>
+        </div>
+      ) : (
+        <div class="prose">
+          <h2>1. Controller</h2>
+          <p>{c.legalName}, {c.street}, {c.postalCode} {c.city}, Switzerland. Privacy enquiries: <a href={`mailto:${mail}`}>{mail}</a>.</p>
+
+          <h2>2. What this website does not do</h2>
+          <p>It sets no cookies, uses no analytics or advertising services and loads no fonts or scripts from third parties. In your browser we store at most two values, which never leave your device: your language choice (<code>rx-lang</code>, localStorage) and, after a report, the case number for the follow-up form (<code>rx-case</code>, sessionStorage, cleared when you close the tab).</p>
+
+          <h2>3. Visiting the website</h2>
+          <p>The pages are hosted by Amazon Web Services (AWS) in Zurich and delivered through the Amazon CloudFront content delivery network. AWS processes technically necessary data such as IP address, time and requested address. We have disabled access logs and do not analyse visitor data.</p>
+
+          <h2>4. Incident reports</h2>
+          <p><strong>Which data.</strong> Only your email address is required. Optional: name, company, phone number, type of incident, whether the attack is ongoing, insurer and your description. Technically added: language, page of the report, time.</p>
+          <p><strong>Purpose.</strong> Solely to handle your incident, contact you and prepare an offer. No advertising, no disclosure for marketing.</p>
+          <p><strong>What happens technically.</strong></p>
+          <ol>
+            <li>To check the address we look up via DNS whether its domain can receive email (MX record). Only the domain is used, not the address.</li>
+            <li>A function at AWS in Zurich processes the report. It does not store it.</li>
+            <li>The report goes to our response channel at <strong>Discord Inc., USA</strong>, so our responders see it immediately, and as a copy to our incident mailbox.</li>
+            <li>We send your acknowledgement and the copy through Amazon Simple Email Service (AWS, Frankfurt).</li>
+          </ol>
+          <p>If you do not want a transfer to the USA, write directly to <a href={`mailto:${site.contact.desk}`}>{site.contact.desk}</a> instead of using the form.</p>
+
+          <h2>5. Transfers abroad</h2>
+          <p>Discord Inc. is based in the USA; CloudFront delivers worldwide. We rely on the providers’ standard contractual clauses and, where needed for your request, on Art. 17(1)(b) FADP and Art. 49(1)(b) GDPR (performance of a contract you asked for).</p>
+
+          <h2>6. Legal basis under the GDPR</h2>
+          <p>For people in the EU: Art. 6(1)(b) GDPR (pre-contractual steps at your request) and (f) (legitimate interest in secure operation and preventing abuse).</p>
+
+          <h2>7. Retention</h2>
+          <ul>
+            <li>Reports without an engagement: deleted after 12 months.</li>
+            <li>Reports with an engagement: part of business records, 10 years (Art. 958f Swiss Code of Obligations).</li>
+            <li>Technical logs of the function: 30 days, without email address or free text.</li>
+          </ul>
+
+          <h2>8. Your rights</h2>
+          <p>You can request access, correction, deletion and a copy of your data, and object to processing. Write to <a href={`mailto:${mail}`}>{mail}</a>. You can also complain to the Swiss Federal Data Protection and Information Commissioner (FDPIC) or a supervisory authority in the EU.</p>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

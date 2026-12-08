@@ -1,0 +1,13 @@
+---
+import type { Lang } from '../config/site';
+import { ui } from '../i18n/ui';
+interface Props { lang: Lang; items: { name: string; path: string }[] }
+const { lang, items } = Astro.props;
+---
+<nav class="crumbs" aria-label={ui[lang].breadcrumbs}>
+  <ol>
+    {items.map((it, i) => (
+      <li>{i < items.length - 1 ? <a href={it.path}>{it.name}</a> : <span aria-current="page">{it.name}</span>}</li>
+    ))}
+  </ol>
+</nav>

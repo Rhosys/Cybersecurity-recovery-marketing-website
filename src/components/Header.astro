@@ -1,0 +1,38 @@
+---
+import Logo from './Logo.astro';
+import Arrow from './Arrow.astro';
+import type { Lang } from '../config/site';
+import { path, type PageKey } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+interface Props { lang: Lang; current?: PageKey }
+const { lang, current } = Astro.props;
+const t = ui[lang];
+const items: { key: PageKey; label: string }[] = [
+  { key: 'incidents', label: t.nav.incidents },
+  { key: 'insurers', label: t.nav.insurers },
+  { key: 'articles', label: t.nav.articles },
+];
+const sub = lang === 'de' ? ['Incident', 'Recovery'] : ['Incident', 'Recovery'];
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={path('home', lang)} aria-label={`Rhosys Incident Recovery – ${t.home}`}>
+      <Logo />
+      <span class="brand-sub" aria-hidden="true">{sub[0]}<br />{sub[1]}</span>
+    </a>
+    <nav class="nav" aria-label={t.nav.label}>
+      <ul class="nav-list">
+        {items.map((it) => (
+          <li><a href={path(it.key, lang)} aria-current={current === it.key ? 'page' : undefined}>{it.label}</a></li>
+        ))}
+      </ul>
+      <details class="nav-menu">
+        <summary>{t.nav.menu}</summary>
+        <ul>
+          {items.map((it) => <li><a href={path(it.key, lang)}>{it.label}</a></li>)}
+        </ul>
+      </details>
+      <a class="btn" href={path('emergency', lang)}>{t.nav.emergency}<Arrow /></a>
+    </nav>
+  </div>
+</header>

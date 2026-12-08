@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaEmergency from '../components/CtaEmergency.astro';
+import type { Lang } from '../config/site';
+import { pages, path, articlePath } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { date } from '../i18n/format';
+import { publishedArticles, readingMinutes } from '../lib/articles';
+import { webPage, breadcrumbs } from '../lib/schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const list = await publishedArticles(lang);
+const c = {
+  de: { title: 'Artikel zu Incident Response und Wiederherstellung', crumb: 'Artikel', h1: 'Artikel.', lead: 'Was in der ersten Stunde zählt, welche Fristen gelten und was über die Schadenhöhe entscheidet. Für Geschäftsleitungen, IT-Verantwortliche und Versicherer.', description: 'Fachartikel zu Cyberangriffen in der Schweiz: erste Stunde nach Ransomware, Meldepflichten an BACS, EDÖB und FINMA, Wiederherstellung und Versicherung.' },
+  en: { title: 'Articles on incident response and recovery', crumb: 'Articles', h1: 'Articles.', lead: 'What matters in the first hour, which deadlines apply and what decides the size of the loss. For management, IT leads and insurers.', description: 'Articles on cyberattacks in Switzerland: the first hour after ransomware, reporting duties to the BACS, FDPIC and FINMA, recovery and insurance.' },
+}[lang];
+const p = path('articles', lang);
+const crumbs = [{ name: ui[lang].home, path: path('home', lang) }, { name: c.crumb, path: p }];
+---
+<Base lang={lang} title={c.title} description={c.description} path={p} alternates={pages.articles} current="articles" schema={[webPage({ lang, path: p, name: c.title, description: c.description, type: 'CollectionPage' }), breadcrumbs(crumbs)]}>
+  <section class="page-hero">
+    <div class="wrap grid">
+      <div class="page-hero-copy">
+        <Breadcrumbs lang={lang} items={crumbs} />
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <ul class="index-list">
+        {list.map((a) => (
+          <li>
+            <a href={articlePath(a.data.slug, lang)}>
+              <span class="il-title">{a.data.title}</span>
+              <span class="il-meta"><time datetime={a.data.published.toISOString().slice(0, 10)}>{date(a.data.published, lang)}</time> · {readingMinutes(a.body)} {ui[lang].minutesRead}</span>
+              <span class="il-text">{a.data.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaEmergency lang={lang} />
+</Base>

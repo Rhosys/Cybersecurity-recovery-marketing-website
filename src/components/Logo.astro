@@ -1,0 +1,8 @@
+---
+import wordmark from './logo-wordmark.svg?raw';
+interface Props { title?: string }
+const { title = 'Rhosys' } = Astro.props;
+// Inline so it inherits currentColor; aria via role/title on the wrapper.
+const svg = wordmark.replace('<svg ', `<svg role="img" aria-label="${title}" focusable="false" `);
+---
+<Fragment set:html={svg} />

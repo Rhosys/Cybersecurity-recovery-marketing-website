@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaEmergency from '../components/CtaEmergency.astro';
+import type { Lang } from '../config/site';
+import { pages, path, incidentPath } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { incidents } from '../data/incidents';
+import { webPage, breadcrumbs } from '../lib/schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = {
+  de: { title: 'Cybervorfälle: erkennen, erste Stunde, Wiederherstellung', crumb: 'Vorfälle', h1: 'Fünf Arten von Vorfällen.', lead: 'Für jede: woran Sie sie erkennen, was Sie in der ersten Stunde tun und lassen sollten, und wie wir wiederherstellen. Geschrieben für den Moment, in dem es passiert.', description: 'Ransomware, Business E-Mail Compromise, Lieferkettenangriff, Innentäter, Kompromittierung ohne klares Ziel: Anzeichen, erste Schritte und Wiederherstellung.' },
+  en: { title: 'Cyber incidents: signs, first hour, recovery', crumb: 'Incidents', h1: 'Five kinds of incident.', lead: 'For each: how to recognise it, what to do and not do in the first hour, and how we recover. Written for the moment it happens.', description: 'Ransomware, business email compromise, supply chain attacks, insider threats, compromise without a clear objective: signs, first steps and recovery.' },
+}[lang];
+const p = path('incidents', lang);
+const crumbs = [{ name: ui[lang].home, path: path('home', lang) }, { name: c.crumb, path: p }];
+---
+<Base lang={lang} title={c.title} description={c.description} path={p} alternates={pages.incidents} current="incidents" schema={[webPage({ lang, path: p, name: c.title, description: c.description, type: 'CollectionPage' }), breadcrumbs(crumbs)]}>
+  <section class="page-hero">
+    <div class="wrap grid">
+      <div class="page-hero-copy">
+        <Breadcrumbs lang={lang} items={crumbs} />
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <ul class="index-list">
+        {incidents.map((i) => (
+          <li>
+            <a href={incidentPath(i[lang].slug, lang)}>
+              <span class="il-title">{i[lang].name}</span>
+              <span class="il-meta">{i.code}</span>
+              <span class="il-text">{i[lang].short} {i[lang].firstMove}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaEmergency lang={lang} />
+</Base>

@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import fontSans from '../assets/fonts/ubuntu-sans-latin-wght-normal.woff2?url';
+import Strip from '../components/Strip.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import JsonLd from '../components/JsonLd.astro';
+import IntakeMessages from '../components/IntakeMessages.astro';
+import { site, type Lang } from '../config/site';
+import { htmlLang, hreflang, ogLocale, otherLang, type Alternates, type PageKey } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { organization, website } from '../lib/schema';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Path of this page, e.g. "/de/notfall/". */
+  path: string;
+  alternates: Alternates;
+  current?: PageKey;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  schema?: object[];
+}
+
+const { lang, title, description, path: pagePath, alternates, current, noindex = false, ogType = 'website', schema = [] } = Astro.props;
+const t = ui[lang];
+const canonical = `${site.url}${pagePath}`;
+const ogImage = `${site.url}/og/${lang}.png`;
+const fullTitle = title.includes(site.brand) ? title : `${title} | ${site.brand}`;
+const alt = otherLang(lang);
+const graph = [organization(lang), website(), ...schema];
+---
+<!doctype html>
+<html lang={htmlLang[lang]} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {
+      site.languages.map((l) =>
+        alternates[l] ? <link rel="alternate" hreflang={hreflang[l]} href={`${site.url}${alternates[l]}`} /> : null,
+      )
+    }
+    {alternates.de && alternates.en && <link rel="alternate" hreflang="x-default" href={`${site.url}/`} />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <!-- Honours a language the visitor chose in the footer. Same-origin, CSP-safe. -->
+    <script is:inline src="/js/lang.js"></script>
+    <link rel="preload" href={fontSans} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#203946" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.brand} – ${t.nav.articles}`} href={`${site.url}/${lang}/rss.xml`} />
+    <link rel="alternate" type="text/plain" title="llms.txt" href={`${site.url}/llms.txt`} />
+    <meta property="og:site_name" content={`${site.brand} Recovery`} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:locale:alternate" content={ogLocale[alt]} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <JsonLd data={graph} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <Strip lang={lang} />
+    <Header lang={lang} current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} alternates={alternates} />
+    <IntakeMessages lang={lang} />
+  </body>
+</html>

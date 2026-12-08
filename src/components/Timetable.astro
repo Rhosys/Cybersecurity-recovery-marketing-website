@@ -1,0 +1,19 @@
+---
+import type { Lang } from '../config/site';
+import { timeline } from '../data/timeline';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const youGet = lang === 'de' ? 'Sie erhalten' : 'You get';
+---
+<ol class="timetable">
+  {timeline[lang].map((s) => (
+    <li class="tt-row">
+      <span class="time">{s.time}</span>
+      <div>
+        <h3>{s.title}</h3>
+        <p>{s.body}</p>
+      </div>
+      <p class="tt-out"><span class="label">{youGet}</span>{s.out}</p>
+    </li>
+  ))}
+</ol>

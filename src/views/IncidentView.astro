@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RailSection from '../components/RailSection.astro';
+import CtaEmergency from '../components/CtaEmergency.astro';
+import type { Lang } from '../config/site';
+import { path, incidentPath } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { incidentById, incidents, type IncidentId } from '../data/incidents';
+import { webPage, faqPage, howTo, breadcrumbs } from '../lib/schema';
+
+interface Props { lang: Lang; id: IncidentId }
+const { lang, id } = Astro.props;
+const inc = incidentById(id);
+const d = inc[lang];
+const L = {
+  de: { crumb: 'Vorfälle', now: 'Jetzt sofort', signs: 'Anzeichen', signsH: 'So erkennen Sie es.', dont: 'Bitte nicht', dontH: 'Was Sie jetzt nicht tun sollten.', rec: 'Wiederherstellung', recH: 'Wie wir wiederherstellen.', ins: 'Versicherung', insH: 'Was Ihre Versicherung brauchen wird.', insP: 'Wir dokumentieren das von Anfang an. Wenn Sie selbst beginnen, halten Sie mindestens fest:', faq: 'Fragen', faqH: 'Häufige Fragen.', other: 'Andere Vorfälle', kind: 'Vorfall' },
+  en: { crumb: 'Incidents', now: 'Right now', signs: 'Signs', signsH: 'How to recognise it.', dont: 'Please don’t', dontH: 'What not to do now.', rec: 'Recovery', recH: 'How we recover.', ins: 'Insurance', insH: 'What your insurer will need.', insP: 'We document this from the start. If you begin yourself, record at least:', faq: 'Questions', faqH: 'Common questions.', other: 'Other incidents', kind: 'Incident' },
+}[lang];
+const p = incidentPath(d.slug, lang);
+const alternates = { de: incidentPath(inc.de.slug, 'de'), en: incidentPath(inc.en.slug, 'en') };
+const crumbs = [
+  { name: ui[lang].home, path: path('home', lang) },
+  { name: L.crumb, path: path('incidents', lang) },
+  { name: d.name, path: p },
+];
+const description = `${d.short} ${d.firstMove}`.slice(0, 220);
+const schema = [
+  webPage({ lang, path: p, name: d.title, description }),
+  howTo({ lang, path: p, name: `${d.name}: ${L.now}`, steps: d.now }),
+  faqPage(lang, p, d.faq),
+  breadcrumbs(crumbs),
+];
+const others = incidents.filter((i) => i.id !== id);
+---
+<Base lang={lang} title={d.title} description={description} path={p} alternates={alternates} current="incidents" schema={schema}>
+  <section class="page-hero">
+    <div class="wrap grid">
+      <div class="page-hero-copy">
+        <Breadcrumbs lang={lang} items={crumbs} />
+        <span class="label">{L.kind} · {inc.code}</span>
+        <h1>{d.title}</h1>
+        <p class="lead">{d.lead}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="now-h">
+    <div class="wrap grid">
+      <div class="rail-body emergency-form">
+        <div class="board on-petrol">
+          <div class="board-head"><h2 class="board-title" id="now-h">{L.now}</h2></div>
+          <ol class="board-list">{d.now.map((s) => <li>{s}</li>)}</ol>
+        </div>
+      </div>
+      <aside class="emergency-aside" aria-label={L.dont}>
+        <h2 class="label">{L.dont}</h2>
+        <ul class="ruled-list ruled-list--dont">{d.dont.map((s) => <li>{s}</li>)}</ul>
+      </aside>
+    </div>
+  </section>
+
+  <RailSection num="01" label={L.signs} id="signs">
+    <h2 id="signs-h">{L.signsH}</h2>
+    <ul class="ruled-list measure">{d.signs.map((s) => <li>{s}</li>)}</ul>
+  </RailSection>
+
+  <RailSection num="02" label={L.rec} id="recovery">
+    <h2 id="recovery-h">{L.recH}</h2>
+    <ol class="steps">{d.recovery.map((s) => <li><h3>{s.title}</h3><p>{s.body}</p></li>)}</ol>
+  </RailSection>
+
+  <RailSection num="03" label={L.ins} id="insurance" band>
+    <h2 id="insurance-h">{L.insH}</h2>
+    <p class="measure">{L.insP}</p>
+    <ul class="ruled-list measure">{d.insurer.map((s) => <li>{s}</li>)}</ul>
+  </RailSection>
+
+  <RailSection num="04" label={L.faq} id="faq">
+    <h2 id="faq-h">{L.faqH}</h2>
+    <div class="faq">{d.faq.map((f) => <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>)}</div>
+  </RailSection>
+
+  <RailSection num="05" label={L.other} id="other">
+    <ul class="index-list">
+      {others.map((o) => (
+        <li><a href={incidentPath(o[lang].slug, lang)}><span class="il-title">{o[lang].name}</span><span class="il-meta">{o.code}</span><span class="il-text">{o[lang].short}</span></a></li>
+      ))}
+    </ul>
+  </RailSection>
+
+  <CtaEmergency lang={lang} />
+</Base>

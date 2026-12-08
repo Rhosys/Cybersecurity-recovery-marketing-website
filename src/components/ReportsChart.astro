@@ -1,0 +1,64 @@
+---
+/**
+ * Voluntary reports to the Swiss federal cyber office per year.
+ * Single series, one hue: columns, 4px rounded data-end, square baseline,
+ * hairline grid, first and last values labelled, the rest on hover/focus and
+ * in the table view. SVG attributes only (no style attributes, CSP-safe).
+ */
+import type { Lang } from '../config/site';
+import { num } from '../i18n/format';
+import { reportsPerYear } from '../data/stats';
+interface Props { lang: Lang; title: string; sub: string; tableLabel: string; yearLabel: string; valueLabel: string; sourceRef?: string; sourceLabel?: string }
+const { lang, title, sub, tableLabel, yearLabel, valueLabel, sourceRef, sourceLabel = '1' } = Astro.props;
+
+const W = 640, H = 300, L = 70, R = 8, T = 30, B = 34;
+const plotW = W - L - R, plotH = H - T - B;
+const max = 70_000;
+const ticks = [0, 20_000, 40_000, 60_000];
+const band = plotW / reportsPerYear.length;
+const bw = 26, r = 4;
+const y = (v: number) => T + plotH - (v / max) * plotH;
+const base = y(0);
+const last = reportsPerYear.length - 1;
+const cols = reportsPerYear.map((d, i) => {
+  const x = L + band * i + (band - bw) / 2;
+  const top = y(d.value);
+  const path = `M${x},${base}V${top + r}Q${x},${top} ${x + r},${top}H${x + bw - r}Q${x + bw},${top} ${x + bw},${top + r}V${base}Z`;
+  return { ...d, x, top, path, cx: x + bw / 2, label: num(d.value, lang), labelled: i === 0 || i === last, bandX: L + band * i };
+});
+const titleId = `chart-${lang}-t`;
+const descId = `chart-${lang}-d`;
+---
+<figure class="figure">
+  <figcaption>
+    <p class="figure-title" id={titleId}>{title}{sourceRef && <sup><a href={`#${sourceRef}`}>{sourceLabel}</a></sup>}</p>
+    <p class="figure-sub" id={descId}>{sub}</p>
+  </figcaption>
+  <svg class="chart" viewBox={`0 0 ${W} ${H}`} role="group" aria-labelledby={titleId} aria-describedby={descId}>
+    {ticks.map((tk) => (
+      <g aria-hidden="true">
+        {tk > 0 && <line class="grid-line" x1={L} x2={W - R} y1={y(tk)} y2={y(tk)} />}
+        <text class="tick" x={L - 10} y={y(tk) + 4} text-anchor="end">{num(tk, lang)}</text>
+      </g>
+    ))}
+    {cols.map((c) => (
+      <g class:list={['col', { 'is-labelled': c.labelled }]} tabindex="0" role="img" aria-label={`${c.year}: ${c.label}`}>
+        <title>{`${c.year}: ${c.label}`}</title>
+        <rect class="hit" x={c.bandX + 2} y={T - 24} width={band - 4} height={plotH + 24} />
+        <path class="bar" d={c.path} />
+        <text class="val" x={c.cx} y={c.top - 9} text-anchor="middle">{c.label}</text>
+        <text class="year" x={c.cx} y={base + 22} text-anchor="middle" aria-hidden="true">{c.year}</text>
+      </g>
+    ))}
+    <line class="baseline" x1={L} x2={W - R} y1={base} y2={base} aria-hidden="true" />
+  </svg>
+  <details class="table-view">
+    <summary>{tableLabel}</summary>
+    <table>
+      <thead><tr><th scope="col">{yearLabel}</th><th scope="col">{valueLabel}</th></tr></thead>
+      <tbody>
+        {reportsPerYear.map((d) => <tr><th scope="row">{d.year}</th><td class="n">{num(d.value, lang)}</td></tr>)}
+      </tbody>
+    </table>
+  </details>
+</figure>

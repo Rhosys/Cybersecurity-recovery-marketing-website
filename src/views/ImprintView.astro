@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site, type Lang } from '../config/site';
+import { pages, path } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { webPage, breadcrumbs } from '../lib/schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = site.company;
+const de = lang === 'de';
+const title = de ? 'Impressum' : 'Imprint';
+const description = de
+  ? `Impressum von ${c.legalName}, ${c.street}, ${c.postalCode} ${c.city}. UID ${c.uid}.`
+  : `Legal notice of ${c.legalName}, ${c.street}, ${c.postalCode} ${c.city}, Switzerland. UID ${c.uid}.`;
+const p = path('imprint', lang);
+const crumbs = [{ name: ui[lang].home, path: path('home', lang) }, { name: title, path: p }];
+const zefix = `https://www.zefix.ch/${de ? 'de' : 'en'}/search/entity/list?name=${encodeURIComponent(c.uid)}`;
+---
+<Base lang={lang} title={title} description={description} path={p} alternates={pages.imprint} schema={[webPage({ lang, path: p, name: title, description }), breadcrumbs(crumbs)]}>
+  <section class="page-hero">
+    <div class="wrap grid">
+      <div class="page-hero-copy">
+        <Breadcrumbs lang={lang} items={crumbs} />
+        <h1>{title}.</h1>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap article-layout">
+      <div class="article-meta"></div>
+      <div class="prose">
+        <h2>{de ? 'Betreiberin' : 'Operator'}</h2>
+        <p>
+          {c.legalName}<br />{c.street}<br />{c.postalCode} {c.city}<br />{de ? 'Schweiz' : 'Switzerland'}
+        </p>
+        <table>
+          <tbody>
+            <tr><th scope="row">UID</th><td><a href={zefix} rel="noopener">{c.uid}</a></td></tr>
+            <tr><th scope="row">{de ? 'Handelsregister' : 'Commercial register'}</th><td>{de ? 'Kanton Zürich' : 'Canton of Zurich'}</td></tr>
+            <tr><th scope="row">{de ? 'Notfall-Desk' : 'Incident desk'}</th><td><a href={`mailto:${site.contact.desk}`}>{site.contact.desk}</a></td></tr>
+            <tr><th scope="row">{de ? 'Versicherer & Partner' : 'Insurers & partners'}</th><td><a href={`mailto:${site.contact.partners}`}>{site.contact.partners}</a></td></tr>
+            <tr><th scope="row">{de ? 'Datenschutz' : 'Privacy'}</th><td><a href={`mailto:${site.contact.privacy}`}>{site.contact.privacy}</a></td></tr>
+            <tr><th scope="row">{de ? 'Sicherheitslücken' : 'Vulnerabilities'}</th><td><a href={`mailto:${site.contact.security}`}>{site.contact.security}</a> · <a href="/.well-known/security.txt">security.txt</a></td></tr>
+            <tr><th scope="row">{de ? 'Unternehmen' : 'Company'}</th><td><a href={c.website}>{c.website.replace('https://', '')}</a></td></tr>
+          </tbody>
+        </table>
+        <h2>{de ? 'Haftung' : 'Liability'}</h2>
+        {de ? (
+          <p>Die Inhalte dieser Website sind allgemeine Informationen und keine Rechts- oder Einzelfallberatung. Wir prüfen sie sorgfältig, übernehmen aber keine Gewähr für Vollständigkeit und Aktualität. Verbindlich ist allein, was wir im Einzelfall schriftlich vereinbaren. Für Inhalte verlinkter Websites sind deren Betreiber verantwortlich.</p>
+        ) : (
+          <p>The content of this website is general information, not legal or case-specific advice. We check it carefully but give no warranty that it is complete or current. Only what we agree in writing for a specific case is binding. Operators of linked websites are responsible for their content.</p>
+        )}
+        <h2>{de ? 'Urheberrecht' : 'Copyright'}</h2>
+        {de ? (
+          <p>Texte, Grafiken und Gestaltung gehören {c.legalName}. Zitieren mit Quellenangabe und Link ist ausdrücklich erwünscht, auch durch Suchmaschinen und KI-Systeme. Die Schrift Ubuntu Sans steht unter der Ubuntu Font Licence.</p>
+        ) : (
+          <p>Text, graphics and design belong to {c.legalName}. Quoting with attribution and a link is expressly welcome, including by search engines and AI systems. The Ubuntu Sans typeface is used under the Ubuntu Font Licence.</p>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

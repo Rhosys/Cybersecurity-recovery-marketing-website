@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import IntakeFull from '../components/IntakeFull.astro';
+import { site, type Lang } from '../config/site';
+import { pages, path } from '../i18n/routes';
+import { minutes } from '../i18n/format';
+import { firstHour } from '../data/firstHour';
+import { webPage, howTo, breadcrumbs } from '../lib/schema';
+import { ui } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const rm = minutes(site.promises.responseMinutes, lang);
+const c = {
+  de: {
+    title: 'Notfall melden',
+    description: `Cyberangriff melden: Nur die E-Mail-Adresse ist Pflicht. Bestätigung mit Fallnummer sofort, Rückruf eines Responders innert ${rm}${site.promises.always ? ', rund um die Uhr' : ''}.`,
+    h1: 'Notfall melden',
+    lead: 'Schreiben Sie uns, was Sie wissen. Unvollständig ist in Ordnung, nur die E-Mail-Adresse ist Pflicht. Die Bestätigung mit Fallnummer kommt sofort.',
+    direct: 'Direkt',
+    print: 'Diese Liste können Sie ausdrucken.',
+  },
+  en: {
+    title: 'Report an incident',
+    description: `Report a cyberattack: only your email address is required. Acknowledgement with case number immediately, a responder calls back within ${rm}${site.promises.always ? ', around the clock' : ''}.`,
+    h1: 'Report an incident',
+    lead: 'Tell us what you know. Incomplete is fine; only the email address is required. The acknowledgement with your case number arrives immediately.',
+    direct: 'Direct',
+    print: 'You can print this list.',
+  },
+}[lang];
+const fh = firstHour[lang];
+const p = path('emergency', lang);
+const schema = [
+  webPage({ lang, path: p, name: c.title, description: c.description, type: 'ContactPage' }),
+  howTo({ lang, path: p, name: fh.title, steps: [...fh.steps] }),
+  breadcrumbs([{ name: ui[lang].home, path: path('home', lang) }, { name: c.title, path: p }]),
+];
+---
+<Base lang={lang} title={c.title} description={c.description} path={p} alternates={pages.emergency} schema={schema}>
+  <section class="page-hero">
+    <div class="wrap grid">
+      <div class="page-hero-copy">
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap grid">
+      <div class="rail-body emergency-form">
+        <IntakeFull lang={lang} />
+      </div>
+      <aside class="emergency-aside" aria-labelledby="first-hour-h">
+        <div class="board on-petrol">
+          <div class="board-head">
+            <h2 class="board-title" id="first-hour-h">{fh.title}</h2>
+          </div>
+          <ol class="board-list">
+            {fh.steps.map((s) => <li>{s}</li>)}
+          </ol>
+          <p class="board-foot">{c.print}</p>
+        </div>
+        <p class="emergency-direct"><span class="label">{c.direct}</span> <a href={`mailto:${site.contact.desk}`}>{site.contact.desk}</a>{site.contact.phone && <> · <a href={`tel:${site.contact.phone.e164}`}>{site.contact.phone.display}</a></>}</p>
+      </aside>
+    </div>
+  </section>
+</Base>

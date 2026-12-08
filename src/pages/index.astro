@@ -1,0 +1,56 @@
+---
+/**
+ * "/" is the x-default: it sends people to /de/ or /en/ (stored choice, then
+ * browser languages, then English) and shows crawlers and no-JS visitors a
+ * plain chooser.
+ */
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { site } from '../config/site';
+import { organization, website } from '../lib/schema';
+
+const title = `${site.brand} Recovery – Incident Response Schweiz`;
+const description =
+  'Wiederherstellung nach Cyberangriffen für Schweizer Unternehmen. Recovery after cyberattacks for Swiss companies. Deutsch · English.';
+---
+<!doctype html>
+<html lang="de-CH" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`${site.url}/`} />
+    <link rel="alternate" hreflang="de" href={`${site.url}/de/`} />
+    <link rel="alternate" hreflang="en" href={`${site.url}/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`${site.url}/`} />
+    <script is:inline src="/js/root.js"></script>
+    <meta name="theme-color" content="#203946" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${site.url}/`} />
+    <meta property="og:image" content={`${site.url}/og/de.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <JsonLd data={[organization('de'), website()]} />
+  </head>
+  <body>
+    <main class="root-choose on-petrol">
+      <div class="inner">
+        <Logo />
+        <h1 class="visually-hidden">{title}</h1>
+        <ul>
+          <li><a class="btn btn--sand btn--lg" href="/de/" hreflang="de" lang="de-CH">Deutsch</a></li>
+          <li><a class="btn btn--line btn--lg" href="/en/" hreflang="en" lang="en">English</a></li>
+        </ul>
+        <p class="muted">
+          <a href="/de/notfall/" lang="de-CH">Notfall melden</a> · <a href="/en/emergency/" lang="en">Report an incident</a> ·
+          <a href={`mailto:${site.contact.desk}`}>{site.contact.desk}</a>
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
