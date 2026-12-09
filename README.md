@@ -71,11 +71,10 @@ One-time setup:
    the state bucket; set its ARN as the repository variable `AWS_ROLE_ARN`.
 2. **SES:** `rhosys.ch` verified as an identity in `eu-central-1`, out of the
    sandbox (otherwise acknowledgements only reach verified addresses).
-3. **Discord webhook:** repository secret `DISCORD_WEBHOOK_URL` (Settings →
-   Secrets and variables → Actions). The deploy passes it to Tofu, which stores
-   it in SSM Parameter Store for the Lambda. Never commit it: the repository is
-   public and anyone with the URL can post to the channel.
-   Optional: `discord_role_id` in `deploy/variables.tf` to ping a role.
+3. **Discord webhook:** set in `deploy/variables.tf` (`discord_webhook_url`).
+   The repository is public, so anyone can post to that channel; if it is
+   abused, create a new webhook in Discord and replace the value.
+   Optional: `discord_role_id` to ping a role.
 4. Route 53 zone `rhosys.ch` exists in the account (certificate and DNS are created).
 
 ## Before launch

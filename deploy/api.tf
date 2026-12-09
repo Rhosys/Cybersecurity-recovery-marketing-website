@@ -7,9 +7,8 @@ resource "random_password" "origin_secret" {
   special = false
 }
 
-# The webhook URL is a secret: it lives in the DISCORD_WEBHOOK_URL GitHub secret,
-# reaches Tofu as TF_VAR_discord_webhook_url and is stored encrypted here. The
-# Lambda reads it at runtime; it is never in the repo or the browser.
+# Webhook from var.discord_webhook_url (deploy/variables.tf), stored encrypted
+# here and read by the Lambda at runtime; it is never sent to the browser.
 resource "aws_ssm_parameter" "discord_webhook" {
   name        = "/rhosys-recovery/discord-webhook-url"
   description = "Discord webhook for incident alerts"

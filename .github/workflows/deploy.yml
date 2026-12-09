@@ -43,8 +43,6 @@ jobs:
           tofu_wrapper: false
 
       - name: Apply infrastructure (bucket, CDN, API)
-        env:
-          TF_VAR_discord_webhook_url: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           tofu -chdir=deploy init -input=false
           tofu -chdir=deploy apply -auto-approve -input=false

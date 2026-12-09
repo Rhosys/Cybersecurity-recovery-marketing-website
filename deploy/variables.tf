@@ -47,9 +47,10 @@ variable "mail_from" {
 }
 
 variable "discord_webhook_url" {
-  description = "Discord webhook for incident alerts. Comes from the DISCORD_WEBHOOK_URL GitHub secret (TF_VAR_discord_webhook_url); never commit it."
+  description = "Discord webhook for incident alerts. Anyone with this URL can post to the channel; rotate it in Discord if it is abused."
   type        = string
   sensitive   = true
+  default     = "https://discord.com/api/webhooks/1580253437831028806/3XVYcdo6HMun22OAmum1GuSxVdeCZIeKWkIee-DNgMsdeDeRNTSbMv_pNCaLh1XeaPFi"
   validation {
     condition     = can(regex("^https://(discord\\.com|discordapp\\.com)/api/webhooks/[0-9]+/[A-Za-z0-9_-]+$", var.discord_webhook_url))
     error_message = "discord_webhook_url must be a Discord webhook URL."
