@@ -49,21 +49,21 @@ const mail = site.contact.privacy;
           <p>Sie setzt keine Cookies, verwendet keine Analyse- oder Werbedienste und lädt weder Schriften noch Skripte von Dritten. Im Browser speichern wir höchstens zwei Werte, die Ihr Gerät nie verlassen: Ihre Sprachwahl (<code>rx-lang</code>, localStorage) und, nach einer Meldung, die Fallnummer für das Ergänzungsformular (<code>rx-case</code>, sessionStorage, gelöscht beim Schliessen des Tabs).</p>
 
           <h2>3. Aufruf der Website</h2>
-          <p>Die Website besteht aus statischen Dateien bei Amazon Web Services (AWS, Amazon S3 und CloudFront). Beim Abruf verarbeitet AWS technisch notwendige Daten wie IP-Adresse, Zeitpunkt und angefragte Adresse. Wir setzen keine Analysewerkzeuge ein und werten keine Besucherdaten aus.</p>
+          <p>Die Website wird in der Schweiz gehostet. Beim Abruf verarbeitet unser Hosting-Dienstleister technisch notwendige Daten wie IP-Adresse, Zeitpunkt und angefragte Adresse. Wir setzen keine Analysewerkzeuge ein und werten keine Besucherdaten aus.</p>
 
           <h2>4. Notfallmeldung</h2>
           <p><strong>Welche Daten.</strong> Pflicht ist nur Ihre E-Mail-Adresse. Freiwillig: Name, Firma, Telefonnummer, Art des Vorfalls, ob der Angriff andauert, Versicherung und Ihre Beschreibung. Dazu technisch: Sprache, Seite der Meldung, Zeitpunkt.</p>
           <p><strong>Wozu.</strong> Ausschliesslich, um Ihren Vorfall zu bearbeiten, Sie zu kontaktieren und ein Angebot zu erstellen. Keine Werbung, keine Weitergabe zu Marketingzwecken.</p>
           <p><strong>Was technisch geschieht.</strong></p>
           <ol>
-            <li>Zur Prüfung der Adresse fragt Ihr Browser beim öffentlichen DNS-Dienst <strong>Google Public DNS (Google LLC, USA)</strong> ab, ob die Domain Ihrer E-Mail-Adresse E-Mails empfangen kann (MX-Eintrag). Übermittelt wird nur die Domain, nicht die Adresse.</li>
-            <li>Beim Absenden schickt Ihr Browser die Meldung direkt an unseren Einsatzkanal bei <strong>Discord Inc., USA</strong>, damit unsere Responder sie sofort sehen. Einen eigenen Server dazwischen gibt es nicht.</li>
+            <li>Zur Prüfung der Adresse fragt Ihr Browser bei einem DNS-Dienst mit Sitz in der Schweiz ab, ob die Domain Ihrer E-Mail-Adresse E-Mails empfangen kann (MX-Eintrag). Übermittelt wird nur die Domain, nicht die Adresse.</li>
+            <li>Beim Absenden geht die Meldung an unser Alarmierungssystem, damit unsere Responder sie sofort sehen. Dessen Anbieter hat seinen Sitz in den USA.</li>
             <li>Wir antworten Ihnen per E-Mail aus unserem Notfall-Postfach.</li>
           </ol>
           <p>Möchten Sie keine Übermittlung in die USA, schreiben Sie direkt an <a href={`mailto:${site.contact.desk}`}>{site.contact.desk}</a> statt das Formular zu nutzen.</p>
 
           <h2>5. Bekanntgabe ins Ausland</h2>
-          <p>Discord Inc. und Google LLC sitzen in den USA; CloudFront liefert weltweit aus. Wir stützen die Bekanntgabe auf Standardvertragsklauseln der Anbieter und, soweit für Ihre Anfrage nötig, auf Art. 17 Abs. 1 lit. b DSG bzw. Art. 49 Abs. 1 lit. b DSGVO (Abwicklung eines von Ihnen gewünschten Vertrags).</p>
+          <p>Ins Ausland gelangen nur Meldungen über das Formular: an den Anbieter unseres Alarmierungssystems in den USA. Wir stützen die Bekanntgabe auf die Standardvertragsklauseln des Anbieters und, soweit für Ihre Anfrage nötig, auf Art. 17 Abs. 1 lit. b DSG bzw. Art. 49 Abs. 1 lit. b DSGVO (Abwicklung eines von Ihnen gewünschten Vertrags).</p>
 
           <h2>6. Rechtsgrundlage nach DSGVO</h2>
           <p>Für Personen in der EU: Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Massnahmen auf Ihre Anfrage) und lit. f (berechtigtes Interesse am sicheren Betrieb und an der Abwehr von Missbrauch).</p>
@@ -86,21 +86,21 @@ const mail = site.contact.privacy;
           <p>It sets no cookies, uses no analytics or advertising services and loads no fonts or scripts from third parties. In your browser we store at most two values, which never leave your device: your language choice (<code>rx-lang</code>, localStorage) and, after a report, the case number for the follow-up form (<code>rx-case</code>, sessionStorage, cleared when you close the tab).</p>
 
           <h2>3. Visiting the website</h2>
-          <p>The website consists of static files at Amazon Web Services (AWS, Amazon S3 and CloudFront). When pages are requested, AWS processes technically necessary data such as IP address, time and requested address. We use no analytics and do not analyse visitor data.</p>
+          <p>The website is hosted in Switzerland. When pages are requested, our hosting provider processes technically necessary data such as IP address, time and requested address. We use no analytics and do not analyse visitor data.</p>
 
           <h2>4. Incident reports</h2>
           <p><strong>Which data.</strong> Only your email address is required. Optional: name, company, phone number, type of incident, whether the attack is ongoing, insurer and your description. Technically added: language, page of the report, time.</p>
           <p><strong>Purpose.</strong> Solely to handle your incident, contact you and prepare an offer. No advertising, no disclosure for marketing.</p>
           <p><strong>What happens technically.</strong></p>
           <ol>
-            <li>To check the address, your browser asks the public DNS service <strong>Google Public DNS (Google LLC, USA)</strong> whether the domain of your email address can receive email (MX record). Only the domain is sent, not the address.</li>
-            <li>On submitting, your browser sends the report directly to our response channel at <strong>Discord Inc., USA</strong>, so our responders see it immediately. There is no server of ours in between.</li>
+            <li>To check the address, your browser asks a DNS service based in Switzerland whether the domain of your email address can receive email (MX record). Only the domain is sent, not the address.</li>
+            <li>On submitting, the report goes to our alerting system so our responders see it immediately. Its provider is based in the USA.</li>
             <li>We reply to you by email from our incident mailbox.</li>
           </ol>
           <p>If you do not want a transfer to the USA, write directly to <a href={`mailto:${site.contact.desk}`}>{site.contact.desk}</a> instead of using the form.</p>
 
           <h2>5. Transfers abroad</h2>
-          <p>Discord Inc. and Google LLC are based in the USA; CloudFront delivers worldwide. We rely on the providers’ standard contractual clauses and, where needed for your request, on Art. 17(1)(b) FADP and Art. 49(1)(b) GDPR (performance of a contract you asked for).</p>
+          <p>Only reports sent through the form leave Switzerland: to the provider of our alerting system in the USA. We rely on the provider’s standard contractual clauses and, where needed for your request, on Art. 17(1)(b) FADP and Art. 49(1)(b) GDPR (performance of a contract you asked for).</p>
 
           <h2>6. Legal basis under the GDPR</h2>
           <p>For people in the EU: Art. 6(1)(b) GDPR (pre-contractual steps at your request) and (f) (legitimate interest in secure operation and preventing abuse).</p>

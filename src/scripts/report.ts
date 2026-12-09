@@ -59,36 +59,78 @@ export const suggestDomain = (domain: string): string | null => {
   return best;
 };
 
-interface DohResponse {
-  Status: number;
-  Answer?: { type: number; data: string }[];
+/** RFC 1035 query for one name and type, sent as an RFC 8484 GET (?dns=base64url). */
+export function dnsQuery(name: string, type: number): string {
+  const labels = name.split('.').flatMap((l) => [l.length, ...Array.from(l, (c) => c.charCodeAt(0))]);
+  // ID 0 (cache-friendly, RFC 8484), recursion desired, one question.
+  const bytes = [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, ...labels, 0, type >> 8, type & 0xff, 0, 1];
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
+export interface DnsAnswer {
+  rcode: number;
+  records: { type: number; rdata: Uint8Array }[];
+}
+
+/** Just enough RFC 1035 parsing: response code and the answer records. */
+export function parseDnsAnswer(buf: ArrayBuffer): DnsAnswer {
+  const v = new DataView(buf);
+  const rcode = v.getUint8(3) & 0x0f;
+  const qd = v.getUint16(4);
+  const an = v.getUint16(6);
+  let o = 12;
+  const skipName = () => {
+    for (;;) {
+      const len = v.getUint8(o);
+      if (len === 0) return void (o += 1);
+      if ((len & 0xc0) === 0xc0) return void (o += 2); // compression pointer ends the name
+      o += len + 1;
+    }
+  };
+  for (let i = 0; i < qd; i++) {
+    skipName();
+    o += 4;
+  }
+  const records: DnsAnswer['records'] = [];
+  for (let i = 0; i < an; i++) {
+    skipName();
+    const type = v.getUint16(o);
+    const len = v.getUint16(o + 8);
+    records.push({ type, rdata: new Uint8Array(buf, o + 10, len) });
+    o += 10 + len;
+  }
+  return { rcode, records };
+}
+
+const MX = 15;
+const A = 1;
+
 /**
- * Can this domain receive email? Asks a public DNS-over-HTTPS resolver.
+ * Can this domain receive email? Asks a DNS-over-HTTPS resolver from the browser.
  * - 'none': the domain does not exist, publishes a null MX (RFC 7505), or has neither MX nor address.
  * - 'ok': at least one usable MX.
  * - 'unknown': resolver trouble, or no MX but an address (implicit MX). Never block a report on this.
  */
 export async function checkMx(domain: string, resolver: string, fetchImpl: typeof fetch = fetch, timeoutMs = 3000): Promise<MxState> {
   if (!isDomain(domain)) return 'none';
-  const query = async (type: 'MX' | 'A'): Promise<DohResponse> => {
-    const res = await fetchImpl(`${resolver}?name=${encodeURIComponent(domain)}&type=${type}`, {
-      headers: { accept: 'application/dns-json' },
+  const query = async (type: number): Promise<DnsAnswer> => {
+    const res = await fetchImpl(`${resolver}?dns=${dnsQuery(domain, type)}`, {
+      headers: { accept: 'application/dns-message' },
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) throw new Error(String(res.status));
-    return (await res.json()) as DohResponse;
+    return parseDnsAnswer(await res.arrayBuffer());
   };
   try {
-    const mx = await query('MX');
-    if (mx.Status === 3) return 'none'; // NXDOMAIN
-    if (mx.Status !== 0) return 'unknown'; // SERVFAIL and friends
-    const hosts = (mx.Answer ?? []).filter((a) => a.type === 15).map((a) => a.data.trim().split(/\s+/)[1] ?? '');
-    if (hosts.some((h) => h && h !== '.')) return 'ok';
-    if (hosts.length) return 'none';
-    const a = await query('A');
-    return a.Status === 0 && (a.Answer ?? []).some((x) => x.type === 1) ? 'unknown' : 'none';
+    const mx = await query(MX);
+    if (mx.rcode === 3) return 'none'; // NXDOMAIN
+    if (mx.rcode !== 0) return 'unknown'; // SERVFAIL and friends
+    const exchanges = mx.records.filter((r) => r.type === MX);
+    // A null MX is preference + the root name: a single zero byte after the preference.
+    if (exchanges.some((r) => r.rdata.length > 2 && r.rdata[2] !== 0)) return 'ok';
+    if (exchanges.length) return 'none';
+    const a = await query(A);
+    return a.rcode === 0 && a.records.some((r) => r.type === A) ? 'unknown' : 'none';
   } catch {
     return 'unknown';
   }

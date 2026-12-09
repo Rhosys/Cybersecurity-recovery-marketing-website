@@ -51,7 +51,7 @@ Every page links its translation with `hreflang`; crawlers are never redirected.
 Everything runs in the visitor's browser:
 
 1. One required field (email): syntax check, typo hint (`gmial.com`), live MX
-   lookup over DNS-over-HTTPS (`dns.google`, only the domain is sent). A domain
+   lookup over DNS-over-HTTPS (Quad9, a Swiss foundation; only the domain is sent). A domain
    without mail is rejected; resolver trouble never blocks a report.
 2. On submit the browser posts the report straight to the Discord webhook in
    `src/config/site.ts` and shows a case number `RX-YYMMDD-XXXX`. The desk
@@ -78,7 +78,9 @@ HTML and feeds get a short cache with stale-while-revalidate. Pages live at
 
 - Confirm every value in `src/config/site.ts` (30-minute call-back, 24/7, no
   retainer, fixed rates, mailboxes, phone number if one should be shown).
-- Have counsel review `/de/datenschutz/` (data flow: AWS hosting, Google
-  Public DNS and Discord, both USA) and the reporting-duty article.
+- Host the bucket in Zurich (`eu-central-2`): the privacy page says the site is
+  hosted in Switzerland. It names no vendors; it discloses that form reports go
+  to the alerting provider in the USA (Discord), as Art. 19 nDSG requires.
+- Have counsel review `/de/datenschutz/` and the reporting-duty article.
 - If CloudFront adds its own Content-Security-Policy header, it must allow
-  `connect-src https://discord.com https://dns.google`, or the form stops working.
+  `connect-src https://discord.com https://dns.quad9.net`, or the form stops working.

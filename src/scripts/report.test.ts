@@ -1,15 +1,41 @@
 import { describe, expect, it } from 'vitest';
-import { buildAlert, checkMx, escapeMarkdown, isEmail, newRef, REF_PATTERN, suggestDomain, toReport, type Report } from './report';
+import { buildAlert, checkMx, dnsQuery, escapeMarkdown, parseDnsAnswer, isEmail, newRef, REF_PATTERN, suggestDomain, toReport, type Report } from './report';
 
-const DOH = 'https://dns.google/resolve';
-/** Fake DNS-over-HTTPS resolver: answers per record type. */
-const doh = (answers: Partial<Record<'MX' | 'A', { Status: number; Answer?: { type: number; data: string }[] } | 'error'>>) =>
+const DOH = 'https://dns.quad9.net/dns-query';
+
+/** A DNS response in wire format: header, the question, answers pointing back at it. */
+const wire = (rcode: number, answers: { type: number; rdata: number[] }[] = []) => {
+  const question = [3, 120, 120, 120, 2, 99, 104, 0, 0, 15, 0, 1]; // xxx.ch MX IN
+  const head = [0, 0, 0x81, 0x80 | rcode, 0, 1, 0, answers.length, 0, 0, 0, 0];
+  const body = answers.flatMap((a) => [0xc0, 12, 0, a.type, 0, 1, 0, 0, 1, 44, a.rdata.length >> 8, a.rdata.length & 0xff, ...a.rdata]);
+  return new Uint8Array([...head, ...question, ...body]).buffer;
+};
+const mxRecord = { type: 15, rdata: [0, 10, 2, 109, 120, 0xc0, 12] }; // 10 mx.<domain>
+const nullMx = { type: 15, rdata: [0, 0, 0] }; // 0 .
+const aRecord = { type: 1, rdata: [192, 0, 2, 1] };
+
+/** Fake resolver: answers per record type (15 = MX, 1 = A). */
+const doh = (answers: Partial<Record<15 | 1, ArrayBuffer | 'error'>>) =>
   (async (url: string | URL | Request) => {
-    const type = new URL(String(url)).searchParams.get('type') as 'MX' | 'A';
+    const q = new URL(String(url)).searchParams.get('dns')!;
+    const bytes = Uint8Array.from(atob(q.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+    const type = bytes[bytes.length - 3] as 15 | 1;
     const a = answers[type];
     if (!a || a === 'error') throw new TypeError('network');
-    return new Response(JSON.stringify(a), { status: 200 });
+    return new Response(a, { status: 200 });
   }) as typeof fetch;
+
+describe('dns wire format', () => {
+  it('encodes an RFC 8484 query', () => {
+    const bytes = Uint8Array.from(atob(dnsQuery('firma.ch', 15).replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+    expect([...bytes]).toEqual([0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 5, 102, 105, 114, 109, 97, 2, 99, 104, 0, 0, 15, 0, 1]);
+  });
+  it('parses rcode and answers', () => {
+    const r = parseDnsAnswer(wire(0, [mxRecord, aRecord]));
+    expect(r.rcode).toBe(0);
+    expect(r.records.map((x) => x.type)).toEqual([15, 1]);
+  });
+});
 
 describe('email', () => {
   it('accepts normal addresses, rejects header and markup tricks', () => {
@@ -26,23 +52,23 @@ describe('email', () => {
 
 describe('checkMx', () => {
   it('ok when an MX exists', async () => {
-    expect(await checkMx('firma.ch', DOH, doh({ MX: { Status: 0, Answer: [{ type: 15, data: '10 mx.firma.ch.' }] } }))).toBe('ok');
+    expect(await checkMx('firma.ch', DOH, doh({ 15: wire(0, [mxRecord]) }))).toBe('ok');
   });
   it('none for a domain that does not exist', async () => {
-    expect(await checkMx('gmial.com', DOH, doh({ MX: { Status: 3 } }))).toBe('none');
+    expect(await checkMx('gmial.com', DOH, doh({ 15: wire(3) }))).toBe('none');
   });
   it('none for a null MX (RFC 7505)', async () => {
-    expect(await checkMx('nomail.ch', DOH, doh({ MX: { Status: 0, Answer: [{ type: 15, data: '0 .' }] } }))).toBe('none');
+    expect(await checkMx('nomail.ch', DOH, doh({ 15: wire(0, [nullMx]) }))).toBe('none');
   });
   it('unknown, not none, when only an address record exists', async () => {
-    expect(await checkMx('implicit.ch', DOH, doh({ MX: { Status: 0 }, A: { Status: 0, Answer: [{ type: 1, data: '192.0.2.1' }] } }))).toBe('unknown');
+    expect(await checkMx('implicit.ch', DOH, doh({ 15: wire(0), 1: wire(0, [aRecord]) }))).toBe('unknown');
   });
   it('none when neither MX nor address exists', async () => {
-    expect(await checkMx('empty.ch', DOH, doh({ MX: { Status: 0 }, A: { Status: 0 } }))).toBe('none');
+    expect(await checkMx('empty.ch', DOH, doh({ 15: wire(0), 1: wire(0) }))).toBe('none');
   });
   it('unknown when the resolver fails, so a report is never blocked', async () => {
-    expect(await checkMx('flaky.ch', DOH, doh({ MX: { Status: 2 } }))).toBe('unknown');
-    expect(await checkMx('offline.ch', DOH, doh({ MX: 'error' }))).toBe('unknown');
+    expect(await checkMx('flaky.ch', DOH, doh({ 15: wire(2) }))).toBe('unknown');
+    expect(await checkMx('offline.ch', DOH, doh({ 15: 'error' }))).toBe('unknown');
   });
   it('never sends anything that is not a plain domain', async () => {
     expect(await checkMx('evil.ch/../x', DOH, doh({}))).toBe('none');

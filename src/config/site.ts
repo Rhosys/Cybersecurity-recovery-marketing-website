@@ -50,8 +50,11 @@ export const site = {
   intake: {
     discordWebhook:
       'https://discord.com/api/webhooks/1580253437831028806/3XVYcdo6HMun22OAmum1GuSxVdeCZIeKWkIee-DNgMsdeDeRNTSbMv_pNCaLh1XeaPFi',
-    /** DNS-over-HTTPS resolver for the live mail-domain (MX) check. Receives only the domain. */
-    dnsResolver: 'https://dns.google/resolve',
+    /**
+     * DNS-over-HTTPS (RFC 8484) resolver for the live mail-domain check:
+     * Quad9, a foundation based in Zurich. Receives only the domain.
+     */
+    dnsResolver: 'https://dns.quad9.net/dns-query',
   },
 
   promises: {
