@@ -46,6 +46,16 @@ variable "mail_from" {
   default     = "Rhosys Incident Desk <incident@rhosys.ch>"
 }
 
+variable "discord_webhook_url" {
+  description = "Discord webhook for incident alerts. Comes from the DISCORD_WEBHOOK_URL GitHub secret (TF_VAR_discord_webhook_url); never commit it."
+  type        = string
+  sensitive   = true
+  validation {
+    condition     = can(regex("^https://(discord\\.com|discordapp\\.com)/api/webhooks/[0-9]+/[A-Za-z0-9_-]+$", var.discord_webhook_url))
+    error_message = "discord_webhook_url must be a Discord webhook URL."
+  }
+}
+
 variable "discord_role_id" {
   description = "Optional Discord role to mention on every new incident."
   type        = string

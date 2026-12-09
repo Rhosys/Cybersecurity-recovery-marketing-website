@@ -7,18 +7,14 @@ resource "random_password" "origin_secret" {
   special = false
 }
 
-# The webhook URL is a secret: Tofu creates the parameter with a placeholder and
-# never touches the value again. Set it once:
-#   aws ssm put-parameter --region eu-central-2 --name /rhosys-recovery/discord-webhook-url \
-#     --type SecureString --overwrite --value 'https://discord.com/api/webhooks/…'
+# The webhook URL is a secret: it lives in the DISCORD_WEBHOOK_URL GitHub secret,
+# reaches Tofu as TF_VAR_discord_webhook_url and is stored encrypted here. The
+# Lambda reads it at runtime; it is never in the repo or the browser.
 resource "aws_ssm_parameter" "discord_webhook" {
   name        = "/rhosys-recovery/discord-webhook-url"
-  description = "Discord webhook for incident alerts (set out of band)"
+  description = "Discord webhook for incident alerts"
   type        = "SecureString"
-  value       = "unset"
-  lifecycle {
-    ignore_changes = [value]
-  }
+  value       = var.discord_webhook_url
 }
 
 data "archive_file" "api" {
