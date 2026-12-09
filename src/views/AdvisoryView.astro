@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CtaEmergency from '../components/CtaEmergency.astro';
 import Arrow from '../components/Arrow.astro';
+import Sources from '../components/Sources.astro';
 import type { Lang } from '../config/site';
 import { path, advisoryPath } from '../i18n/routes';
 import { ui } from '../i18n/ui';
@@ -26,8 +27,8 @@ const crumbs = [
   { name: d.cves[0], path: p },
 ];
 const c = {
-  de: { cve: 'CVE', product: 'Produkt', cvss: 'CVSS', exploited: 'Ausnutzung', yes: 'aktiv ausgenutzt', no: 'nicht bekannt', since: 'Bekannt seit', sectors: 'Branchen', updated: 'Stand', kit: 'Werkzeuge im Notfallkoffer', disclaimer: 'Kurzfassung für die Einordnung. Verbindlich sind die Angaben des Herstellers.' },
-  en: { cve: 'CVE', product: 'Product', cvss: 'CVSS', exploited: 'Exploitation', yes: 'actively exploited', no: 'not known', since: 'Known since', sectors: 'Sectors', updated: 'As of', kit: 'Tools in the emergency kit', disclaimer: 'Summary for orientation. The vendor’s information is authoritative.' },
+  de: { cve: 'CVE', product: 'Produkt', cvss: 'CVSS', exploited: 'Ausnutzung', yes: 'aktiv ausgenutzt', ransomware: 'von Ransomware-Gruppen genutzt', no: 'nicht bekannt', since: 'Bekannt seit', sectors: 'Branchen', updated: 'Stand', kit: 'Werkzeuge im Notfallkoffer', disclaimer: 'Kurzfassung für die Einordnung. Verbindlich sind die Angaben des Herstellers.' },
+  en: { cve: 'CVE', product: 'Product', cvss: 'CVSS', exploited: 'Exploitation', yes: 'actively exploited', ransomware: 'used by ransomware groups', no: 'not known', since: 'Known since', sectors: 'Sectors', updated: 'As of', kit: 'Tools in the emergency kit', disclaimer: 'Summary for orientation. The vendor’s information is authoritative.' },
 }[lang];
 const asOf = d.updated ?? d.published;
 ---
@@ -36,7 +37,7 @@ const asOf = d.updated ?? d.published;
     <div class="wrap grid">
       <div class="page-hero-copy">
         <Breadcrumbs lang={lang} items={crumbs} />
-        <p class="label">{severity(d.cvss, lang)} · CVSS {d.cvss.toFixed(1)}{d.exploited && <> · <span class="sev sev--exploited">{c.yes}</span></>}</p>
+        <p class="label">{severity(d.cvss, lang)} · CVSS {d.cvssVersion} {d.cvss.toFixed(1)}{d.exploited && <> · <span class="sev sev--exploited">{c.yes}</span></>}{d.ransomware && <> · <span class="sev sev--exploited">{c.ransomware}</span></>}</p>
         <h1>{d.title}</h1>
         <p class="lead">{d.description}</p>
       </div>
@@ -48,8 +49,8 @@ const asOf = d.updated ?? d.published;
         <dl class="advisory-facts">
           <div><dt class="label">{c.cve}</dt><dd>{d.cves.map((id, i) => <>{i > 0 && <br />}<a href={nvd(id)} rel="noopener">{id}</a></>)}</dd></div>
           <div><dt class="label">{c.product}</dt><dd>{d.vendor} {d.product}</dd></div>
-          <div><dt class="label">{c.cvss}</dt><dd>{d.cvss.toFixed(1)} ({severity(d.cvss, lang)})</dd></div>
-          <div><dt class="label">{c.exploited}</dt><dd>{d.exploited ? c.yes : c.no}</dd></div>
+          <div><dt class="label">{c.cvss}</dt><dd>{d.cvss.toFixed(1)} ({severity(d.cvss, lang)}), CVSS {d.cvssVersion}, {d.cvssSource}</dd></div>
+          <div><dt class="label">{c.exploited}</dt><dd>{d.exploited ? c.yes : c.no}{d.ransomware && <><br />{c.ransomware} (CISA KEV)</>}</dd></div>
           <div><dt class="label">{c.since}</dt><dd><time datetime={d.disclosed.toISOString().slice(0, 10)}>{date(d.disclosed, lang)}</time></dd></div>
           <div><dt class="label">{c.sectors}</dt><dd>{d.industries.map((s) => industries[s][lang]).join(', ')}</dd></div>
           <div><dt class="label">{c.updated}</dt><dd><time datetime={asOf.toISOString().slice(0, 10)}>{date(asOf, lang)}</time></dd></div>
@@ -58,6 +59,7 @@ const asOf = d.updated ?? d.published;
       </aside>
       <article class="prose">
         <Content />
+        <Sources lang={lang} items={d.sources} idPrefix="quelle" />
         <p class="disclaimer">{c.disclaimer}</p>
       </article>
     </div>

@@ -7,6 +7,7 @@ import { pages, path, advisoryPath } from '../i18n/routes';
 import { ui } from '../i18n/ui';
 import { date } from '../i18n/format';
 import { industries, severity, type Industry } from '../data/advisories';
+import { breaches, topics } from '../data/breaches';
 import { allAdvisories } from '../lib/advisories';
 import { webPage, breadcrumbs } from '../lib/schema';
 
@@ -25,6 +26,13 @@ const c = {
     cols: ['Kritikalität', 'Schwachstelle', 'Bekannt seit'],
     exploited: 'aktiv ausgenutzt',
     none: 'Für diese Branche gibt es derzeit keinen Eintrag.',
+    eventsH: 'Gemeldete Vorfälle und Offenlegungen',
+    criteria: 'Aufgenommen wird nur, was zu unseren Einsätzen gehört: Ransomware, Lieferkette, Business E-Mail Compromise, Angriffe mit KI, Identitäten und Backups, bei Organisationen in der Schweiz oder in Systemen, die hier verbreitet sind. Jede Angabe ist mit der Quelle verlinkt.',
+    breach: 'Vorfall',
+    disclosure: 'Offenlegung',
+    ransomware: 'von Ransomware genutzt',
+    src: 'Quellen',
+    listH: 'Kritische Schwachstellen im Detail',
   },
   en: {
     title: 'Critical vulnerabilities for Swiss companies',
@@ -37,8 +45,41 @@ const c = {
     cols: ['Criticality', 'Vulnerability', 'Known since'],
     exploited: 'actively exploited',
     none: 'No entry for this sector at the moment.',
+    eventsH: 'Reported incidents and disclosures',
+    criteria: 'Only what belongs to our work is listed: ransomware, supply chain, business email compromise, AI-driven attacks, identity and backups, at organisations in Switzerland or in systems common here. Every entry links to its source.',
+    breach: 'Incident',
+    disclosure: 'Disclosure',
+    ransomware: 'used by ransomware',
+    src: 'Sources',
+    listH: 'Critical vulnerabilities in detail',
   },
 }[lang];
+const fmtDate = (iso: string) =>
+  iso.length === 7
+    ? new Intl.DateTimeFormat(lang === 'de' ? 'de-CH' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'Europe/Zurich' }).format(new Date(`${iso}-15`))
+    : date(new Date(iso), lang);
+// Reported incidents and our advisories (disclosures), newest first.
+const events = [
+  ...breaches.map((b) => ({
+    date: b.date,
+    kind: 'breach' as const,
+    title: b.title[lang],
+    href: undefined as string | undefined,
+    summary: b.summary[lang],
+    tags: b.topics.map((t) => topics[t][lang]),
+    sources: b.sources,
+  })),
+  ...list.map((a) => ({
+    date: a.data.disclosed.toISOString().slice(0, 10),
+    kind: 'disclosure' as const,
+    title: a.data.title,
+    href: advisoryPath(a.data.slug, lang),
+    summary: a.data.description,
+    tags: [a.data.vendor, ...(a.data.ransomware ? [c.ransomware] : [])],
+    // The official record plus the first source from another publisher.
+    sources: a.data.sources.filter((x, i, all) => i === 0 || (x.publisher !== all[0].publisher && all.findIndex((y) => y.publisher !== all[0].publisher) === i)),
+  })),
+].sort((x, y) => y.date.localeCompare(x.date));
 const p = path('vulnerabilities', lang);
 const crumbs = [{ name: ui[lang].home, path: path('home', lang) }, { name: ui[lang].nav.vulnerabilities, path: p }];
 const sectors = Object.keys(industries) as Industry[];
@@ -53,8 +94,31 @@ const sectors = Object.keys(industries) as Industry[];
       </div>
     </div>
   </section>
-  <section class="section section--tight">
+  <section class="section section--tight" aria-labelledby="events-h">
     <div class="wrap">
+      <h2 class="section-h" id="events-h">{c.eventsH}</h2>
+      <p class="events-criteria">{c.criteria}</p>
+      <ol class="events">
+        {events.map((e) => (
+          <li>
+            <div>
+              <time datetime={e.date}>{fmtDate(e.date)}</time>
+              <span class:list={['ev-kind', { 'ev-kind--breach': e.kind === 'breach' }]}>{e.kind === 'breach' ? c.breach : c.disclosure}</span>
+            </div>
+            <div>
+              <h3>{e.href ? <a href={e.href}>{e.title}</a> : e.title}</h3>
+              <p>{e.summary}</p>
+              <p class="ev-tags">{e.tags.join(' · ')}</p>
+              <p class="ev-src">{c.src}: {e.sources.map((s, i) => <>{i > 0 && ' · '}<a href={s.url} rel="noopener">{s.publisher}</a></>)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="section section--tight" aria-labelledby="list-h">
+    <div class="wrap">
+      <h2 class="section-h" id="list-h">{c.listH}</h2>
       <form class="vuln-controls" data-vuln-controls hidden>
         <fieldset class="choice">
           <legend>{c.sort}</legend>

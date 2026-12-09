@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CtaEmergency from '../components/CtaEmergency.astro';
 import Arrow from '../components/Arrow.astro';
+import Sources from '../components/Sources.astro';
 import type { Lang } from '../config/site';
 import { path, articlePath } from '../i18n/routes';
 import { ui } from '../i18n/ui';
@@ -52,6 +53,7 @@ const schema = [
       </aside>
       <article class="prose">
         <Content />
+        <Sources lang={lang} items={d.sources} idPrefix="quelle" />
         <p class="disclaimer">{disclaimer}</p>
       </article>
     </div>

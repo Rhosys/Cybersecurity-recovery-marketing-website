@@ -6,6 +6,25 @@ slug: recovery-decides-claim-size
 key: recovery-claim-size
 audience: insurers
 published: 2026-12-08
+sources:
+  - publisher: 'NCSC'
+    title: 'Halbjahresbericht 2021/II'
+    url: 'https://www.newsd.admin.ch/newsd/message/attachments/71409.pdf'
+    date: '2022-05-05'
+    note: '10,833 reports in 2020.'
+  - publisher: 'Netzwoche'
+    title: 'BACS hat 2025 über 18 Millionen Franken ausgegeben'
+    url: 'https://www.netzwoche.ch/news/2026-02-17/bacs-hat-2025-ueber-18-millionen-franken-ausgegeben'
+    date: '2026-02-17'
+    note: '64,733 voluntary and 222 mandatory reports in 2025.'
+  - publisher: 'VulnCheck'
+    title: 'State of Exploitation 2026'
+    url: 'https://www.vulncheck.com/blog/state-of-exploitation-2026'
+    note: '28.96% of 884 exploited vulnerabilities exploited on or before disclosure day.'
+  - publisher: 'BACS'
+    title: 'Meldepflicht für Cyberangriffe auf kritische Infrastrukturen'
+    url: 'https://www.bacs.admin.ch/de/meldepflicht'
+    note: 'Duty since 1 April 2025, 24 hours, supplement within 14 days, fines.'
 ---
 
 Some items of a cyber claim are visible at once: the forensics invoice, legal advice, perhaps a ransom demand. These items have an end. Business interruption does not, as long as operations are down. It grows with every day your insureds cannot deliver, invoice or run payroll.
@@ -14,7 +33,7 @@ That is why the size of the loss is decided by recovery, not by the investigatio
 
 ## Three decisions in the first 72 hours
 
-**1. How fast someone takes the case.** Most providers guarantee 24/7 response only to retainer customers. Everyone else phones around while encryption runs. Every hour without containment increases the number of affected systems.
+**1. How fast someone takes the case.** Every hour without containment increases the number of affected systems.
 
 **2. Whether forensics and rebuild run in parallel.** The investigation is necessary: for subrogation, reporting duties and your coverage review. But if recovery waits for the forensic report, you pay for the downtime in between. We preserve evidence in the first hours and rebuild in parallel.
 

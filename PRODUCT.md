@@ -54,8 +54,7 @@ restore-time guarantees. Add them only when they are true and documented.
 - BACS/NCSC annual and semi-annual reports 2020–2025; Netzwoche 17.02.2026
   for the 2025 total (64’733 voluntary, 222 mandatory reports).
 - BACS: reporting obligation for critical infrastructure since 1 April 2025,
-  24 hours, supplement within 14 days, fines up to CHF 100’000 since
-  1 October 2025.
+  24 hours, supplement within 14 days; the law provides for fines (BACS FAQ).
 - VulnCheck, *State of Exploitation 2026*: 28.96 % of 884 KEVs in 2025 had
   exploitation evidence on or before CVE publication.
 - nDSG Art. 24, FINMA Guidance 05/2020, GDPR Art. 33, NIS2 Art. 23.

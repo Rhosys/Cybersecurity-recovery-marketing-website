@@ -6,9 +6,30 @@ slug: saubere-wiederherstellung-backups
 key: clean-restore
 audience: companies
 published: 2026-12-09
+sources:
+  - publisher: 'Google Cloud (Mandiant)'
+    title: 'M-Trends 2025'
+    url: 'https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2025'
+    note: 'Mittlere Verweildauer von Angreifern: 11 Tage.'
+  - publisher: 'AWS'
+    title: 'Locking objects with Object Lock'
+    url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html'
+    note: 'WORM-Speicher, Compliance-Modus.'
+  - publisher: 'Veeam'
+    title: 'Hardened Repository'
+    url: 'https://helpcenter.veeam.com/docs/backup/vsphere/hardened_repository.html'
+    note: 'Unveränderliche Sicherungen auf gehärtetem Linux-Repository.'
+  - publisher: 'Veeam'
+    title: '3-2-1 Backup Rule Explained'
+    url: 'https://www.veeam.com/blog/321-backup-rule.html'
+    note: 'Regel 3-2-1-1-0.'
+  - publisher: 'SecurityWeek'
+    title: 'Recent Veeam Vulnerability Exploited in Ransomware Attacks'
+    url: 'https://www.securityweek.com/recent-veeam-vulnerability-exploited-in-ransomware-attacks/'
+    note: 'Ransomware-Gruppen greifen Backup-Server an (Sophos).'
 ---
 
-Die Verschlüsselung ist meist das Ende eines Angriffs, nicht der Anfang. Angreifer sind oft Tage oder Wochen vorher im Netz und legen Hintertüren an. Das letzte Backup vor der Verschlüsselung enthält diese Hintertüren mit. Wer es unbesehen zurückspielt, holt den Angreifer zurück.
+Die Verschlüsselung ist meist das Ende eines Angriffs, nicht der Anfang. Laut M-Trends 2025 von Mandiant blieben Angreifer im Mittel 11 Tage unentdeckt und legen in dieser Zeit Hintertüren an. Das letzte Backup vor der Verschlüsselung enthält diese Hintertüren mit. Wer es unbesehen zurückspielt, holt den Angreifer zurück.
 
 ## 1. Zeitachse bestimmen
 

@@ -6,6 +6,45 @@ slug: meldepflichten-cyberangriff-schweiz
 key: reporting-obligations
 audience: all
 published: 2026-12-01
+sources:
+  - publisher: 'BACS'
+    title: 'Meldepflicht für Cyberangriffe auf kritische Infrastrukturen'
+    url: 'https://www.bacs.admin.ch/de/meldepflicht'
+    note: 'Meldepflicht seit 1. April 2025, 24 Stunden, Ergänzung innert 14 Tagen, Bussen.'
+  - publisher: 'BACS'
+    title: 'FAQ zur Meldepflicht'
+    url: 'https://www.bacs.admin.ch/de/faq-meldepflicht'
+    note: 'Meldekriterien, darunter «über einen längeren Zeitraum unentdeckt»; Vorgehen bei ausbleibender Meldung.'
+  - publisher: 'Netzwoche'
+    title: 'BACS hat 2025 über 18 Millionen Franken ausgegeben'
+    url: 'https://www.netzwoche.ch/news/2026-02-17/bacs-hat-2025-ueber-18-millionen-franken-ausgegeben'
+    date: '2026-02-17'
+    note: '64’733 freiwillige und 222 Pflichtmeldungen im Jahr 2025.'
+  - publisher: 'EDÖB'
+    title: 'Leitfaden betreffend die Meldung von Datensicherheitsverletzungen und Information der Betroffenen nach Art. 24 DSG'
+    url: 'https://www.edoeb.admin.ch/dam/de/sd-web/T64CAUyvAMcF/1_2%20Leitfaden%20des%20ED%C3%96B%20betreffend%20die%20Meldung%20von%20Datensicherheitsverletzungen%20und%20Information%20der%20Betroffenen%20nach%20Art.%2024%20DSG_DE.pdf'
+    note: '«So rasch als möglich», hohes Risiko, Information der Betroffenen, Auftragsbearbeiter.'
+  - publisher: 'FINMA'
+    title: 'Aufsichtsmitteilung 05/2020: Meldepflicht von Cyber-Attacken'
+    url: 'https://www.finma.ch/de/~/media/finma/dokumente/dokumentencenter/myfinma/4dokumentation/finma-aufsichtsmitteilungen/20200507-finma-aufsichtsmitteilung-05-2020.pdf'
+    date: '2020-05-07'
+    note: 'Vororientierung innert 24 Stunden, Meldung innert 72 Stunden.'
+  - publisher: 'gdpr-info.eu'
+    title: 'Art. 33 GDPR – Notification of a personal data breach to the supervisory authority'
+    url: 'https://gdpr-info.eu/art-33-gdpr/'
+    note: '72 Stunden ab Kenntnis.'
+  - publisher: 'gdpr-info.eu'
+    title: 'Art. 3 GDPR – Territorial scope'
+    url: 'https://gdpr-info.eu/art-3-gdpr/'
+    note: 'Anwendung auf Anbieter von Waren und Dienstleistungen in der EU.'
+  - publisher: 'nis-2-directive.com'
+    title: 'NIS 2 Directive, Article 23: Reporting obligations'
+    url: 'https://www.nis-2-directive.com/NIS_2_Directive_Article_23.html'
+    note: 'Frühwarnung 24 Stunden, Meldung 72 Stunden, Abschlussbericht ein Monat.'
+  - publisher: 'usd AG'
+    title: 'NIS-2-Meldepflichten: Das sollten Sie wissen'
+    url: 'https://www.usd.de/nis-2-meldepflicht-fristen-meldekriterien-anforderungen/'
+    note: 'Umsetzung in Deutschland, Meldung an das BSI.'
 ---
 
 Nach einem Cyberangriff laufen mehrere Uhren gleichzeitig. Die kürzeste beträgt 24 Stunden. Sie beginnt nicht, wenn der Fall geklärt ist, sondern wenn Sie den Angriff entdecken. Die Übersicht:
@@ -21,7 +60,7 @@ Nach einem Cyberangriff laufen mehrere Uhren gleichzeitig. Die kürzeste beträg
 
 ## BACS: Meldepflicht für kritische Infrastrukturen
 
-Seit dem 1. April 2025 müssen Betreiber kritischer Infrastrukturen Cyberangriffe innert 24 Stunden nach Entdeckung dem Bundesamt für Cybersicherheit (BACS) melden. Dazu gehören unter anderem Energie- und Wasserversorger, Spitäler, Banken und Versicherungen, Telekommunikation, Verkehr sowie Behörden von Bund, Kantonen und Gemeinden. Fehlende Angaben können innert 14 Tagen ergänzt werden.
+Seit dem 1. April 2025 müssen Betreiber kritischer Infrastrukturen Cyberangriffe innert 24 Stunden nach Entdeckung dem Bundesamt für Cybersicherheit (BACS) melden. Wer dazugehört, legt das Informationssicherheitsgesetz fest; das BACS erläutert es auf seiner Seite zur Meldepflicht. Fehlende Angaben können innert 14 Tagen ergänzt werden.
 
 Meldepflichtig ist ein Angriff, wenn er
 
@@ -30,9 +69,9 @@ Meldepflichtig ist ein Angriff, wenn er
 - über längere Zeit unentdeckt blieb, oder
 - mit Erpressung, Drohung oder Nötigung einhergeht.
 
-Ransomware erfüllt fast immer mindestens einen dieser Punkte. Seit dem 1. Oktober 2025 drohen bei Verstössen Bussen bis CHF 100’000. 2025 gingen beim BACS 222 Pflichtmeldungen ein, daneben 64’733 freiwillige Meldungen von Unternehmen und Bevölkerung.
+Ransomware erfüllt fast immer mindestens einen dieser Punkte. Wird der Meldepflicht nicht Folge geleistet, sieht das Gesetz Bussen vor. 2025 gingen beim BACS 222 Pflichtmeldungen ein, daneben 64’733 freiwillige Meldungen von Unternehmen und Bevölkerung.
 
-Alle anderen Unternehmen können freiwillig melden. Das lohnt sich: Das BACS warnt andere Betroffene und hilft bei der Einordnung.
+Alle anderen Unternehmen können freiwillig melden.
 
 ## EDÖB: Datensicherheitsverletzungen nach nDSG
 
@@ -42,7 +81,7 @@ Wurden Kundendaten verschlüsselt oder gestohlen, ist das Risiko meist hoch. Bet
 
 ## FINMA: Banken, Versicherungen, Finanzinstitute
 
-Nach der Aufsichtsmitteilung 05/2020 melden beaufsichtigte Institute Cyberangriffe auf kritische Funktionen innert 24 Stunden mit einer ersten Einschätzung, die vollständige Meldung folgt innert 72 Stunden. Die FINMA-Meldung ersetzt eine allfällige Meldung ans BACS nicht automatisch. Klären Sie das mit Ihrer Compliance.
+Nach der Aufsichtsmitteilung 05/2020 melden beaufsichtigte Institute Cyberangriffe auf kritische Funktionen innert 24 Stunden mit einer ersten Einschätzung, die vollständige Meldung folgt innert 72 Stunden. Klären Sie mit Ihrer Compliance, ob zusätzlich eine Meldung ans BACS nötig ist.
 
 ## DSGVO und NIS2: wenn die EU mitspielt
 
@@ -54,7 +93,7 @@ Tochtergesellschaften in der EU können zudem unter NIS2 fallen: Frühwarnung in
 
 - **Die Frist läuft ab Entdeckung.** Warten Sie nicht auf die Forensik. Melden Sie, was Sie wissen, und ergänzen Sie.
 - **Eine Person verantwortet alle Meldungen.** Sonst widersprechen sich die Angaben an Behörden, Versicherung und Kunden.
-- **Strafanzeige.** Sie ist keine Pflicht, wird aber von vielen Versicherungen erwartet und ist Voraussetzung für die Strafverfolgung. Zuständig ist die Kantonspolizei.
+- **Strafanzeige.** Sie ist keine Pflicht, ist aber Voraussetzung für die Strafverfolgung. Zuständig ist die Kantonspolizei.
 - **Alles festhalten.** Wer wann was gemeldet hat, gehört in die Zeitachse des Falls.
 
 In unseren Einsätzen bereiten wir die Meldungen innert 24 Stunden mit Ihnen vor. Melden müssen Sie selbst, aber Sie müssen es nicht allein formulieren.

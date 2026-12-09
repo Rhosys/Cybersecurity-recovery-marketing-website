@@ -1,17 +1,24 @@
 ---
+/** Numbered source list. `note` says what the source confirms. */
 import type { Lang } from '../config/site';
 import { ui } from '../i18n/ui';
-import type { Source } from '../data/stats';
-interface Props { lang: Lang; items: Source[]; idPrefix?: string }
-const { lang, items, idPrefix = 'src' } = Astro.props;
-const fmt = (d: string) => (d.length === 4 ? d : new Intl.DateTimeFormat(lang === 'de' ? 'de-CH' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(d)));
+export interface SourceItem { title: string; publisher: string; url: string; date?: string; note?: string }
+interface Props { lang: Lang; items: SourceItem[]; idPrefix?: string; heading?: string }
+const { lang, items, idPrefix = 'src', heading = ui[lang].sourcesTitle } = Astro.props;
+const locale = lang === 'de' ? 'de-CH' : 'en-GB';
+const fmt = (d: string) =>
+  d.length === 4
+    ? d
+    : d.length === 7
+      ? new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(new Date(`${d}-15`))
+      : new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(d));
 ---
-<div>
-  <h3 class="label">{ui[lang].sourcesTitle}</h3>
+<div class="source-block">
+  <h3 class="label">{heading}</h3>
   <ol class="sources">
     {items.map((s, i) => (
       <li id={`${idPrefix}-${i + 1}`}>
-        <span>{s.publisher}: <a href={s.url} rel="noopener" lang={s.publisher === 'VulnCheck' ? 'en' : 'de'}>{s.title}</a>, {fmt(s.date)}.</span>
+        <span>{s.publisher}: <a href={s.url} rel="noopener">{s.title}</a>{s.date && <>, {fmt(s.date)}</>}.{s.note && <span class="source-note"> {s.note}</span>}</span>
       </li>
     ))}
   </ol>

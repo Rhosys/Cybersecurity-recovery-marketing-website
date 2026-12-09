@@ -60,7 +60,7 @@ export const tools: Tool[] = [
     id: 'bloodhound',
     name: 'BloodHound Community Edition',
     by: 'SpecterOps',
-    url: 'https://github.com/SpecterOps/BloodHound',
+    url: 'https://bloodhound.specterops.io/',
     area: 'identity',
     does: {
       de: 'Zeigt Angriffspfade zu Domain-Admin-Rechten als Graph: welche Konten, Gruppen und Rechner den Weg ebnen.',
@@ -83,7 +83,7 @@ export const tools: Tool[] = [
     id: 'extractor',
     name: 'Microsoft-Extractor-Suite',
     by: 'Invictus Incident Response',
-    url: 'https://github.com/invictus-ir/Microsoft-Extractor-Suite',
+    url: 'https://microsoft-365-extractor-suite.readthedocs.io/en/latest/',
     area: 'identity',
     cmd: 'Install-Module Microsoft-Extractor-Suite',
     does: {
@@ -130,7 +130,7 @@ export const tools: Tool[] = [
     id: 'chainsaw',
     name: 'Chainsaw',
     by: 'WithSecure, Open Source',
-    url: 'https://github.com/WithSecureLabs/chainsaw',
+    url: 'https://labs.withsecure.com/tools/chainsaw',
     area: 'endpoints',
     does: {
       de: 'Durchsucht Ereignisprotokolle schnell mit Sigma-Regeln und eingebauten Erkennungen.',
@@ -210,7 +210,7 @@ export const tools: Tool[] = [
     id: 'immutability',
     name: { de: 'Unveränderlichkeit testen', en: 'Test immutability' },
     by: { de: 'Ihre Backup-Software', en: 'Your backup software' },
-    url: 'https://www.cisa.gov/stopransomware',
+    url: 'https://www.ncsc.gov.uk/blog-post/offline-backups-in-an-online-world',
     area: 'backups',
     does: {
       de: 'Mit Administratorrechten versuchen, einen Test-Wiederherstellungspunkt zu löschen. Gelingt es, kann es auch der Angreifer. Danach eine Wiederherstellung in ein isoliertes Netz durchspielen und die Dauer messen.',
@@ -232,7 +232,7 @@ export const tools: Tool[] = [
     id: 'syft-grype',
     name: { de: 'Syft und Grype', en: 'Syft and Grype' },
     by: 'Anchore, Open Source',
-    url: 'https://github.com/anchore/grype',
+    url: 'https://oss.anchore.com/docs/',
     area: 'supply',
     cmd: 'syft dir:. -o cyclonedx-json > sbom.json && grype sbom:sbom.json',
     does: {

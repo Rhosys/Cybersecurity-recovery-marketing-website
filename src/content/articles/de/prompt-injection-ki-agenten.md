@@ -6,6 +6,28 @@ slug: prompt-injection-ki-agenten
 key: ai-agents
 audience: companies
 published: 2026-12-09
+sources:
+  - publisher: 'OWASP'
+    title: 'LLM01:2025 Prompt Injection'
+    url: 'https://genai.owasp.org/llmrisk/llm01-prompt-injection/'
+    note: 'Direkte und indirekte Prompt Injection, Rang 1 der Top 10.'
+  - publisher: 'OWASP'
+    title: 'LLM06:2025 Excessive Agency'
+    url: 'https://genai.owasp.org/llmrisk/llm062025-excessive-agency/'
+    note: 'Zu viele Rechte, Funktionen und Autonomie von Agenten.'
+  - publisher: 'Greshake et al. (arXiv)'
+    title: 'Not what you''ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection'
+    url: 'https://arxiv.org/abs/2302.12173'
+    date: '2023-02'
+    note: 'Grundlagenarbeit zur indirekten Prompt Injection.'
+  - publisher: 'Invariant Labs'
+    title: 'MCP Security Notification: Tool Poisoning Attacks'
+    url: 'https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks'
+    note: 'Anweisungen in Werkzeugbeschreibungen von MCP-Servern.'
+  - publisher: 'Embrace The Red'
+    title: 'Bing Chat: Data Exfiltration Exploit Explained'
+    url: 'https://embracethered.com/blog/posts/2023/bing-chat-data-exfiltration-poc-and-fix/'
+    note: 'Datenabfluss über automatisch geladene Bilder in Modellausgaben.'
 ---
 
 Ein KI-Agent handelt mit den Rechten, die Sie ihm geben: Postfach lesen, Tickets ändern, Code ausführen, Zahlungen vorbereiten. Ein Sprachmodell unterscheidet nicht zuverlässig zwischen Ihren Anweisungen und Text, den es gerade verarbeitet. Prompt Injection steht deshalb an erster Stelle der OWASP Top 10 für LLM-Anwendungen (2025), zu viele Rechte («Excessive Agency») ebenfalls auf der Liste.

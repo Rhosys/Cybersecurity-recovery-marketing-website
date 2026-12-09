@@ -2,6 +2,15 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+/** A cited source. `note` says what it confirms; every URL was fetched and checked. */
+const source = z.object({
+  publisher: z.string(),
+  title: z.string(),
+  url: z.string().url(),
+  date: z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/).optional(),
+  note: z.string().optional(),
+});
+
 /** Key entries by file path (de/x, en/x): translations may share a slug. */
 const byPath = ({ entry }: { entry: string }) => entry.replace(/\.md$/, '');
 
@@ -21,6 +30,7 @@ const articles = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     draft: z.boolean().default(false),
+    sources: z.array(source).min(1),
   }),
 });
 
@@ -39,13 +49,18 @@ const advisories = defineCollection({
     cves: z.array(z.string().regex(/^CVE-\d{4}-\d{4,}$/)).min(1),
     vendor: z.string(),
     product: z.string(),
-    /** Highest CVSS v3.1 base score among the CVEs, as published by the vendor or NVD. */
+    /** Highest base score among the CVEs, as published by `cvssSource`. */
     cvss: z.number().min(0).max(10),
+    cvssVersion: z.enum(['3.1', '4.0']),
+    cvssSource: z.string(),
     exploited: z.boolean(),
+    /** CISA KEV: "known" use in ransomware campaigns. */
+    ransomware: z.boolean(),
     disclosed: z.coerce.date(),
     industries: z.array(z.enum(['all', 'industry', 'health', 'finance', 'public', 'retail', 'energy'])).min(1),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
+    sources: z.array(source).min(3),
   }),
 });
 

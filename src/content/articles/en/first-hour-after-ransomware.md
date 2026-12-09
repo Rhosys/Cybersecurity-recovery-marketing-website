@@ -6,6 +6,29 @@ slug: first-hour-after-ransomware
 key: first-hour-ransomware
 audience: companies
 published: 2026-11-24
+sources:
+  - publisher: 'NIST'
+    title: 'SP 800-86: Guide to Integrating Forensic Techniques into Incident Response'
+    url: 'https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf'
+    date: '2006-08'
+    note: 'Volatile data in memory is lost on shutdown.'
+  - publisher: 'SecurityWeek'
+    title: 'Recent Veeam Vulnerability Exploited in Ransomware Attacks'
+    url: 'https://www.securityweek.com/recent-veeam-vulnerability-exploited-in-ransomware-attacks/'
+    note: 'Ransomware groups attack backup servers (Sophos).'
+  - publisher: 'No More Ransom (Europol und Partner)'
+    title: 'No More Ransom'
+    url: 'https://www.nomoreransom.org/en/index.html'
+    note: 'Free decryption tools; paying guarantees nothing.'
+  - publisher: 'BACS'
+    title: 'Meldepflicht für Cyberangriffe auf kritische Infrastrukturen'
+    url: 'https://www.bacs.admin.ch/de/meldepflicht'
+    note: 'Duty since 1 April 2025, 24 hours, supplement within 14 days, fines.'
+  - publisher: 'Microsoft Security Blog'
+    title: 'From cookie theft to BEC: Attackers use AiTM phishing sites as entry point to further financial fraud'
+    url: 'https://www.microsoft.com/en-us/security/blog/2022/07/12/from-cookie-theft-to-bec-attackers-use-aitm-phishing-sites-as-entry-point-to-further-financial-fraud/'
+    date: '2022-07-12'
+    note: 'AiTM phishing as the way into BEC; phishing-resistant sign-in with FIDO.'
 ---
 
 Ransomware is usually noticed when it is too late: files no longer open and the screens show a ransom note. The attack itself often began days or weeks earlier. Even so, what you do in the first hour decides a lot: whether encryption keeps running, whether your backups survive and whether the insurer later has everything it needs.
@@ -14,7 +37,7 @@ The short version is a printable checklist on our [emergency page](/en/emergency
 
 ## Minutes 0 to 10: stop the spread
 
-**Disconnect, do not power off.** Pull the network cable and switch off Wi-Fi. Do not shut the devices down. Memory holds traces that are lost on shutdown: running processes, connections to the attackers, sometimes even key material.
+**Disconnect, do not power off.** Pull the network cable and switch off Wi-Fi. Do not shut the devices down. Memory holds traces that are lost on shutdown: running processes, connections to the attackers.
 
 **Suspend virtual machines**, do not shut them down. A suspended state preserves memory.
 
@@ -22,7 +45,7 @@ The short version is a printable checklist on our [emergency page](/en/emergency
 
 ## Minutes 10 to 20: save the backups
 
-Attackers look for backups and delete them before they encrypt. If yours are still intact, they are the most valuable thing you have right now.
+Ransomware groups target backup servers, for example through flaws in backup software. If yours are still intact, they are the most valuable thing you have right now.
 
 - Disconnect backup targets from the network.
 - Change backup console credentials from a clean device.
@@ -30,7 +53,7 @@ Attackers look for backups and delete them before they encrypt. If yours are sti
 
 ## Minutes 20 to 40: communicate cleanly
 
-Assume the attackers read your email and chats. In many attacks they have had access to mailboxes for weeks.
+Assume the attackers read your email and chats.
 
 - Keep the crisis team small: one person who decides, one for IT, one for communication.
 - Use the phone or a channel outside the affected environment.
@@ -38,18 +61,18 @@ Assume the attackers read your email and chats. In many attacks they have had ac
 
 ## Minutes 40 to 60: report and record
 
-**Insurer.** Notify your cyber insurer’s claims hotline. Many policies require immediate notice, some require approval before service providers are engaged. We coordinate with your insurer.
+**Insurer.** Notify your cyber insurer’s claims hotline. Check your policy for how fast you must report and whether service providers need approval first. We coordinate with your insurer.
 
 **Log.** Who noticed what, and when? What has been done already? Photograph the ransom note with a phone. Insurer, authorities and forensics all need this timeline.
 
-**Authorities.** A criminal complaint with the cantonal police is advisable and often expected. Operators of critical infrastructure must report to the BACS within 24 hours. Other deadlines are in our article on [reporting obligations](/en/blog/swiss-cyber-incident-reporting-obligations/).
+**Authorities.** A criminal complaint with the cantonal police is advisable and the basis for prosecution. Operators of critical infrastructure must report to the BACS within 24 hours. Other deadlines are in our article on [reporting obligations](/en/blog/swiss-cyber-incident-reporting-obligations/).
 
 ## What not to do
 
 - Reimage devices or restore backups before the entry point is known.
 - Try decryption tools from the internet.
 - Delete logs, “clean up” or delete accounts. Disable, yes. Delete, no.
-- Pay a ransom hoping it will be faster. Payment guarantees neither working keys nor deletion of stolen data.
+- Pay a ransom hoping it will be faster. Payment guarantees nothing.
 
 ## What comes next
 

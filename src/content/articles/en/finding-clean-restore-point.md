@@ -6,9 +6,30 @@ slug: finding-clean-restore-point
 key: clean-restore
 audience: companies
 published: 2026-12-09
+sources:
+  - publisher: 'Google Cloud (Mandiant)'
+    title: 'M-Trends 2025'
+    url: 'https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2025'
+    note: 'Median attacker dwell time: 11 days.'
+  - publisher: 'AWS'
+    title: 'Locking objects with Object Lock'
+    url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html'
+    note: 'WORM storage, compliance mode.'
+  - publisher: 'Veeam'
+    title: 'Hardened Repository'
+    url: 'https://helpcenter.veeam.com/docs/backup/vsphere/hardened_repository.html'
+    note: 'Immutable backups on a hardened Linux repository.'
+  - publisher: 'Veeam'
+    title: '3-2-1 Backup Rule Explained'
+    url: 'https://www.veeam.com/blog/321-backup-rule.html'
+    note: 'The 3-2-1-1-0 rule.'
+  - publisher: 'SecurityWeek'
+    title: 'Recent Veeam Vulnerability Exploited in Ransomware Attacks'
+    url: 'https://www.securityweek.com/recent-veeam-vulnerability-exploited-in-ransomware-attacks/'
+    note: 'Ransomware groups attack backup servers (Sophos).'
 ---
 
-Encryption is usually the end of an attack, not the start. Attackers are often inside for days or weeks before and plant back doors. The last backup before encryption contains them. Restore it unchecked and you bring the attacker back.
+Encryption is usually the end of an attack, not the start. According to Mandiant’s M-Trends 2025, attackers stayed undetected for a median of 11 days, planting back doors in that time. The last backup before encryption contains them. Restore it unchecked and you bring the attacker back.
 
 ## 1. Establish the timeline
 
