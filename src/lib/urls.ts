@@ -6,13 +6,15 @@ import { site, type Lang } from '../config/site';
 import { pages, incidentPath, articlePath, type Alternates, type PageKey } from '../i18n/routes';
 import { incidents } from '../data/incidents';
 import { publishedArticles, articleAlternates } from './articles';
+import { allAdvisories, advisoryAlternates } from './advisories';
+import { advisoryPath } from '../i18n/routes';
 
 export interface IndexedUrl {
   path: string;
   lang: Lang;
   alternates: Alternates;
   lastmod?: Date;
-  kind: 'page' | 'incident' | 'article';
+  kind: 'page' | 'incident' | 'article' | 'advisory';
 }
 
 export const abs = (p: string) => `${site.url}${p}`;
@@ -33,6 +35,15 @@ export async function indexedUrls(): Promise<IndexedUrl[]> {
       alternates: await articleAlternates(a),
       lastmod: a.data.updated ?? a.data.published,
       kind: 'article',
+    });
+  }
+  for (const a of await allAdvisories()) {
+    out.push({
+      path: advisoryPath(a.data.slug, a.data.lang),
+      lang: a.data.lang,
+      alternates: await advisoryAlternates(a),
+      lastmod: a.data.updated ?? a.data.published,
+      kind: 'advisory',
     });
   }
   return out;

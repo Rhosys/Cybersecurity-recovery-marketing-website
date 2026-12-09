@@ -3,12 +3,13 @@
  * the pages, so an answer engine reads exactly what a visitor reads.
  */
 import { site, type Lang } from '../config/site';
-import { path, incidentPath, articlePath } from '../i18n/routes';
+import { path, incidentPath, articlePath, advisoryPath } from '../i18n/routes';
 import { incidents } from '../data/incidents';
 import { timeline } from '../data/timeline';
 import { firstHour } from '../data/firstHour';
 import { reportsPerYear, mandatoryReports2025, exploitedBeforeDisclosure, sources } from '../data/stats';
 import { publishedArticles } from './articles';
+import { allAdvisories } from './advisories';
 import { abs } from './urls';
 
 const rm = site.promises.responseMinutes;
@@ -24,10 +25,12 @@ export const facts = [
   `Languages: German and English. Area: Switzerland, Liechtenstein, Germany, Austria; remote first, on site by arrangement.`,
   `Insurers, brokers and partners: ${site.contact.partners}. First report within 24 hours, daily status reports, claims-grade documentation, final report with root cause.`,
   `Incident types handled: business email compromise, ransomware, supply-chain attacks, insider threats, compromise without a clear objective.`,
+  `Focus: recovery first (identity rebuild, clean restore), AI-driven attacks (deepfake fraud, AI phishing, prompt injection, over-privileged AI agents) and the move to post-quantum cryptography (ML-KEM for TLS/VPN/SSH, ML-DSA for signatures, access keys and JWTs; NIST FIPS 203/204).`,
 ];
 
 export async function llmsTxt(): Promise<string> {
   const articles = await publishedArticles();
+  const advisories = await allAdvisories();
   const byLang = (lang: Lang) => articles.filter((a) => a.data.lang === lang);
   const lines = [
     `# ${site.brand} Recovery`,
@@ -49,6 +52,16 @@ export async function llmsTxt(): Promise<string> {
       `- [${i.en.name}](${abs(incidentPath(i.en.slug, 'en'))}): ${i.en.short} First move: ${i.en.firstMove}`,
       `- [${i.de.name} (DE)](${abs(incidentPath(i.de.slug, 'de'))}): ${i.de.short}`,
     ]),
+    '',
+    '## Emergency kit',
+    '',
+    `- [Emergency kit](${abs(path('kit', 'en'))}): Free tools to detect attackers and check infrastructure (Active Directory, Microsoft 365, endpoints, perimeter, email, backups, post-quantum readiness), plus first steps per incident type.`,
+    `- [Notfallkoffer](${abs(path('kit', 'de'))}): Dasselbe auf Deutsch.`,
+    '',
+    '## Critical vulnerabilities',
+    '',
+    `- [Critical vulnerabilities for Swiss companies](${abs(path('vulnerabilities', 'en'))}): Actively exploited vulnerabilities, sortable by criticality and date, filterable by sector.`,
+    ...advisories.filter((a) => a.data.lang === 'en').map((a) => `- [${a.data.title}](${abs(advisoryPath(a.data.slug, 'en'))}): CVSS ${a.data.cvss}${a.data.exploited ? ', actively exploited' : ''}. ${a.data.description}`),
     '',
     '## For insurers and brokers',
     '',

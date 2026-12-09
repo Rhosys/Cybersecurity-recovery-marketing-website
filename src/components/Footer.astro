@@ -40,8 +40,10 @@ const c = site.company;
     <div class="f-col">
       <h2>{t.footer.site}</h2>
       <ul>
-        <li><a href={path('insurers', lang)}>{t.nav.insurers}</a></li>
+        <li><a href={path('kit', lang)}>{t.nav.kit}</a></li>
+        <li><a href={path('vulnerabilities', lang)}>{t.nav.vulnerabilities}</a></li>
         <li><a href={path('articles', lang)}>{t.nav.articles}</a></li>
+        <li><a href={path('insurers', lang)}>{t.nav.insurers}</a></li>
         <li><a href={path('imprint', lang)}>{t.footer.imprint}</a></li>
         <li><a href={path('privacy', lang)}>{t.footer.privacy}</a></li>
         <li><a href="/llms.txt">{t.footer.llms}</a> · <a href={`/${lang}/rss.xml`}>{t.footer.rss}</a></li>

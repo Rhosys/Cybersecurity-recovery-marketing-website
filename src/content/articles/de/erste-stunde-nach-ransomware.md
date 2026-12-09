@@ -42,7 +42,7 @@ Gehen Sie davon aus, dass die Angreifer Ihre E-Mails und Chats mitlesen. Bei vie
 
 **Logbuch.** Wer hat wann was bemerkt? Was wurde schon unternommen? Fotografieren Sie die Lösegeldforderung mit dem Smartphone. Diese Zeitachse brauchen Versicherung, Behörden und Forensik.
 
-**Behörden.** Eine Strafanzeige bei der Kantonspolizei ist empfehlenswert und wird oft vorausgesetzt. Betreiber kritischer Infrastrukturen müssen innert 24 Stunden ans BACS melden. Welche Fristen sonst gelten, steht in unserem Artikel zu den [Meldepflichten](/de/artikel/meldepflichten-cyberangriff-schweiz/).
+**Behörden.** Eine Strafanzeige bei der Kantonspolizei ist empfehlenswert und wird oft vorausgesetzt. Betreiber kritischer Infrastrukturen müssen innert 24 Stunden ans BACS melden. Welche Fristen sonst gelten, steht in unserem Artikel zu den [Meldepflichten](/de/blog/meldepflichten-cyberangriff-schweiz/).
 
 ## Was Sie nicht tun sollten
 

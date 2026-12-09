@@ -6,7 +6,7 @@
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import type { Lang } from '../config/site';
-import { pages, incidentPath, articlePath, type PageKey } from '../i18n/routes';
+import { pages, incidentPath, articlePath, advisoryPath, type PageKey } from '../i18n/routes';
 import { incidents } from '../data/incidents';
 import HomeView from '../views/HomeView.astro';
 import EmergencyView from '../views/EmergencyView.astro';
@@ -17,6 +17,9 @@ import ArticlesIndexView from '../views/ArticlesIndexView.astro';
 import ArticleView from '../views/ArticleView.astro';
 import ImprintView from '../views/ImprintView.astro';
 import PrivacyView from '../views/PrivacyView.astro';
+import KitView from '../views/KitView.astro';
+import VulnerabilitiesView from '../views/VulnerabilitiesView.astro';
+import AdvisoryView from '../views/AdvisoryView.astro';
 
 export const getStaticPaths = (async () => {
   // getStaticPaths is hoisted out of the component: keep its helpers inside.
@@ -38,6 +41,10 @@ export const getStaticPaths = (async () => {
     const lang = a.data.lang as Lang;
     out.push({ params: { slug: strip(articlePath(a.data.slug, lang)) }, props: { view: 'article', lang, entryId: a.id } });
   }
+  for (const a of await getCollection('advisories')) {
+    const lang = a.data.lang as Lang;
+    out.push({ params: { slug: strip(advisoryPath(a.data.slug, lang)) }, props: { view: 'advisory', lang, entryId: a.id } });
+  }
   return out;
 }) satisfies GetStaticPaths;
 
@@ -52,3 +59,6 @@ const { view, lang, id, entryId } = Astro.props as { view: string; lang: Lang; i
 {view === 'article' && <ArticleView lang={lang} entryId={entryId!} />}
 {view === 'imprint' && <ImprintView lang={lang} />}
 {view === 'privacy' && <PrivacyView lang={lang} />}
+{view === 'kit' && <KitView lang={lang} />}
+{view === 'vulnerabilities' && <VulnerabilitiesView lang={lang} />}
+{view === 'advisory' && <AdvisoryView lang={lang} entryId={entryId!} />}

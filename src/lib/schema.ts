@@ -13,6 +13,9 @@ const services: Record<Lang, string[]> = {
     'IT-Forensik und Beweissicherung',
     'Wiederaufbau von Active Directory und Entra ID',
     'Meldepflichten BACS, EDÖB, FINMA',
+    'Abwehr von KI-gestützten Angriffen und Deepfake-Betrug',
+    'Sicherheit von KI-Systemen und KI-Agenten',
+    'Migration auf Post-Quanten-Kryptografie (ML-KEM, ML-DSA)',
   ],
   en: [
     'Incident response',
@@ -21,6 +24,9 @@ const services: Record<Lang, string[]> = {
     'Digital forensics and evidence preservation',
     'Active Directory and Entra ID rebuild',
     'Breach reporting to BACS, FDPIC, FINMA',
+    'Defence against AI-driven attacks and deepfake fraud',
+    'Security of AI systems and AI agents',
+    'Migration to post-quantum cryptography (ML-KEM, ML-DSA)',
   ],
 };
 

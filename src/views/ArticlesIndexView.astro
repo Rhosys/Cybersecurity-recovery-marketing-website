@@ -13,8 +13,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const list = await publishedArticles(lang);
 const c = {
-  de: { title: 'Artikel zu Incident Response und Wiederherstellung', crumb: 'Artikel', h1: 'Artikel.', lead: 'Was in der ersten Stunde zählt, welche Fristen gelten und was über die Schadenhöhe entscheidet. Für Geschäftsleitungen, IT-Verantwortliche und Versicherer.', description: 'Fachartikel zu Cyberangriffen in der Schweiz: erste Stunde nach Ransomware, Meldepflichten an BACS, EDÖB und FINMA, Wiederherstellung und Versicherung.' },
-  en: { title: 'Articles on incident response and recovery', crumb: 'Articles', h1: 'Articles.', lead: 'What matters in the first hour, which deadlines apply and what decides the size of the loss. For management, IT leads and insurers.', description: 'Articles on cyberattacks in Switzerland: the first hour after ransomware, reporting duties to the BACS, FDPIC and FINMA, recovery and insurance.' },
+  de: { title: 'Blog: Wiederherstellung, Angriffe mit KI, Post-Quanten-Kryptografie', crumb: 'Blog', h1: 'Blog.', lead: 'Technische Beiträge zu Wiederherstellung, Angriffen mit KI und dem Umstieg auf Post-Quanten-Kryptografie. Dazu, was in der ersten Stunde zählt und welche Fristen gelten.', description: 'Technische Beiträge für Schweizer Unternehmen: Wiederaufbau von Active Directory, saubere Wiederherstellung, Deepfake-Betrug, Prompt Injection, ML-KEM und ML-DSA, Meldepflichten.' },
+  en: { title: 'Blog: recovery, AI-driven attacks, post-quantum cryptography', crumb: 'Blog', h1: 'Blog.', lead: 'Technical posts on recovery, AI-driven attacks and the move to post-quantum cryptography. Plus what matters in the first hour and which deadlines apply.', description: 'Technical posts for Swiss companies: rebuilding Active Directory, clean restores, deepfake fraud, prompt injection, ML-KEM and ML-DSA, reporting duties.' },
 }[lang];
 const p = path('articles', lang);
 const crumbs = [{ name: ui[lang].home, path: path('home', lang) }, { name: c.crumb, path: p }];

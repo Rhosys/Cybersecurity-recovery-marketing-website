@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaEmergency from '../components/CtaEmergency.astro';
+import type { Lang } from '../config/site';
+import { pages, path, advisoryPath } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { date } from '../i18n/format';
+import { industries, severity, type Industry } from '../data/advisories';
+import { allAdvisories } from '../lib/advisories';
+import { webPage, breadcrumbs } from '../lib/schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const list = await allAdvisories(lang);
+const c = {
+  de: {
+    title: 'Kritische Schwachstellen für Schweizer Unternehmen',
+    description: 'Aktiv ausgenutzte, kritische Schwachstellen in Systemen, die Schweizer Unternehmen betreiben: SAP, SharePoint, NetScaler, Cisco, WSUS, Veeam. Nach Kritikalität, Datum und Branche.',
+    lead: 'Schwachstellen, die aktiv ausgenutzt werden, in Systemen, die in der Schweiz verbreitet sind. Mit Prüfschritten und Massnahmen. Sortiert nach Kritikalität, nach Datum oder gefiltert nach Branche.',
+    sort: 'Sortieren',
+    byCrit: 'Kritikalität',
+    byDate: 'Datum',
+    sector: 'Branche',
+    cols: ['Kritikalität', 'Schwachstelle', 'Bekannt seit'],
+    exploited: 'aktiv ausgenutzt',
+    none: 'Für diese Branche gibt es derzeit keinen Eintrag.',
+  },
+  en: {
+    title: 'Critical vulnerabilities for Swiss companies',
+    description: 'Actively exploited, critical vulnerabilities in systems Swiss companies run: SAP, SharePoint, NetScaler, Cisco, WSUS, Veeam. By criticality, date and sector.',
+    lead: 'Vulnerabilities under active exploitation, in systems common in Switzerland. With checks and remediation. Sorted by criticality or date, or filtered by sector.',
+    sort: 'Sort',
+    byCrit: 'Criticality',
+    byDate: 'Date',
+    sector: 'Sector',
+    cols: ['Criticality', 'Vulnerability', 'Known since'],
+    exploited: 'actively exploited',
+    none: 'No entry for this sector at the moment.',
+  },
+}[lang];
+const p = path('vulnerabilities', lang);
+const crumbs = [{ name: ui[lang].home, path: path('home', lang) }, { name: ui[lang].nav.vulnerabilities, path: p }];
+const sectors = Object.keys(industries) as Industry[];
+---
+<Base lang={lang} title={c.title} description={c.description} path={p} alternates={pages.vulnerabilities} current="vulnerabilities" schema={[webPage({ lang, path: p, name: c.title, description: c.description, type: 'CollectionPage' }), breadcrumbs(crumbs)]}>
+  <section class="page-hero">
+    <div class="wrap grid">
+      <div class="page-hero-copy">
+        <Breadcrumbs lang={lang} items={crumbs} />
+        <h1>{c.title}.</h1>
+        <p class="lead">{c.lead}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <form class="vuln-controls" data-vuln-controls hidden>
+        <fieldset class="choice">
+          <legend>{c.sort}</legend>
+          <div class="choice-row">
+            <label><input type="radio" name="sort" value="crit" checked /><span>{c.byCrit}</span></label>
+            <label><input type="radio" name="sort" value="date" /><span>{c.byDate}</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>{c.sector}</legend>
+          <div class="choice-row">
+            {sectors.map((s, i) => <label><input type="radio" name="sector" value={s} checked={i === 0} /><span>{industries[s][lang]}</span></label>)}
+          </div>
+        </fieldset>
+      </form>
+      <table class="triage vulns">
+        <thead>
+          <tr>{c.cols.map((h) => <th scope="col">{h}</th>)}</tr>
+        </thead>
+        <tbody data-vuln-rows>
+          {list.map((a) => (
+            <tr data-cvss={a.data.cvss} data-exploited={String(a.data.exploited)} data-date={a.data.disclosed.toISOString().slice(0, 10)} data-sectors={a.data.industries.join(' ')}>
+              <td data-label={c.cols[0]}>
+                <span class="sev">{severity(a.data.cvss, lang)} · CVSS {a.data.cvss.toFixed(1)}</span>
+                {a.data.exploited && <span class="sev sev--exploited">{c.exploited}</span>}
+              </td>
+              <td>
+                <a class="t-name" href={advisoryPath(a.data.slug, lang)}>{a.data.vendor} {a.data.product}</a>
+                <span class="t-code">{a.data.cves.join(' · ')}</span>
+                <p class="t-short">{a.data.description}</p>
+                <p class="t-sectors">{a.data.industries.map((s) => industries[s][lang]).join(' · ')}</p>
+              </td>
+              <td data-label={c.cols[2]}><time datetime={a.data.disclosed.toISOString().slice(0, 10)}>{date(a.data.disclosed, lang)}</time></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="muted" data-vuln-empty hidden>{c.none}</p>
+    </div>
+  </section>
+  <CtaEmergency lang={lang} />
+</Base>
+<script>
+  import { initVulnerabilityList } from '../scripts/vulns';
+  initVulnerabilityList();
+</script>

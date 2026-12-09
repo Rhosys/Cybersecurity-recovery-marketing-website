@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RailSection from '../components/RailSection.astro';
+import CtaEmergency from '../components/CtaEmergency.astro';
+import Arrow from '../components/Arrow.astro';
+import type { Lang } from '../config/site';
+import { pages, path, incidentPath } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { incidents } from '../data/incidents';
+import { areas, tools, kitByIncident, toolById, loc, type AreaId } from '../data/kit';
+import { webPage, breadcrumbs } from '../lib/schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = {
+  de: {
+    title: 'Notfallkoffer: Werkzeuge gegen Angreifer, erste Schritte je Vorfall',
+    description: 'Kostenlose Werkzeuge, mit denen Sie Angreifer selbst erkennen und Ihre Infrastruktur prüfen: Active Directory, Microsoft 365, Server, Perimeter, Backups, Post-Quanten. Dazu die ersten Schritte je Vorfall.',
+    h1: 'Notfallkoffer.',
+    lead: 'Kostenlose Werkzeuge, die Sie heute selbst ausführen können: um Angreifer zu erkennen und um zu prüfen, ob Ihre Infrastruktur sauber ist. Dazu für jede Lage die ersten Schritte.',
+    note: 'Vor dem Einsatz',
+    notes: [
+      'Nur auf Systemen ausführen, für die Sie berechtigt sind.',
+      'Läuft ein Angriff: zuerst Beweise sichern, dann scannen. Werkzeuge verändern Spuren.',
+      'Nicht mit einem möglicherweise kompromittierten Administratorkonto arbeiten.',
+    ],
+    s1: { label: 'Werkzeuge', h2: 'Angreifer erkennen, Infrastruktur prüfen.' },
+    s2: { label: 'Nach Lage', h2: 'Was tun, je nach Situation.', now: 'Jetzt', check: 'Prüfen mit', more: 'Alles zu diesem Vorfall' },
+    source: 'Quelle',
+  },
+  en: {
+    title: 'Emergency kit: tools against attackers, first steps per incident',
+    description: 'Free tools to detect attackers yourself and check your infrastructure: Active Directory, Microsoft 365, servers, perimeter, backups, post-quantum. Plus the first steps per incident type.',
+    h1: 'Emergency kit.',
+    lead: 'Free tools you can run yourself today: to detect attackers and to check that your infrastructure is clean. Plus the first steps for each situation.',
+    note: 'Before you start',
+    notes: [
+      'Run them only on systems you are authorised to test.',
+      'If an attack is under way: preserve evidence first, then scan. Tools change traces.',
+      'Do not work from an administrator account that may be compromised.',
+    ],
+    s1: { label: 'Tools', h2: 'Detect attackers, check your infrastructure.' },
+    s2: { label: 'By situation', h2: 'What to do, situation by situation.', now: 'Now', check: 'Check with', more: 'Everything on this incident' },
+    source: 'Source',
+  },
+}[lang];
+const p = path('kit', lang);
+const crumbs = [{ name: ui[lang].home, path: path('home', lang) }, { name: ui[lang].nav.kit, path: p }];
+const areaIds = Object.keys(areas) as AreaId[];
+---
+<Base lang={lang} title={c.title} description={c.description} path={p} alternates={pages.kit} current="kit" schema={[webPage({ lang, path: p, name: c.title, description: c.description }), breadcrumbs(crumbs)]}>
+  <section class="page-hero">
+    <div class="wrap grid">
+      <div class="page-hero-copy">
+        <Breadcrumbs lang={lang} items={crumbs} />
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+      </div>
+      <aside class="page-hero-aside kit-note">
+        <h2 class="label">{c.note}</h2>
+        <ul class="ruled-list">{c.notes.map((n) => <li>{n}</li>)}</ul>
+      </aside>
+    </div>
+  </section>
+
+  <RailSection num="01" label={c.s1.label} id="tools">
+    <h2 id="tools-h">{c.s1.h2}</h2>
+    {areaIds.map((a) => (
+      <div class="toolset">
+        <h3>{areas[a][lang]}</h3>
+        <dl class="ledger">
+          {tools.filter((t) => t.area === a).map((t) => (
+            <div id={`tool-${t.id}`}>
+              <dt>
+                <a href={t.url} rel="noopener">{loc(t.name, lang)}</a>
+                <span class="tool-by">{loc(t.by, lang)}</span>
+              </dt>
+              <dd>
+                {t.does[lang]}
+                {t.cmd && <code class="cmd">{loc(t.cmd, lang)}</code>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))}
+  </RailSection>
+
+  <RailSection num="02" label={c.s2.label} id="situations" band>
+    <h2 id="situations-h">{c.s2.h2}</h2>
+    <ol class="kit-cases">
+      {incidents.map((inc) => (
+        <li>
+          <h3><a href={incidentPath(inc[lang].slug, lang)}>{inc[lang].name}</a> <span class="t-code">{inc.code}</span></h3>
+          <div class="kit-case-body">
+            <div>
+              <p class="label">{c.s2.now}</p>
+              <ol>{inc[lang].now.slice(0, 3).map((s) => <li>{s}</li>)}</ol>
+            </div>
+            <div>
+              <p class="label">{c.s2.check}</p>
+              <ul>{kitByIncident[inc.id].map((id) => <li><a href={`#tool-${id}`}>{loc(toolById[id].name, lang)}</a></li>)}</ul>
+            </div>
+          </div>
+          <p><a class="link-arrow" href={incidentPath(inc[lang].slug, lang)}>{c.s2.more}<Arrow /></a></p>
+        </li>
+      ))}
+    </ol>
+  </RailSection>
+
+  <CtaEmergency lang={lang} />
+</Base>

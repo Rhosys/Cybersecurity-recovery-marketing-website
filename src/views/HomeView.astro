@@ -8,7 +8,7 @@ import ReportsChart from '../components/ReportsChart.astro';
 import Sources from '../components/Sources.astro';
 import Arrow from '../components/Arrow.astro';
 import { site, type Lang } from '../config/site';
-import { pages, path, incidentPath } from '../i18n/routes';
+import { pages, path, incidentPath, articlePath } from '../i18n/routes';
 import { num, pct, minutes } from '../i18n/format';
 import { incidents } from '../data/incidents';
 import { reportsPerYear, mandatoryReports2025, exploitedBeforeDisclosure, growthFactor, sources } from '../data/stats';
@@ -42,6 +42,36 @@ const de = {
       { h: 'Das Backup ist auch betroffen.', p: 'Angreifer suchen zuerst die Sicherungen. Eine Wiederherstellung ohne geprüft saubere Basis holt den Angreifer gleich mit zurück.' },
       { h: 'Forensik ja, Betrieb nein.', p: 'Die Untersuchung dauert Wochen, Ihr Betrieb kann nicht so lange warten. Wir sichern die Beweise für Versicherung und Behörden und stellen parallel wieder her.' },
       { h: 'Die Frist läuft ab.', p: 'Betreiber kritischer Infrastrukturen müssen Cyberangriffe innert 24 Stunden dem BACS melden. Dazu kommen Datenschutz, FINMA und die Obliegenheiten Ihrer Versicherung.' },
+    ],
+  },
+  focus: {
+    label: 'Schwerpunkte',
+    h2: 'Wir bringen Ihren Betrieb zurück. Gegen die Angriffe von heute und die Kryptografie von morgen.',
+    items: [
+      {
+        h: 'Wiederherstellung zuerst',
+        p: 'Unser Schwerpunkt ist Ihr Betrieb, nicht der Bericht. Wir bauen Identitäten, Server und Daten auf einer geprüft sauberen Basis wieder auf, in der Reihenfolge Ihres Geschäfts. Die Forensik läuft parallel und blockiert nichts.',
+        links: [
+          { t: 'Active Directory und Entra ID wiederaufbauen', slug: 'active-directory-entra-id-wiederaufbau' },
+          { t: 'Den letzten sauberen Wiederherstellungspunkt finden', slug: 'saubere-wiederherstellung-backups' },
+        ],
+      },
+      {
+        h: 'Angriffe mit KI',
+        p: 'Geklonte Stimmen der Geschäftsleitung, Phishing ohne Tippfehler, Schwachstellen, die innert Stunden automatisiert ausgenutzt werden. Und Angriffe auf Ihre eigene KI: Prompt Injection, Agenten mit zu vielen Rechten, abgeflossene API-Schlüssel. Wir dämmen ein, klären auf und schliessen die Lücke.',
+        links: [
+          { t: 'Technische Abwehr gegen Deepfake-Betrug', slug: 'deepfake-ceo-fraud-abwehr' },
+          { t: 'Prompt Injection und KI-Agenten', slug: 'prompt-injection-ki-agenten' },
+        ],
+      },
+      {
+        h: 'Umstieg auf Post-Quanten-Kryptografie',
+        p: 'Was heute verschlüsselt abfliesst, kann morgen entschlüsselt werden. Wer nach einem Vorfall ohnehin alle Schlüssel neu ausstellt, stellt sie gleich quantensicher aus: Verschlüsselung für TLS, VPN und SSH mit ML-KEM, Signaturen für Zugangsschlüssel und JWTs mit ML-DSA, nach den NIST-Standards FIPS 203 und 204.',
+        links: [
+          { t: 'ML-DSA für JWTs und Zugangsschlüssel', slug: 'post-quanten-jwt-zugangsschluessel' },
+          { t: 'TLS, VPN und SSH auf ML-KEM umstellen', slug: 'harvest-now-decrypt-later-ml-kem' },
+        ],
+      },
     ],
   },
   s2: { label: 'Ablauf', h2: 'Der Ablauf steht, bevor Sie uns schreiben.', intro: 'Jeder Fall ist anders. Was wann passiert, ist es nicht. Sie wissen ab der ersten Minute, was als Nächstes kommt.' },
@@ -113,6 +143,36 @@ const en: typeof de = {
       { h: 'The backup is hit too.', p: 'Attackers go for the backups first. Restoring without a verified-clean base brings the attacker straight back with it.' },
       { h: 'Forensics yes, operations no.', p: 'The investigation takes weeks; your business cannot wait that long. We preserve evidence for insurers and authorities and recover in parallel.' },
       { h: 'The deadline runs out.', p: 'Swiss critical-infrastructure operators must report cyberattacks to the BACS within 24 hours. Add data protection, FINMA and your insurer’s notification duties.' },
+    ],
+  },
+  focus: {
+    label: 'Focus',
+    h2: 'We bring your business back. Against today’s attacks and tomorrow’s cryptography.',
+    items: [
+      {
+        h: 'Recovery first',
+        p: 'Our focus is your operations, not the report. We rebuild identities, servers and data on a verified clean base, in the order your business needs them. Forensics runs in parallel and blocks nothing.',
+        links: [
+          { t: 'Rebuilding Active Directory and Entra ID', slug: 'rebuild-active-directory-entra-id' },
+          { t: 'Finding the last clean restore point', slug: 'finding-clean-restore-point' },
+        ],
+      },
+      {
+        h: 'AI-driven attacks',
+        p: 'Cloned voices of your executives, phishing without a single typo, vulnerabilities exploited automatically within hours. And attacks on your own AI: prompt injection, over-privileged agents, leaked API keys. We contain, investigate and close the gap.',
+        links: [
+          { t: 'Technical defences against deepfake fraud', slug: 'deepfake-ceo-fraud-defence' },
+          { t: 'Prompt injection and AI agents', slug: 'prompt-injection-ai-agents' },
+        ],
+      },
+      {
+        h: 'Moving to post-quantum cryptography',
+        p: 'What leaves your network encrypted today can be decrypted tomorrow. If every key is reissued after an incident anyway, reissue it quantum-safe: encryption for TLS, VPN and SSH with ML-KEM, signatures for access keys and JWTs with ML-DSA, following NIST FIPS 203 and 204.',
+        links: [
+          { t: 'ML-DSA for JWTs and access keys', slug: 'post-quantum-jwt-access-keys' },
+          { t: 'Moving TLS, VPN and SSH to ML-KEM', slug: 'harvest-now-decrypt-later-ml-kem' },
+        ],
+      },
     ],
   },
   s2: { label: 'Sequence', h2: 'The sequence is fixed before you write to us.', intro: 'Every case is different. What happens when is not. From the first minute you know what comes next.' },
@@ -202,13 +262,28 @@ const srcList = [sources.bacs2025, sources.vulncheck2026, sources.bacsDuty, sour
     </ol>
   </RailSection>
 
-  <RailSection num="02" label={c.s2.label} id="sequence">
+  <RailSection num="02" label={c.focus.label} id="focus">
+    <h2 id="focus-h">{c.focus.h2}</h2>
+    <ol class="pillars">
+      {c.focus.items.map((it) => (
+        <li>
+          <h3>{it.h}</h3>
+          <p>{it.p}</p>
+          <ul>
+            {it.links.map((l) => <li><a class="link-arrow" href={articlePath(l.slug, lang)}>{l.t}<Arrow /></a></li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </RailSection>
+
+  <RailSection num="03" label={c.s2.label} id="sequence">
     <h2 id="sequence-h">{c.s2.h2}</h2>
     <p class="lead measure">{c.s2.intro}</p>
     <Timetable lang={lang} />
   </RailSection>
 
-  <RailSection num="03" label={c.s3.label} id="incidents">
+  <RailSection num="04" label={c.s3.label} id="incidents">
     <h2 id="incidents-h">{c.s3.h2}</h2>
     <table class="triage">
       <thead>
@@ -231,7 +306,7 @@ const srcList = [sources.bacs2025, sources.vulncheck2026, sources.bacsDuty, sour
     <p><a class="link-arrow" href={path('incidents', lang)}>{c.s3.all}<Arrow /></a></p>
   </RailSection>
 
-  <RailSection num="04" label={c.s4.label} id="situation">
+  <RailSection num="05" label={c.s4.label} id="situation">
     <h2 id="situation-h">{c.s4.h2}</h2>
     <div class="situation">
       <ReportsChart lang={lang} title={c.s4.chartTitle} sub={c.s4.chartSub} tableLabel={c.s4.table} yearLabel={c.s4.year} valueLabel={c.s4.value} sourceRef="src-1" sourceLabel="1, 4–7" />
@@ -247,7 +322,7 @@ const srcList = [sources.bacs2025, sources.vulncheck2026, sources.bacsDuty, sour
     <Sources lang={lang} items={srcList} />
   </RailSection>
 
-  <RailSection num="05" label={c.s5.label} id="insurers" band>
+  <RailSection num="06" label={c.s5.label} id="insurers" band>
     <h2 id="insurers-h">{c.s5.h2}</h2>
     <p class="lead measure">{c.s5.body}</p>
     <dl class="ledger">
@@ -256,7 +331,7 @@ const srcList = [sources.bacs2025, sources.vulncheck2026, sources.bacsDuty, sour
     <p><a class="link-arrow" href={path('insurers', lang)}>{c.s5.cta}<Arrow /></a></p>
   </RailSection>
 
-  <RailSection num="06" label={c.s6.label} id="trust">
+  <RailSection num="07" label={c.s6.label} id="trust">
     <h2 id="trust-h">{c.s6.h2}</h2>
     <dl class="ledger">
       {c.s6.rows.map((row) => (
@@ -271,7 +346,7 @@ const srcList = [sources.bacs2025, sources.vulncheck2026, sources.bacsDuty, sour
   <section class="cta-band on-petrol" aria-labelledby="contact-h" id="contact">
     <div class="wrap grid">
       <div class="cta-copy">
-        <span class="label">07</span>
+        <span class="label">08</span>
         <h2 id="contact-h">{c.s7.h2}</h2>
         <p>{c.s7.body}</p>
       </div>

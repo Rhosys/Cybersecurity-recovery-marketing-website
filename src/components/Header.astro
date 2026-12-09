@@ -8,9 +8,11 @@ interface Props { lang: Lang; current?: PageKey }
 const { lang, current } = Astro.props;
 const t = ui[lang];
 const items: { key: PageKey; label: string }[] = [
+  { key: 'kit', label: t.nav.kit },
   { key: 'incidents', label: t.nav.incidents },
-  { key: 'insurers', label: t.nav.insurers },
+  { key: 'vulnerabilities', label: t.nav.vulnerabilities },
   { key: 'articles', label: t.nav.articles },
+  { key: 'insurers', label: t.nav.insurers },
 ];
 const sub = lang === 'de' ? ['Incident', 'Recovery'] : ['Incident', 'Recovery'];
 ---

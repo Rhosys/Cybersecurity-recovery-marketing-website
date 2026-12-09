@@ -10,7 +10,9 @@ export const pages = {
   emergency: { de: '/de/notfall/', en: '/en/emergency/' },
   insurers: { de: '/de/versicherer/', en: '/en/insurers/' },
   incidents: { de: '/de/vorfaelle/', en: '/en/incidents/' },
-  articles: { de: '/de/artikel/', en: '/en/articles/' },
+  kit: { de: '/de/notfallkoffer/', en: '/en/emergency-kit/' },
+  vulnerabilities: { de: '/de/schwachstellen/', en: '/en/vulnerabilities/' },
+  articles: { de: '/de/blog/', en: '/en/blog/' },
   imprint: { de: '/de/impressum/', en: '/en/imprint/' },
   privacy: { de: '/de/datenschutz/', en: '/en/privacy/' },
 } as const satisfies Record<string, Record<Lang, string>>;
@@ -22,6 +24,8 @@ export const path = (key: PageKey, lang: Lang): string => pages[key][lang];
 export const incidentPath = (slug: string, lang: Lang): string => `${pages.incidents[lang]}${slug}/`;
 
 export const articlePath = (slug: string, lang: Lang): string => `${pages.articles[lang]}${slug}/`;
+
+export const advisoryPath = (slug: string, lang: Lang): string => `${pages.vulnerabilities[lang]}${slug}/`;
 
 export type Alternates = Partial<Record<Lang, string>>;
 

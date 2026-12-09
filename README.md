@@ -37,6 +37,8 @@ or breaks an hreflang pair.
 | Statistics, each with its source | `src/data/stats.ts` |
 | Incident types, timetable, first-hour checklist | `src/data/` |
 | Articles | `src/content/articles/{de,en}/*.md` (pair translations with the same `key`) |
+| Vulnerability advisories (list sorts by criticality/date, filters by sector) | `src/content/advisories/{de,en}/*.md` |
+| Emergency kit: tools and per-incident checks | `src/data/kit.ts` |
 | SEO: sitemap, robots, llms.txt, llms-full.txt, RSS, security.txt | `src/pages/*.ts` |
 | Incident form logic (tested) | `src/scripts/report.ts`, `src/scripts/intake.ts` |
 

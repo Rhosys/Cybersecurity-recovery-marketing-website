@@ -42,7 +42,7 @@ Assume the attackers read your email and chats. In many attacks they have had ac
 
 **Log.** Who noticed what, and when? What has been done already? Photograph the ransom note with a phone. Insurer, authorities and forensics all need this timeline.
 
-**Authorities.** A criminal complaint with the cantonal police is advisable and often expected. Operators of critical infrastructure must report to the BACS within 24 hours. Other deadlines are in our article on [reporting obligations](/en/articles/swiss-cyber-incident-reporting-obligations/).
+**Authorities.** A criminal complaint with the cantonal police is advisable and often expected. Operators of critical infrastructure must report to the BACS within 24 hours. Other deadlines are in our article on [reporting obligations](/en/blog/swiss-cyber-incident-reporting-obligations/).
 
 ## What not to do
 
