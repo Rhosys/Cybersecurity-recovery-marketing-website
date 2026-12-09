@@ -11,5 +11,6 @@
       if (l === 'de' || l === 'en') { pick = l; break; }
     }
   }
-  location.replace('/' + (pick || 'en') + '/' + location.search + location.hash);
+  var base = location.pathname.replace(/\/(index\.html)?$/, '');
+  location.replace(base + '/' + (pick || 'en') + '/' + location.search + location.hash);
 })();

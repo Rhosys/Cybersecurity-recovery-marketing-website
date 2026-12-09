@@ -18,7 +18,7 @@ const walk = (dir: string): string[] =>
 
 const files = walk(DIST);
 const html = files.filter((f) => f.endsWith('.html'));
-const site = (readFileSync(join(DIST, 'robots.txt'), 'utf8').match(/Sitemap: (https:\/\/[^/]+)/) ?? [])[1];
+const site = (readFileSync(join(DIST, 'robots.txt'), 'utf8').match(/Sitemap: (https:\/\/\S+)\/sitemap\.xml/) ?? [])[1];
 if (!site) fail('robots.txt', 'no Sitemap line');
 
 /** Does a site path exist in dist? */

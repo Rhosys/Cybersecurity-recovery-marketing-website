@@ -21,7 +21,7 @@ export const GET: APIRoute = async ({ params }) => {
       title: a.data.title,
       description: a.data.description,
       pubDate: a.data.published,
-      link: articlePath(a.data.slug, lang),
+      link: `${site.url}${articlePath(a.data.slug, lang)}`,
     })),
   });
 };
