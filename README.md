@@ -59,9 +59,9 @@ Everything runs in the visitor's browser:
 3. Honeypot and timing check; if Discord fails, the visitor gets the desk's
    email address. Without JavaScript the form opens a pre-filled email.
 
-The webhook URL is in the page source by design. Anyone can post to that
-channel with it; if it is abused, create a new webhook in Discord and replace
-it in `src/config/site.ts`.
+Prototype only: Discord is a stand-in until the Swiss alerting destination
+exists. The webhook URL is in the page source, so anyone can post to that
+channel; if it is abused, create a new webhook and replace it.
 
 ## Publish
 
@@ -78,9 +78,10 @@ HTML and feeds get a short cache with stale-while-revalidate. Pages live at
 
 - Confirm every value in `src/config/site.ts` (30-minute call-back, 24/7, no
   retainer, fixed rates, mailboxes, phone number if one should be shown).
-- Host the bucket in Zurich (`eu-central-2`): the privacy page says the site is
-  hosted in Switzerland. It names no vendors; it discloses that form reports go
-  to the alerting provider in the USA (Discord), as Art. 19 nDSG requires.
+- **Replace the Discord webhook** (`src/config/site.ts`) with the Swiss alerting
+  destination. The privacy page already describes the release: all data stays
+  in Switzerland, no transfers abroad. `npm run build` warns until then.
+- Host the bucket in Zurich (`eu-central-2`).
 - Have counsel review `/de/datenschutz/` and the reporting-duty article.
 - If CloudFront adds its own Content-Security-Policy header, it must allow
   `connect-src https://discord.com https://dns.quad9.net`, or the form stops working.

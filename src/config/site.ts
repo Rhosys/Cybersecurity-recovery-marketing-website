@@ -43,9 +43,10 @@ export const site = {
   },
 
   /**
-   * The incident form posts from the browser straight to this Discord
-   * webhook. It is public by design (anyone reading the page source can post
-   * to the channel): if it is abused, create a new webhook and replace it here.
+   * PROTOTYPE: the incident form posts from the browser straight to this
+   * Discord webhook. The release keeps all data in Switzerland and the privacy
+   * page already says so: replace this with the Swiss alerting destination
+   * before launch (scripts/verify-dist.ts warns until then).
    */
   intake: {
     discordWebhook:
