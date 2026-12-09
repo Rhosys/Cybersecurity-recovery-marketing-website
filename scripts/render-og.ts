@@ -41,8 +41,8 @@ const iconSvg = (size: number, radius: number) => {
 
 /** Keep in step with the H1 in src/views/HomeView.astro. */
 const headline: Record<Lang, string> = {
-  de: 'Wenn alles stillsteht, zählt, wer antwortet.',
-  en: 'When everything stops, what matters is who answers.',
+  de: 'Angegriffen? Wir stoppen den Angriff und bringen Sie zurück in den Betrieb.',
+  en: 'Under attack? We stop it and get you running again.',
 };
 const foot: Record<Lang, string> = {
   de: 'Incident Response &amp; Wiederherstellung · 24/7 · ohne Retainer',
