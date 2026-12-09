@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     env:
-      SITE_URL: https://recovery.rhosys.ch
+      SITE_URL: https://security.rhosys.ch
       AWS_REGION: eu-central-2
     steps:
       - uses: actions/checkout@v4

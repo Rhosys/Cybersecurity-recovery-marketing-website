@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createHandler, type Deps, type UrlEvent } from '../src/handler';
 import type { Mail } from '../src/mail';
 
-const SITE = 'https://recovery.rhosys.ch';
+const SITE = 'https://security.rhosys.ch';
 
 function setup(over: Partial<Deps> = {}) {
   const mails: Mail[] = [];

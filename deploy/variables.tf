@@ -7,7 +7,7 @@ variable "region" {
 variable "domain_name" {
   description = "Public hostname of the site. Must match SITE_URL used at build time."
   type        = string
-  default     = "recovery.rhosys.ch"
+  default     = "security.rhosys.ch"
 }
 
 variable "hosted_zone_name" {

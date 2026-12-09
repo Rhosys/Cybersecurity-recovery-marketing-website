@@ -11,7 +11,7 @@ export const site = {
   url: (
     import.meta.env?.SITE ??
     (typeof process !== 'undefined' ? process.env.SITE_URL : undefined) ??
-    'https://recovery.rhosys.ch'
+    'https://security.rhosys.ch'
   ).replace(/\/$/, ''),
   brand: 'Rhosys',
 

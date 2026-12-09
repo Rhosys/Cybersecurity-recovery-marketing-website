@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 // Fully static output, published to S3 behind CloudFront.
 // Every page is a directory with index.html so URLs end in "/".
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://recovery.rhosys.ch',
+  site: process.env.SITE_URL ?? 'https://security.rhosys.ch',
   trailingSlash: 'always',
   output: 'static',
   compressHTML: true,
