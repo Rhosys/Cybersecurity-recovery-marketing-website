@@ -23,7 +23,7 @@ export const facts = [
   `Call-back by a responder (not a call centre): within ${rm} minutes, 24/7.`,
   `No retainer needed. Rates are agreed in writing before work starts.`,
   `Languages: German and English. Area: Switzerland, Liechtenstein, Germany, Austria; remote first, on site by arrangement.`,
-  `Insurers, brokers and partners: ${site.contact.partners}. First report within 24 hours, daily status reports, claims-grade documentation, final report with root cause.`,
+  `Insurers, brokers and partners: ${site.contact.desk}. First report within 24 hours, daily status reports, claims-grade documentation, final report with root cause.`,
   `Incident types handled: business email compromise, ransomware, supply-chain attacks, insider threats, compromise without a clear objective.`,
   `Focus: recovery first (identity rebuild, clean restore), AI-driven attacks (deepfake fraud, AI phishing, prompt injection, over-privileged AI agents) and the move to post-quantum cryptography (ML-KEM for TLS/VPN/SSH, ML-DSA for signatures, access keys and JWTs; NIST FIPS 203/204).`,
 ];

@@ -40,9 +40,6 @@ const zefix = `https://www.zefix.ch/${de ? 'de' : 'en'}/search/entity/list?name=
             <tr><th scope="row">UID</th><td><a href={zefix} rel="noopener">{c.uid}</a></td></tr>
             <tr><th scope="row">{de ? 'Handelsregister' : 'Commercial register'}</th><td>{de ? 'Kanton Zürich' : 'Canton of Zurich'}</td></tr>
             <tr><th scope="row">{de ? 'Notfall-Desk' : 'Incident desk'}</th><td><a href={`mailto:${site.contact.desk}`}>{site.contact.desk}</a></td></tr>
-            <tr><th scope="row">{de ? 'Versicherer & Partner' : 'Insurers & partners'}</th><td><a href={`mailto:${site.contact.partners}`}>{site.contact.partners}</a></td></tr>
-            <tr><th scope="row">{de ? 'Datenschutz' : 'Privacy'}</th><td><a href={`mailto:${site.contact.privacy}`}>{site.contact.privacy}</a></td></tr>
-            <tr><th scope="row">{de ? 'Sicherheitslücken' : 'Vulnerabilities'}</th><td><a href={`mailto:${site.contact.security}`}>{site.contact.security}</a> · <a href="/.well-known/security.txt">security.txt</a></td></tr>
             <tr><th scope="row">{de ? 'Unternehmen' : 'Company'}</th><td><a href={c.website}>{c.website.replace('https://', '')}</a></td></tr>
           </tbody>
         </table>

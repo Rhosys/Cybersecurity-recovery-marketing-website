@@ -58,4 +58,4 @@ Das ist, was wir liefern. Details auf unserer [Seite für Versicherer](/de/versi
 
 ## Zusammenarbeit
 
-Ihre Schadenhotline kann Cyberfälle direkt an unseren Desk weiterleiten. Mit einer Panel-Vereinbarung reservieren wir Kapazität für Ihre Versicherten und berichten in Ihrem Format. Für ein erstes Gespräch genügt eine E-Mail an [partners@rhosys.ch](mailto:partners@rhosys.ch).
+Ihre Schadenhotline kann Cyberfälle direkt an unseren Desk weiterleiten. Mit einer Panel-Vereinbarung reservieren wir Kapazität für Ihre Versicherten und berichten in Ihrem Format. Für ein erstes Gespräch genügt eine E-Mail an [incident@rhosys.ch](mailto:incident@rhosys.ch).

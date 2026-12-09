@@ -29,12 +29,6 @@ export const site = {
   contact: {
     /** Incident desk. Receives the internal copy of every report. */
     desk: 'incident@rhosys.ch',
-    /** Insurer, broker and partner enquiries. */
-    partners: 'partners@rhosys.ch',
-    /** Privacy enquiries (nDSG/GDPR). */
-    privacy: 'privacy@rhosys.ch',
-    /** security.txt contact. */
-    security: 'security@rhosys.ch',
     /**
      * Hotline. Leave null to hide every phone reference; the site is
      * email-first by design. Set { display: '+41 52 …', e164: '+4152…' }.

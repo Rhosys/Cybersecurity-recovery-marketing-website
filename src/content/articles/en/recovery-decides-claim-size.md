@@ -58,4 +58,4 @@ That is what we deliver. Details on our [page for insurers](/en/insurers/).
 
 ## Working together
 
-Your claims hotline can route cyber cases directly to our desk. With a panel agreement we reserve capacity for your insureds and report in your format. For a first conversation, an email to [partners@rhosys.ch](mailto:partners@rhosys.ch) is enough.
+Your claims hotline can route cyber cases directly to our desk. With a panel agreement we reserve capacity for your insureds and report in your format. For a first conversation, an email to [incident@rhosys.ch](mailto:incident@rhosys.ch) is enough.

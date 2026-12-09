@@ -72,12 +72,6 @@ export const organization = (lang: Lang) => ({
           }
         : {}),
     },
-    {
-      '@type': 'ContactPoint',
-      contactType: lang === 'de' ? 'Versicherer und Partner' : 'insurers and partners',
-      email: site.contact.partners,
-      availableLanguage: ['de', 'en'],
-    },
   ],
 });
 

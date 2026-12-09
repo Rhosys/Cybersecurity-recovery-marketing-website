@@ -22,7 +22,7 @@ const description = de
   : 'No cookies, no tracking. All data stays in Switzerland. What data an incident report involves and how long we keep it. Under the Swiss FADP and the GDPR.';
 const p = path('privacy', lang);
 const crumbs = [{ name: ui[lang].home, path: path('home', lang) }, { name: de ? 'Datenschutz' : 'Privacy', path: p }];
-const mail = site.contact.privacy;
+const mail = site.contact.desk;
 ---
 <Base lang={lang} title={title} description={description} path={p} alternates={pages.privacy} schema={[webPage({ lang, path: p, name: title, description }), breadcrumbs(crumbs)]}>
   <section class="page-hero">

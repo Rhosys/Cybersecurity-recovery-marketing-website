@@ -6,7 +6,7 @@ import { path } from '../../i18n/routes';
 export const GET: APIRoute = () => {
   const expires = new Date(Date.now() + 365 * 24 * 3600 * 1000);
   expires.setUTCHours(0, 0, 0, 0);
-  const body = `Contact: mailto:${site.contact.security}
+  const body = `Contact: mailto:${site.contact.desk}
 Expires: ${expires.toISOString()}
 Preferred-Languages: de, en
 Canonical: ${site.url}/.well-known/security.txt
