@@ -21,10 +21,10 @@ export const timeline: Record<Lang, Stop[]> = {
   de: [
     {
       time: 'T+00:00',
-      board: 'Bestätigung mit Fallnummer in Ihrem Posteingang',
-      who: 'automatisch',
+      board: 'Fallnummer sofort, Antwort per E-Mail',
+      who: 'Desk',
       title: 'Meldung',
-      body: 'Sie schreiben uns über das Formular oder per E-Mail. Wir prüfen Ihre Adresse, alarmieren das Team und schicken Ihnen sofort eine Bestätigung mit Fallnummer und den Verhaltensregeln für die erste Stunde.',
+      body: 'Sie schreiben uns über das Formular oder per E-Mail. Sie erhalten sofort eine Fallnummer, das Team ist im selben Moment alarmiert und antwortet Ihnen sofort per E-Mail, mit den Verhaltensregeln für die erste Stunde.',
       out: 'Fallnummer, Checkliste für die erste Stunde',
     },
     {
@@ -69,10 +69,10 @@ export const timeline: Record<Lang, Stop[]> = {
   en: [
     {
       time: 'T+00:00',
-      board: 'Acknowledgement with case number in your inbox',
-      who: 'automatic',
+      board: 'Case number at once, reply by email',
+      who: 'Desk',
       title: 'Report',
-      body: 'You write to us through the form or by email. We check your address, alert the team and immediately send you an acknowledgement with a case number and the rules for the first hour.',
+      body: 'You write to us through the form or by email. You get a case number at once, the team is alerted at the same moment and replies to you by email immediately, with the rules for the first hour.',
       out: 'Case number, first-hour checklist',
     },
     {

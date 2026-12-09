@@ -25,11 +25,11 @@ const p = site.promises;
 
 const de = {
   title: 'Cyberangriff? Sofort Hilfe und Wiederherstellung',
-  description: `Angegriffen? Schreiben Sie uns. Bestätigung sofort, Rückruf innert ${rm}, rund um die Uhr. Wir bringen Ihren Betrieb nach Ransomware, BEC und Co. zurück – ohne Retainer.`,
+  description: `Angegriffen? Schreiben Sie uns. Antwort per E-Mail sofort, Rückruf innert ${rm}, rund um die Uhr. Wir bringen Ihren Betrieb nach Ransomware, BEC und Co. zurück – ohne Retainer.`,
   h1: 'Wenn alles stillsteht, zählt, wer antwortet.',
   lead: `Die Meldungen von Cybervorfällen an den Bund haben sich seit ${first.year} versechsfacht. Die Zahl der Teams, die nachts um zwei einen Ransomware-Fall übernehmen, nicht. Wir übernehmen ihn – und bringen Ihren Betrieb zurück.`,
   assure: [
-    { k: 'Bestätigung', v: 'sofort, per E-Mail' },
+    { k: 'Antwort', v: 'sofort, per E-Mail' },
     { k: 'Rückruf', v: `innert ${rm}${p.always ? ', 24/7' : ''}` },
     ...(p.noRetainer ? [{ k: 'Retainer', v: 'nicht nötig' }] : []),
   ],
@@ -89,18 +89,18 @@ const de = {
   },
   s7: {
     h2: 'Schreiben Sie uns jetzt. Die Antwort kommt sofort.',
-    body: `Eine E-Mail-Adresse genügt. Sie erhalten sofort eine Bestätigung mit Fallnummer, ein Responder meldet sich innert ${rm}.`,
+    body: `Eine E-Mail-Adresse genügt. Sie erhalten sofort eine Fallnummer und unsere Antwort per E-Mail, ein Responder meldet sich innert ${rm}.`,
     partners: 'Versicherer, Broker, Partner:',
   },
 };
 
 const en: typeof de = {
   title: 'Cyberattack? Immediate response and recovery',
-  description: `Under attack? Write to us. Acknowledged immediately, call-back within ${rm}, around the clock. We bring your business back after ransomware, BEC and more – no retainer needed.`,
+  description: `Under attack? Write to us. Reply by email immediately, call-back within ${rm}, around the clock. We bring your business back after ransomware, BEC and more – no retainer needed.`,
   h1: 'When everything stops, what matters is who answers.',
   lead: `Reports of cyber incidents to the Swiss federal government have grown six-fold since ${first.year}. The number of teams who take a ransomware case at two in the morning has not. We take it – and bring your business back.`,
   assure: [
-    { k: 'Acknowledgement', v: 'immediate, by email' },
+    { k: 'Reply', v: 'immediate, by email' },
     { k: 'Call-back', v: `within ${rm}${p.always ? ', 24/7' : ''}` },
     ...(p.noRetainer ? [{ k: 'Retainer', v: 'not required' }] : []),
   ],
@@ -160,7 +160,7 @@ const en: typeof de = {
   },
   s7: {
     h2: 'Write to us now. The answer comes immediately.',
-    body: `An email address is enough. You get an acknowledgement with a case number immediately; a responder contacts you within ${rm}.`,
+    body: `An email address is enough. You get a case number at once and our reply by email immediately; a responder contacts you within ${rm}.`,
     partners: 'Insurers, brokers, partners:',
   },
 };

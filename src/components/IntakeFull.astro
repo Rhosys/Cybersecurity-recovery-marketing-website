@@ -1,7 +1,7 @@
 ---
 /** The full report. Only the email is required; everything else speeds up triage. */
 import Arrow from './Arrow.astro';
-import type { Lang } from '../config/site';
+import { site, type Lang } from '../config/site';
 import { path } from '../i18n/routes';
 import { ui } from '../i18n/ui';
 import { incidents } from '../data/incidents';
@@ -9,7 +9,7 @@ interface Props { lang: Lang; id?: string }
 const { lang, id = 'report' } = Astro.props;
 const t = ui[lang].intake;
 ---
-<form class="stack" action="/api/incident" method="post" data-intake data-full data-lang={lang} aria-describedby={`${id}-promise`}>
+<form class="stack" action={`mailto:${site.contact.desk}?subject=Incident`} method="post" enctype="text/plain" data-intake data-full data-lang={lang} aria-describedby={`${id}-promise`}>
   <p class="field-hint" data-case-note hidden></p>
   <div class="form-grid">
     <div class="field span-2">

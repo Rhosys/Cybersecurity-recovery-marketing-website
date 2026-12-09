@@ -1,7 +1,7 @@
 /**
  * Publishes dist/ to S3 the same way as the Gitzi sites (aws-architect).
  *   SITE_BUCKET_NAME=… npx tsx scripts/deploy-website.ts publish [prefix]
- * The prefix must match the CloudFront origin path (tofu output site_prefix).
+ * The prefix must match the CloudFront origin path of the bucket.
  */
 import awsArchitectModule from 'aws-architect';
 import type { AwsArchitect as AwsArchitectClass, WebsiteDeploymentOptions } from 'aws-architect';

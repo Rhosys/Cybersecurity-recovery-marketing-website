@@ -42,6 +42,18 @@ export const site = {
     phone: null as null | { display: string; e164: string },
   },
 
+  /**
+   * The incident form posts from the browser straight to this Discord
+   * webhook. It is public by design (anyone reading the page source can post
+   * to the channel): if it is abused, create a new webhook and replace it here.
+   */
+  intake: {
+    discordWebhook:
+      'https://discord.com/api/webhooks/1580253437831028806/3XVYcdo6HMun22OAmum1GuSxVdeCZIeKWkIee-DNgMsdeDeRNTSbMv_pNCaLh1XeaPFi',
+    /** DNS-over-HTTPS resolver for the live mail-domain (MX) check. Receives only the domain. */
+    dnsResolver: 'https://dns.google/resolve',
+  },
+
   promises: {
     /** Call-back target after a report, in minutes. */
     responseMinutes: 30,

@@ -3,11 +3,13 @@
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { site } from '../config/site';
+import { csp } from '../config/csp';
 ---
 <!doctype html>
 <html lang="de-CH" dir="ltr">
   <head>
     <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>404 | {site.brand}</title>
     <meta name="robots" content="noindex" />

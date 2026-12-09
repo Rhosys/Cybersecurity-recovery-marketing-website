@@ -8,7 +8,6 @@ import type { Lang } from '../config/site';
 export const pages = {
   home: { de: '/de/', en: '/en/' },
   emergency: { de: '/de/notfall/', en: '/en/emergency/' },
-  emergencySent: { de: '/de/notfall/gesendet/', en: '/en/emergency/sent/' },
   insurers: { de: '/de/versicherer/', en: '/en/insurers/' },
   incidents: { de: '/de/vorfaelle/', en: '/en/incidents/' },
   articles: { de: '/de/artikel/', en: '/en/articles/' },

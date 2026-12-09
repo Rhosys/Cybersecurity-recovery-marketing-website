@@ -19,16 +19,4 @@ jobs:
       - run: npm run check
       # Builds the site and runs scripts/verify-dist.ts (CSP, links, hreflang).
       - run: npm run build
-      - run: npm run build:api
 
-  infra:
-    name: OpenTofu fmt & validate
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: opentofu/setup-opentofu@v1
-        with:
-          tofu_version: 1.10.7
-      - run: tofu -chdir=deploy fmt -check -recursive
-      - run: tofu -chdir=deploy init -backend=false -input=false
-      - run: tofu -chdir=deploy validate

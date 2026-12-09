@@ -1,10 +1,11 @@
 /**
- * Progressive enhancement for every form[data-intake].
- * Without JavaScript the form posts to /api/incident and the API redirects to
- * the "sent" page. With it: inline MX check, typo hints, and an in-place
- * confirmation with the case number. User input is only ever written with
- * textContent.
+ * The incident form, entirely in the browser: syntax check, typo hint, live
+ * MX lookup, then the report goes straight to the desk's Discord channel and
+ * the visitor sees the case number. User input is only ever written to the
+ * page with textContent. Without JavaScript the form falls back to mailto.
  */
+import { site } from '../config/site';
+import { buildAlert, checkMx, isEmail, newRef, REF_PATTERN, suggestDomain, toReport, type MxState } from './report';
 
 interface Messages {
   checking: string;
@@ -22,43 +23,11 @@ interface Messages {
   rateLimited: string;
   desk: string;
   more: string;
-  sent: string;
 }
 
-const EMAIL = /^[^\s@"<>()[\],;:]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
 const CASE_KEY = 'rx-case';
-
-/** Mail domains common in Switzerland and Germany, for "did you mean". */
-const COMMON = [
-  'gmail.com', 'outlook.com', 'hotmail.com', 'icloud.com', 'yahoo.com', 'protonmail.com', 'proton.me',
-  'bluewin.ch', 'gmx.ch', 'gmx.net', 'gmx.de', 'hispeed.ch', 'sunrise.ch', 'swissonline.ch',
-  'web.de', 't-online.de',
-];
-
-export const isEmail = (v: string): boolean => v.length <= 254 && EMAIL.test(v);
-
-const distance = (a: string, b: string): number => {
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
-  for (let j = 1; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++)
-    for (let j = 1; j <= b.length; j++)
-      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-  return d[a.length][b.length];
-};
-
-export const suggestDomain = (domain: string): string | null => {
-  if (COMMON.includes(domain)) return null;
-  let best: string | null = null;
-  let bestD = 3;
-  for (const c of COMMON) {
-    const dd = distance(domain, c);
-    if (dd > 0 && dd < bestD) {
-      best = c;
-      bestD = dd;
-    }
-  }
-  return best;
-};
+/** A person needs longer than this to type an address and press the button. */
+const MIN_ELAPSED_MS = 1500;
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
   const node = document.createElement(tag);
@@ -87,8 +56,7 @@ function setup(form: HTMLFormElement, msg: Messages, loadedAt: number) {
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const ok = form.querySelector<HTMLElement>('[data-result="ok"]');
   const fail = form.querySelector<HTMLElement>('[data-result="fail"]');
-  let checkedDomain = '';
-  let checkedState: 'ok' | 'none' | 'unknown' | '' = '';
+  const mxCache = new Map<string, MxState>();
 
   const setStatus = (state: '' | 'ok' | 'bad', text: string, fix?: string) => {
     if (!status) return;
@@ -108,45 +76,25 @@ function setup(form: HTMLFormElement, msg: Messages, loadedAt: number) {
     email.setAttribute('aria-invalid', state === 'bad' ? 'true' : 'false');
   };
 
-  const check = async (): Promise<'ok' | 'bad' | 'unknown'> => {
+  /** Returns the MX state, or 'invalid' for a malformed address. */
+  const check = async (): Promise<MxState | 'invalid'> => {
     const value = email.value.trim();
-    if (!value) {
-      setStatus('', '');
-      return 'bad';
-    }
-    if (!isEmail(value)) {
-      setStatus('bad', msg.invalid);
-      return 'bad';
+    if (!value || !isEmail(value)) {
+      setStatus(value ? 'bad' : '', value ? msg.invalid : '');
+      return 'invalid';
     }
     const domain = value.split('@')[1].toLowerCase();
     const fix = suggestDomain(domain) ?? undefined;
-    if (domain === checkedDomain && checkedState) {
-      return checkedState === 'none' ? 'bad' : checkedState === 'ok' ? 'ok' : 'unknown';
+    let state = mxCache.get(domain);
+    if (!state) {
+      setStatus('', msg.checking);
+      state = await checkMx(domain, site.intake.dnsResolver);
+      mxCache.set(domain, state);
     }
-    setStatus('', msg.checking);
-    try {
-      const res = await fetch(`/api/email-check?domain=${encodeURIComponent(domain)}`, {
-        headers: { accept: 'application/json' },
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      const body = (await res.json()) as { mx: 'ok' | 'none' | 'unknown' };
-      checkedDomain = domain;
-      checkedState = body.mx;
-      if (body.mx === 'ok') {
-        setStatus('ok', msg.mxOk, fix);
-        return 'ok';
-      }
-      if (body.mx === 'none') {
-        setStatus('bad', msg.mxNone, fix);
-        return 'bad';
-      }
-      setStatus('', msg.mxUnknown, fix);
-      return 'unknown';
-    } catch {
-      // API not reachable (e.g. local preview): never block a report on it.
-      setStatus('', '', fix);
-      return 'unknown';
-    }
+    if (state === 'ok') setStatus('ok', msg.mxOk, fix);
+    else if (state === 'none') setStatus('bad', msg.mxNone, fix);
+    else setStatus('', msg.mxUnknown, fix);
+    return state;
   };
 
   email.addEventListener('change', () => void check());
@@ -194,40 +142,43 @@ function setup(form: HTMLFormElement, msg: Messages, loadedAt: number) {
     try {
       sessionStorage.setItem(CASE_KEY, JSON.stringify({ ref, email: address }));
     } catch {
-      /* ignore */
+      /* storage disabled: nothing to resume */
     }
   };
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (fail) fail.hidden = true;
-    if (form.querySelector<HTMLInputElement>('input[name="website"]')?.value) return;
-    const verdict = await check();
-    if (verdict === 'bad') {
-      if (!email.value.trim()) setStatus('bad', msg.invalid);
+    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    const address = email.value.trim().toLowerCase();
+
+    // Bots fill the hidden field or submit instantly: pretend success, send nothing.
+    if (data.website || performance.now() - loadedAt < MIN_ELAPSED_MS) {
+      if (isEmail(address)) showOk(newRef(), address);
+      return;
+    }
+
+    const mx = await check();
+    if (mx === 'invalid' || mx === 'none') {
+      if (!address) setStatus('bad', msg.invalid);
       email.focus();
       return;
     }
-    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
-    data.email = email.value.trim();
-    data.t = String(Math.round(performance.now() - loadedAt));
+    const report = toReport({ ...data, email: address });
+    if (!report) return;
+    const supplement = REF_PATTERN.test(data.ref ?? '');
+    const ref = supplement ? data.ref : newRef();
+
     busy(true);
     try {
-      const res = await fetch(form.action, {
+      const res = await fetch(site.intake.discordWebhook, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify(data),
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(buildAlert(report, { ref, mx, supplement, at: new Date() })),
       });
-      if (res.status === 422) {
-        const body = (await res.json().catch(() => ({}))) as { error?: string };
-        setStatus('bad', body.error === 'mx' ? msg.mxNone : msg.invalid);
-        email.focus();
-        return;
-      }
       if (res.status === 429) return showFail(msg.rateLimited);
       if (!res.ok) throw new Error(String(res.status));
-      const body = (await res.json()) as { ref: string };
-      showOk(body.ref, data.email);
+      showOk(ref, report.email);
     } catch {
       showFail(msg.failBody);
     } finally {
@@ -244,7 +195,7 @@ function resumeCase(form: HTMLFormElement, lang: string) {
   } catch {
     saved = null;
   }
-  if (!saved?.ref) return;
+  if (!saved?.ref || !REF_PATTERN.test(saved.ref)) return;
   const ref = form.querySelector<HTMLInputElement>('input[name="ref"]');
   const email = form.querySelector<HTMLInputElement>('input[name="email"]');
   const note = form.querySelector<HTMLElement>('[data-case-note]');

@@ -1,14 +1,14 @@
 ---
 /** One field. In an emergency the only thing we need is where to answer. */
 import Arrow from './Arrow.astro';
-import type { Lang } from '../config/site';
+import { site, type Lang } from '../config/site';
 import { path } from '../i18n/routes';
 import { ui } from '../i18n/ui';
 interface Props { lang: Lang; id: string; source: string }
 const { lang, id, source } = Astro.props;
 const t = ui[lang].intake;
 ---
-<form class="intake-short" action="/api/incident" method="post" data-intake data-lang={lang} data-more={path('emergency', lang)}>
+<form class="intake-short" action={`mailto:${site.contact.desk}?subject=Incident`} method="post" enctype="text/plain" data-intake data-lang={lang} data-more={path('emergency', lang)}>
   <label class="field-label" for={`${id}-email`}>{t.emailLabel}</label>
   <div class="bar">
     <input class="input" id={`${id}-email`} name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" placeholder={t.emailPlaceholder} aria-describedby={`${id}-status ${id}-promise`} />

@@ -32,7 +32,7 @@ phones around while the encryption runs. That gap is the product.
 All of these are configured in one place, `src/config/site.ts`, and must be
 confirmed by the business before launch:
 
-- Email acknowledgement with a case number: immediate (automated).
+- Case number on screen immediately; reply by email from the desk immediately.
 - Responder call-back target: `responseMinutes` (default 30), 24/7.
 - No retainer or contract needed to get help.
 - Fixed, written rates before work starts.

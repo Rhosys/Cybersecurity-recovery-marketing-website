@@ -10,7 +10,6 @@ import { pages, incidentPath, articlePath, type PageKey } from '../i18n/routes';
 import { incidents } from '../data/incidents';
 import HomeView from '../views/HomeView.astro';
 import EmergencyView from '../views/EmergencyView.astro';
-import SentView from '../views/SentView.astro';
 import InsurersView from '../views/InsurersView.astro';
 import IncidentsIndexView from '../views/IncidentsIndexView.astro';
 import IncidentView from '../views/IncidentView.astro';
@@ -46,7 +45,6 @@ const { view, lang, id, entryId } = Astro.props as { view: string; lang: Lang; i
 ---
 {view === 'home' && <HomeView lang={lang} />}
 {view === 'emergency' && <EmergencyView lang={lang} />}
-{view === 'emergencySent' && <SentView lang={lang} />}
 {view === 'insurers' && <InsurersView lang={lang} />}
 {view === 'incidents' && <IncidentsIndexView lang={lang} />}
 {view === 'incident' && <IncidentView lang={lang} id={id as never} />}

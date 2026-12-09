@@ -1,7 +1,7 @@
 # Rhosys Recovery: website
 
 Bilingual (DE/EN) marketing site for Rhosys incident response and recovery.
-Static Astro build on S3 + CloudFront, one Lambda for the incident form.
+A fully static Astro build: plain files in an S3 bucket. No server, no API.
 
 - **Product and copy rules:** [PRODUCT.md](PRODUCT.md)
 - **Design system ("Fahrplan"):** [DESIGN.md](DESIGN.md), [DIRECTION.md](DIRECTION.md)
@@ -18,28 +18,27 @@ docs; Vue/Vite would ship a SPA runtime this site does not need.
 ```sh
 npm ci
 npm run dev        # http://localhost:8080
-npm run check      # astro check + vitest (API, CloudFront function)
+npm run check      # astro check + vitest
 npm run build      # dist/ + scripts/verify-dist.ts
-npm run build:api  # api/dist/index.mjs
 npm run og         # re-render public/og/*.png and icons (needs Playwright locally)
 ```
 
-`npm run build` fails if any page has an inline script or style (the CSP is
-`script-src 'self'; style-src 'self'`), loads anything from a third party,
-links to a missing page, or breaks an hreflang pair.
+`npm run build` fails if any page lacks the CSP meta tag, has an inline
+script or style, loads anything from a third party, links to a missing page,
+or breaks an hreflang pair.
 
 ## Where things live
 
 | What | Where |
 | --- | --- |
-| Business facts (address, UID, emails, 30-minute promise) | `src/config/site.ts` |
+| Business facts (address, UID, emails, 30-minute promise), Discord webhook | `src/config/site.ts` |
+| Content Security Policy (meta tag) | `src/config/csp.ts` |
 | URLs in both languages | `src/i18n/routes.ts` |
 | Statistics, each with its source | `src/data/stats.ts` |
 | Incident types, timetable, first-hour checklist | `src/data/` |
 | Articles | `src/content/articles/{de,en}/*.md` (pair translations with the same `key`) |
 | SEO: sitemap, robots, llms.txt, llms-full.txt, RSS, security.txt | `src/pages/*.ts` |
-| Incident API | `api/src/` (tests in `api/test/`) |
-| Infrastructure | `deploy/*.tf` (OpenTofu) |
+| Incident form logic (tested) | `src/scripts/report.ts`, `src/scripts/intake.ts` |
 
 ## Language
 
@@ -49,37 +48,37 @@ Every page links its translation with `hreflang`; crawlers are never redirected.
 
 ## Incident form
 
-1. Browser: one required field (email), syntax check, typo hint (`gmial.com`),
-   live MX lookup via `GET /api/email-check`.
-2. `POST /api/incident` (works without JavaScript, too):
-   - domain without MX → rejected; DNS trouble → accepted and flagged;
-   - alert to Discord (webhook URL in SSM, never in the browser or repo);
-   - copy to the incident mailbox and acknowledgement with case number
-     `RX-YYMMDD-XXXX` and the first-hour checklist (Amazon SES);
-   - honeypot and timing check, per-IP limit, reserved concurrency 10.
-3. If Discord and the mail copy both fail, the visitor is told to email the
-   desk directly. Nothing is stored; logs carry no personal data.
+Everything runs in the visitor's browser:
 
-## Deploy
+1. One required field (email): syntax check, typo hint (`gmial.com`), live MX
+   lookup over DNS-over-HTTPS (`dns.google`, only the domain is sent). A domain
+   without mail is rejected; resolver trouble never blocks a report.
+2. On submit the browser posts the report straight to the Discord webhook in
+   `src/config/site.ts` and shows a case number `RX-YYMMDD-XXXX`. The desk
+   replies by email.
+3. Honeypot and timing check; if Discord fails, the visitor gets the desk's
+   email address. Without JavaScript the form opens a pre-filled email.
 
-Push to `main` runs `.github/workflows/deploy.yml`: check, build, `tofu apply`,
-publish with aws-architect (prefix `v1`, as for the Gitzi sites), invalidate.
+The webhook URL is in the page source by design. Anyone can post to that
+channel with it; if it is abused, create a new webhook in Discord and replace
+it in `src/config/site.ts`.
 
-One-time setup:
+## Publish
 
-1. **AWS role for GitHub OIDC** with rights for the resources in `deploy/` and
-   the state bucket; set its ARN as the repository variable `AWS_ROLE_ARN`.
-2. **SES:** `rhosys.ch` verified as an identity in `eu-central-1`, out of the
-   sandbox (otherwise acknowledgements only reach verified addresses).
-3. **Discord webhook:** set in `deploy/variables.tf` (`discord_webhook_url`).
-   The repository is public, so anyone can post to that channel; if it is
-   abused, create a new webhook in Discord and replace the value.
-   Optional: `discord_role_id` to ping a role.
-4. Route 53 zone `rhosys.ch` exists in the account (certificate and DNS are created).
+```sh
+npm run build
+SITE_BUCKET_NAME=… npx tsx scripts/deploy-website.ts publish [prefix]
+```
+
+Same aws-architect publish as the Gitzi sites. `/_astro/` files are immutable;
+HTML and feeds get a short cache with stale-while-revalidate. Pages live at
+`route/index.html`, and aws-architect also writes `route/` and `route` keys.
 
 ## Before launch
 
 - Confirm every value in `src/config/site.ts` (30-minute call-back, 24/7, no
   retainer, fixed rates, mailboxes, phone number if one should be shown).
-- Have counsel review `/de/datenschutz/` (data flow: AWS Zurich, Discord USA,
-  SES Frankfurt) and the reporting-duty article.
+- Have counsel review `/de/datenschutz/` (data flow: AWS hosting, Google
+  Public DNS and Discord, both USA) and the reporting-duty article.
+- If CloudFront adds its own Content-Security-Policy header, it must allow
+  `connect-src https://discord.com https://dns.google`, or the form stops working.

@@ -7,7 +7,7 @@ const de = {
   skip: 'Zum Inhalt springen',
   strip: {
     lead: 'Angegriffen?',
-    text: 'Schreiben Sie uns. Bestätigung sofort, Rückruf innert',
+    text: 'Schreiben Sie uns. Antwort per E-Mail sofort, Rückruf innert',
     link: 'Notfall melden',
   },
   nav: {
@@ -58,7 +58,7 @@ const de = {
     required: 'Pflichtfeld',
     consent: 'Wir verwenden Ihre Angaben ausschliesslich zur Bearbeitung dieses Vorfalls.',
     privacyLink: 'Datenschutz',
-    promise: `Bestätigung per E-Mail sofort. Rückruf innert ${minutes(rm, 'de')}.`,
+    promise: `Fallnummer sofort, Antwort per E-Mail sofort. Rückruf innert ${minutes(rm, 'de')}.`,
     msg: {
       checking: 'Domain wird geprüft …',
       mxOk: 'Domain kann E-Mails empfangen.',
@@ -68,7 +68,7 @@ const de = {
       suggest: 'Meinten Sie',
       successTitle: 'Gemeldet.',
       successRef: 'Ihre Fallnummer',
-      successBody: `Eine Bestätigung ist unterwegs an {email}. Ein Responder ruft Sie innert ${minutes(rm, 'de')} an oder schreibt Ihnen, falls keine Telefonnummer vorliegt. Bitte prüfen Sie auch den Spam-Ordner.`,
+      successBody: `Unser Team ist alarmiert und antwortet Ihnen sofort per E-Mail an {email}. Haben Sie eine Telefonnummer angegeben, ruft Sie ein Responder innert ${minutes(rm, 'de')} an. Bitte prüfen Sie auch den Spam-Ordner.`,
       successMore: 'Details ergänzen',
       failTitle: 'Das Formular ist gerade nicht erreichbar.',
       failBody: 'Bitte schreiben Sie direkt an',
@@ -88,7 +88,7 @@ const en: typeof de = {
   skip: 'Skip to content',
   strip: {
     lead: 'Under attack?',
-    text: 'Write to us. Acknowledged immediately, call-back within',
+    text: 'Write to us. Reply by email immediately, call-back within',
     link: 'Report an incident',
   },
   nav: {
@@ -139,7 +139,7 @@ const en: typeof de = {
     required: 'required',
     consent: 'We use your details solely to handle this incident.',
     privacyLink: 'Privacy',
-    promise: `Email acknowledgement immediately. Call-back within ${minutes(rm, 'en')}.`,
+    promise: `Case number at once, reply by email immediately. Call-back within ${minutes(rm, 'en')}.`,
     msg: {
       checking: 'Checking domain …',
       mxOk: 'Domain can receive email.',
@@ -149,7 +149,7 @@ const en: typeof de = {
       suggest: 'Did you mean',
       successTitle: 'Reported.',
       successRef: 'Your case number',
-      successBody: `An acknowledgement is on its way to {email}. A responder will call you within ${minutes(rm, 'en')}, or write if no phone number was given. Please also check your spam folder.`,
+      successBody: `Our team has been alerted and replies to {email} by email immediately. If you gave a phone number, a responder calls you within ${minutes(rm, 'en')}. Please also check your spam folder.`,
       successMore: 'Add details',
       failTitle: 'The form is unavailable right now.',
       failBody: 'Please write directly to',

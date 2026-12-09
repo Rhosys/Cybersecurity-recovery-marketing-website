@@ -24,7 +24,6 @@ if (!site) fail('robots.txt', 'no Sitemap line');
 /** Does a site path exist in dist? */
 const exists = (p: string): boolean => {
   const clean = decodeURI(p.split(/[?#]/)[0]);
-  if (clean.startsWith('/api/')) return true;
   const target = join(DIST, clean);
   return clean.endsWith('/') ? existsSync(join(target, 'index.html')) : existsSync(target) && statSync(target).isFile();
 };
@@ -50,6 +49,7 @@ for (const file of html) {
     }
   }
   if (/<style\b/i.test(src)) fail(rel, 'inline <style>');
+  if (!/<meta http-equiv="Content-Security-Policy" content="default-src 'none';/.test(src)) fail(rel, 'no CSP meta tag');
   if (/\sstyle="/i.test(src)) fail(rel, 'style attribute');
   if (/\son[a-z]+="/i.test(src)) fail(rel, 'inline event handler');
 

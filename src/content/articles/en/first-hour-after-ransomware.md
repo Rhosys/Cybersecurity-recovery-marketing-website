@@ -55,4 +55,4 @@ Assume the attackers read your email and chats. In many attacks they have had ac
 
 After the first hour the real work starts: containment, evidence preservation, a recovery plan ordered by business value, and the rebuild on a clean base. Identity first, such as Active Directory or Entra ID, then the systems you need to deliver, invoice and run payroll.
 
-If you are affected right now: [report the incident](/en/emergency/). An email address is enough and the acknowledgement arrives immediately.
+If you are affected right now: [report the incident](/en/emergency/). An email address is enough and our reply comes immediately.

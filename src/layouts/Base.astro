@@ -10,6 +10,7 @@ import { site, type Lang } from '../config/site';
 import { htmlLang, hreflang, ogLocale, otherLang, type Alternates, type PageKey } from '../i18n/routes';
 import { ui } from '../i18n/ui';
 import { organization, website } from '../lib/schema';
+import { csp } from '../config/csp';
 
 interface Props {
   lang: Lang;
@@ -36,6 +37,7 @@ const graph = [organization(lang), website(), ...schema];
 <html lang={htmlLang[lang]} dir="ltr">
   <head>
     <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

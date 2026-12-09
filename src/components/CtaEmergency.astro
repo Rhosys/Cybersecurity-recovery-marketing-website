@@ -8,8 +8,8 @@ interface Props { lang: Lang; heading?: string }
 const { lang, heading } = Astro.props;
 const rm = minutes(site.promises.responseMinutes, lang);
 const c = {
-  de: { h2: 'Betroffen? Schreiben Sie uns jetzt.', p: `Eine E-Mail-Adresse genügt. Bestätigung mit Fallnummer sofort, Rückruf innert ${rm}.` },
-  en: { h2: 'Affected? Write to us now.', p: `An email address is enough. Acknowledgement with case number immediately, call-back within ${rm}.` },
+  de: { h2: 'Betroffen? Schreiben Sie uns jetzt.', p: `Eine E-Mail-Adresse genügt. Fallnummer sofort, Antwort per E-Mail sofort, Rückruf innert ${rm}.` },
+  en: { h2: 'Affected? Write to us now.', p: `An email address is enough. Case number at once, reply by email immediately, call-back within ${rm}.` },
 }[lang];
 ---
 <section class="cta-band on-petrol" aria-labelledby="cta-h">

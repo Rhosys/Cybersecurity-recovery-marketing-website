@@ -14,11 +14,11 @@ import { abs } from './urls';
 const rm = site.promises.responseMinutes;
 const c = site.company;
 
-export const summary = `Rhosys Recovery is the incident response and recovery service of ${c.legalName} (${c.city}, Switzerland, UID ${c.uid}). It takes over cyber incidents for companies in Switzerland and the DACH region: acknowledgement with a case number by email immediately, a responder call-back within ${rm} minutes, 24/7, no retainer or prior contract required. Forensics is preserved for insurers and authorities but runs in parallel and never blocks recovery.`;
+export const summary = `Rhosys Recovery is the incident response and recovery service of ${c.legalName} (${c.city}, Switzerland, UID ${c.uid}). It takes over cyber incidents for companies in Switzerland and the DACH region: a case number and a reply by email immediately, a responder call-back within ${rm} minutes, 24/7, no retainer or prior contract required. Forensics is preserved for insurers and authorities but runs in parallel and never blocks recovery.`;
 
 export const facts = [
   `Report an incident: ${abs(path('emergency', 'en'))} (German: ${abs(path('emergency', 'de'))}) or email ${site.contact.desk}. Only an email address is required.`,
-  `Acknowledgement: immediate, automated, with a case number and first-hour instructions.`,
+  `Case number shown immediately on submitting; the team is alerted at the same moment and replies by email immediately, with first-hour instructions.`,
   `Call-back by a responder (not a call centre): within ${rm} minutes, 24/7.`,
   `No retainer needed. Rates are agreed in writing before work starts.`,
   `Languages: German and English. Area: Switzerland, Liechtenstein, Germany, Austria; remote first, on site by arrangement.`,
@@ -40,7 +40,7 @@ export async function llmsTxt(): Promise<string> {
     '',
     '## Report an incident',
     '',
-    `- [Report an incident](${abs(path('emergency', 'en'))}): One required field (email). Acknowledgement with case number immediately.`,
+    `- [Report an incident](${abs(path('emergency', 'en'))}): One required field (email). Case number and reply by email immediately.`,
     `- [Notfall melden](${abs(path('emergency', 'de'))}): Dasselbe auf Deutsch.`,
     '',
     '## Incident types',

@@ -55,4 +55,4 @@ Gehen Sie davon aus, dass die Angreifer Ihre E-Mails und Chats mitlesen. Bei vie
 
 Nach der ersten Stunde beginnt die eigentliche Arbeit: Eindämmung, Beweissicherung, ein Wiederherstellungsplan nach Geschäftswert und der Wiederaufbau auf sauberer Basis. Zuerst die Identitäten wie Active Directory oder Entra ID, dann die Systeme, mit denen Sie liefern, fakturieren und Löhne zahlen.
 
-Wenn Sie gerade betroffen sind: [Melden Sie den Notfall](/de/notfall/). Eine E-Mail-Adresse genügt, die Bestätigung kommt sofort.
+Wenn Sie gerade betroffen sind: [Melden Sie den Notfall](/de/notfall/). Eine E-Mail-Adresse genügt, unsere Antwort kommt sofort.

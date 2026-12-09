@@ -15,15 +15,11 @@ export interface IndexedUrl {
   kind: 'page' | 'incident' | 'article';
 }
 
-/** Pages that exist but are not for search engines. */
-const notIndexed: PageKey[] = ['emergencySent'];
-
 export const abs = (p: string) => `${site.url}${p}`;
 
 export async function indexedUrls(): Promise<IndexedUrl[]> {
   const out: IndexedUrl[] = [];
   for (const key of Object.keys(pages) as PageKey[]) {
-    if (notIndexed.includes(key)) continue;
     for (const lang of site.languages) out.push({ path: pages[key][lang], lang, alternates: pages[key], kind: 'page' });
   }
   for (const inc of incidents) {

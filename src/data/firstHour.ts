@@ -1,6 +1,6 @@
 /**
- * The first-hour rules. Shown on the emergency pages and sent in the
- * acknowledgement email (api/ imports this file), so both always agree.
+ * The first-hour rules. Shown on the emergency pages and in llms-full.txt,
+ * so both always agree.
  * Plain module: no Astro or site imports.
  */
 export const firstHour = {
