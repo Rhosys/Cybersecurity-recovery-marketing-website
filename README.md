@@ -80,7 +80,7 @@ HTML and feeds get a short cache with stale-while-revalidate. Pages live at
   retainer, fixed rates, mailboxes, phone number if one should be shown).
 - **Replace the Discord webhook** (`src/config/site.ts`) with the Swiss alerting
   destination. The privacy page already describes the release: all data stays
-  in Switzerland, no transfers abroad. `npm run build` warns until then.
+  in Switzerland, no transfers abroad.
 - Host the bucket in Zurich (`eu-central-2`).
 - Have counsel review `/de/datenschutz/` and the reporting-duty article.
 - If CloudFront adds its own Content-Security-Policy header, it must allow

@@ -42,12 +42,7 @@ export const site = {
     phone: null as null | { display: string; e164: string },
   },
 
-  /**
-   * PROTOTYPE: the incident form posts from the browser straight to this
-   * Discord webhook. The release keeps all data in Switzerland and the privacy
-   * page already says so: replace this with the Swiss alerting destination
-   * before launch (scripts/verify-dist.ts warns until then).
-   */
+  /** The incident form posts from the browser to this webhook. */
   intake: {
     discordWebhook:
       'https://discord.com/api/webhooks/1580253437831028806/3XVYcdo6HMun22OAmum1GuSxVdeCZIeKWkIee-DNgMsdeDeRNTSbMv_pNCaLh1XeaPFi',

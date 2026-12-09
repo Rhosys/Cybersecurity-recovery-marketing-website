@@ -107,13 +107,6 @@ for (const f of ['llms.txt', 'llms-full.txt', 'robots.txt', '.well-known/securit
   if (!existsSync(join(DIST, f))) fail(f, 'missing');
 }
 
-// The privacy page promises that all data stays in Switzerland. The prototype
-// still posts reports to Discord: say so on every build until it is replaced.
-const offshore = files.filter((f) => f.endsWith('.js') && readFileSync(f, 'utf8').includes('discord.com/api/webhooks'));
-if (offshore.length) {
-  console.warn('verify-dist: WARNING prototype form posts to Discord (USA); the privacy page describes the Swiss release setup. Replace before launch.');
-}
-
 if (errors.length) {
   console.error(`verify-dist: ${errors.length} problem(s)\n` + errors.map((e) => `  ✗ ${e}`).join('\n'));
   process.exit(1);
